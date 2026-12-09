@@ -155,8 +155,10 @@ export interface Translations {
     skills: string;
     projects: string;
     experience: string;
+    journey: string;
     certifications: string;
     contact: string;
+    talkCta: string;
     openMenu: string;
     closeMenu: string;
     languageLabel: string;

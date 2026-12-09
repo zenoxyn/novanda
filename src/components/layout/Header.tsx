@@ -22,16 +22,14 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
   const pillRef = useRef<HTMLDivElement | null>(null);
 
   const navItems = [
-    { id: 'home', label: t.nav.home },
     { id: 'about', label: t.nav.about },
     { id: 'skills', label: t.nav.skills },
     { id: 'projects', label: t.nav.projects },
-    { id: 'experience', label: t.nav.experience },
+    { id: 'experience', label: t.nav.journey },
   ];
   if (hasPublicCertifications()) {
     navItems.push({ id: 'certifications', label: t.nav.certifications });
   }
-  navItems.push({ id: 'contact', label: t.nav.contact });
 
   const updateActiveNavPill = () => {
     const pill = pillRef.current;
@@ -145,6 +143,34 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
+          <div
+            role="group"
+            id="lang-toggle-group"
+            aria-label={t.nav.languageLabel}
+            className="inline-flex items-center rounded-lg border border-hairline bg-surface p-0.5"
+          >
+            {(['en', 'id'] as const).map((code) => {
+              const isActive = lang === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  data-lang-btn={code}
+                  data-ripple
+                  aria-pressed={isActive}
+                  onClick={() => handleLangChange(code)}
+                  className={`interactive-press min-h-[36px] min-w-[38px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
+                    isActive
+                      ? 'bg-cream text-obsidian'
+                      : 'text-creamSoft hover:text-cream'
+                  }`}
+                >
+                  {code.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             ref={themeBtnRef}
             id="theme-toggle-btn"
@@ -194,33 +220,19 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
             </svg>
           </button>
 
-          <div
-            role="group"
-            id="lang-toggle-group"
-            aria-label={t.nav.languageLabel}
-            className="inline-flex items-center rounded-lg border border-hairline bg-surface p-0.5"
+          <a
+            id="nav-contact-cta"
+            href="#contact"
+            data-ripple="solid"
+            className="interactive-press btn-sheen hidden min-h-[42px] items-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-sm font-semibold text-obsidian transition-opacity hover:opacity-95 sm:inline-flex"
           >
-            {(['en', 'id'] as const).map((code) => {
-              const isActive = lang === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  data-lang-btn={code}
-                  data-ripple
-                  aria-pressed={isActive}
-                  onClick={() => handleLangChange(code)}
-                  className={`interactive-press min-h-[36px] min-w-[40px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
-                    isActive
-                      ? 'bg-cream text-obsidian'
-                      : 'text-creamSoft hover:text-cream'
-                  }`}
-                >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
-          </div>
+            <span>{t.nav.talkCta}</span>
+            {lang === 'en' && (
+              <span aria-hidden="true" className="text-[13px] leading-none">
+                ↗
+              </span>
+            )}
+          </a>
 
           <button
             id="mobile-menu-btn"
@@ -290,6 +302,21 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
               </li>
             ))}
           </ul>
+          <div className="mt-3 border-t border-hairline pt-3 sm:hidden">
+            <a
+              href="#contact"
+              data-ripple="solid"
+              onClick={() => setMenuOpen(false)}
+              className="interactive-press btn-sheen flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2.5 text-sm font-semibold text-obsidian hover:opacity-95"
+            >
+              <span>{t.nav.talkCta}</span>
+              {lang === 'en' && (
+                <span aria-hidden="true" className="text-[13px] leading-none">
+                  ↗
+                </span>
+              )}
+            </a>
+          </div>
         </nav>
       </div>
     </header>
