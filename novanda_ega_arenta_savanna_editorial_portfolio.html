@@ -1,0 +1,4374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="theme-color-meta" name="theme-color" content="#0B0E0C" />
+  <title>Novanda Ega Arenta — Personal Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Novanda Ega Arenta, an Informatics Engineering student exploring Machine Learning, Systems & Data Analysis, and AI-Assisted Software Development."
+  />
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Novanda Ega Arenta — Personal Portfolio" />
+  <meta
+    property="og:description"
+    content="Personal portfolio of Novanda Ega Arenta, an Informatics Engineering student exploring Machine Learning, Systems & Data Analysis, and AI-Assisted Software Development."
+  />
+
+  <!-- Dynamic Theme-Aware SVG Favicon -->
+  <link
+    id="site-favicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F3EFE2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%230B0E0C'%3EN%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Strictly 3 Font Families: Inter Tight (headings), Inter (body/UI), Instrument Serif italic (accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN & Dual-Theme CSS Variable Tokens (Savanna Obsidian & Savanna Limestone — Zero Blue) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            elevated: 'rgb(var(--c-elevated) / <alpha-value>)',
+            hairline: 'rgb(var(--c-hairline) / <alpha-value>)',
+            hairlineStrong: 'rgb(var(--c-hairline-strong) / <alpha-value>)',
+            moss: 'rgb(var(--c-moss) / <alpha-value>)',
+            mossDeep: 'rgb(var(--c-moss-deep) / <alpha-value>)',
+            cream: 'rgb(var(--c-cream) / <alpha-value>)',
+            creamSoft: 'rgb(var(--c-cream-soft) / <alpha-value>)',
+            creamMuted: 'rgb(var(--c-cream-muted) / <alpha-value>)',
+            straw: 'rgb(var(--c-straw) / <alpha-value>)',
+          },
+          fontFamily: {
+            heading: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            serifAccent: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          maxWidth: {
+            '6xl': '72rem',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Early Theme Initialization to Prevent Flash Before First Paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Editorial Dual-Theme Variables, Tactile Interactions, Spotlight & Viewfinder Cursor -->
+  <style>
+    /* Dark Theme (Default): "Savanna Obsidian" — Deep Volcanic Charcoal, Highland Moss & Warm Cream */
+    :root,
+    html[data-theme="dark"] {
+      --c-obsidian: 11 14 12;
+      --c-surface: 17 22 19;
+      --c-elevated: 24 31 26;
+      --c-hairline: 38 48 41;
+      --c-hairline-strong: 56 70 60;
+      --c-moss: 146 173 116;
+      --c-moss-deep: 44 58 38;
+      --c-cream: 243 239 226;
+      --c-cream-soft: 190 185 170;
+      --c-cream-muted: 143 139 126;
+      --c-straw: 214 198 144;
+
+      --bg-obsidian: #0B0E0C;
+      --bg-surface: #111613;
+      --bg-elevated: #181F1A;
+      --border-hairline: #263029;
+      --text-cream: #F3EFE2;
+      --accent-moss: #92AD74;
+      --accent-straw: #D6C690;
+
+      --spotlight-glow: rgba(243, 239, 226, 0.068);
+      --cell-hover-bg: #141A16;
+      --card-hover-border: rgba(146, 173, 116, 0.45);
+      --photo-glow-1: rgba(146, 173, 116, 0.22);
+      --photo-glow-2: rgba(214, 198, 144, 0.08);
+      --photo-glow-end: rgba(11, 14, 12, 0);
+      --grain-opacity: 0.032;
+
+      --cursor-bracket: rgba(146, 173, 116, 0.72);
+      --cursor-bracket-card: rgba(243, 239, 226, 0.55);
+      --cursor-label-bg: rgba(17, 22, 19, 0.92);
+      --cursor-label-border: rgba(214, 198, 144, 0.45);
+
+      --ripple-color: rgba(214, 198, 144, 0.24);
+      --ripple-dark-color: rgba(11, 14, 12, 0.22);
+      --sheen-color: rgba(243, 239, 226, 0.16);
+      --pulse-ring: rgba(146, 173, 116, 0.52);
+    }
+
+    /* Light Theme: "Savanna Limestone & Highland Moss" — Warm Sunlit Parchment, Zero Blue, WCAG AA/AAA */
+    html[data-theme="light"] {
+      --c-obsidian: 244 241 232;
+      --c-surface: 250 248 242;
+      --c-elevated: 235 230 218;
+      --c-hairline: 214 209 195;
+      --c-hairline-strong: 185 180 164;
+      --c-moss: 61 92 46;
+      --c-moss-deep: 224 233 216;
+      --c-cream: 20 25 21;
+      --c-cream-soft: 62 71 62;
+      --c-cream-muted: 98 106 96;
+      --c-straw: 126 98 34;
+
+      --bg-obsidian: #F4F1E8;
+      --bg-surface: #FAF8F2;
+      --bg-elevated: #EBE6DA;
+      --border-hairline: #D6D1C3;
+      --text-cream: #141915;
+      --accent-moss: #3D5C2E;
+      --accent-straw: #7E6222;
+
+      --spotlight-glow: rgba(61, 92, 46, 0.08);
+      --cell-hover-bg: #F3EFE4;
+      --card-hover-border: rgba(61, 92, 46, 0.45);
+      --photo-glow-1: rgba(61, 92, 46, 0.14);
+      --photo-glow-2: rgba(126, 98, 34, 0.08);
+      --photo-glow-end: rgba(244, 241, 232, 0);
+      --grain-opacity: 0.022;
+
+      --cursor-bracket: rgba(61, 92, 46, 0.75);
+      --cursor-bracket-card: rgba(20, 25, 21, 0.45);
+      --cursor-label-bg: rgba(250, 248, 242, 0.95);
+      --cursor-label-border: rgba(126, 98, 34, 0.48);
+
+      --ripple-color: rgba(61, 92, 46, 0.18);
+      --ripple-dark-color: rgba(244, 241, 232, 0.28);
+      --sheen-color: rgba(255, 255, 255, 0.42);
+      --pulse-ring: rgba(61, 92, 46, 0.44);
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 320ms ease, color 320ms ease;
+    }
+
+    /* Offset anchor scroll so sections land cleanly below the sticky navbar */
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      section[id] {
+        scroll-margin-top: 5.25rem;
+      }
+    }
+
+    #home {
+      scroll-margin-top: 0;
+    }
+
+    /* Accessible Focus Ring: 2px solid primary ink/cream, 2px offset */
+    *:focus-visible {
+      outline: 2px solid var(--text-cream) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Monumental Editorial Hero Typography */
+    .hero-name {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: clamp(48px, 12vw, 76px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-name {
+        font-size: clamp(78px, 8.2vw, 124px);
+      }
+    }
+
+    .serif-emphasis {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    /* Organic Radial Glow Behind Portrait */
+    .hero-photo-glow {
+      background: radial-gradient(
+        circle at 50% 45%,
+        var(--photo-glow-1) 0%,
+        var(--photo-glow-2) 42%,
+        var(--photo-glow-end) 74%
+      );
+    }
+
+    /* Editorial Spotlight Card & Bento Cell */
+    .spotlight-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        background-color 260ms ease;
+    }
+
+    .spotlight-cell {
+      position: relative;
+      background-color: var(--bg-surface);
+      transition: background-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .spotlight-card::before,
+    .spotlight-cell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-glow),
+        transparent 62%
+      );
+      transition: opacity 260ms ease;
+    }
+
+    @media (pointer: fine) {
+      .spotlight-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--card-hover-border);
+      }
+      .spotlight-card:hover::before,
+      .spotlight-cell:hover::before {
+        opacity: 1;
+      }
+      .spotlight-cell:hover {
+        background-color: var(--cell-hover-bg);
+      }
+    }
+
+    /* Interactive Tactile Press & Click Ripple System (Dark & Light Adaptive) */
+    .interactive-press {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        box-shadow 240ms ease;
+    }
+
+    .interactive-press:active {
+      transform: scale(0.975);
+    }
+
+    /* Subtle Diagonal Light Sheen Sweep on Primary CTA Buttons */
+    .btn-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-sheen::after {
+      content: '';
+      position: absolute;
+      inset: -40% auto -40% -70%;
+      width: 55%;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 20%, var(--sheen-color) 50%, transparent 80%);
+      transform: translateX(-120%) skewX(-18deg);
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (pointer: fine) {
+      .btn-sheen:hover::after {
+        transform: translateX(380%) skewX(-18deg);
+      }
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: var(--ripple-color);
+      transform: scale(0);
+      opacity: 0.9;
+      animation: editorialRipple 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .click-ripple.on-solid {
+      background: var(--ripple-dark-color);
+    }
+
+    @keyframes editorialRipple {
+      to {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Interactive Hero Display Words */
+    .hero-word {
+      display: inline-block;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+    }
+
+    @media (pointer: fine) {
+      .hero-word:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* 3D Perspective Portrait Plate + Cursor Specular Glare */
+    #hero-photo-layer {
+      transform-style: preserve-3d;
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        box-shadow 280ms ease;
+    }
+
+    #hero-photo-layer:hover {
+      border-color: rgb(var(--c-moss) / 0.65);
+    }
+
+    #hero-photo-glare {
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        var(--sheen-color),
+        transparent 64%
+      );
+      transition: opacity 260ms ease;
+    }
+
+    @media (pointer: fine) {
+      #hero-photo-layer:hover #hero-photo-glare {
+        opacity: 1;
+      }
+    }
+
+    /* Architectural Top Accent Bar for Bento Cells */
+    .bento-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-moss);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .spotlight-cell:hover .bento-accent-bar,
+    .spotlight-cell.is-highlighted .bento-accent-bar {
+      transform: scaleX(1);
+    }
+
+    /* Focus Highlight Pulse when Jumping from About/Marquee/Hero */
+    .spotlight-cell.is-highlighted {
+      background-color: var(--cell-hover-bg);
+      box-shadow: inset 0 0 0 1px var(--pulse-ring);
+    }
+
+    /* Interactive Skill Item Micro-Shift & Active Pill */
+    .skill-item-btn {
+      transition:
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease;
+    }
+
+    @media (pointer: fine) {
+      .skill-item-btn:hover {
+        transform: translateX(4px);
+      }
+    }
+
+    .skill-item-btn.is-pinned {
+      background-color: rgb(var(--c-moss-deep) / 0.65);
+      border-color: rgb(var(--c-moss) / 0.55);
+    }
+
+    /* Experience Row Interactive Left Accent & Active Focus */
+    .exp-row {
+      position: relative;
+      transition:
+        background-color 240ms ease,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease;
+    }
+
+    .exp-row::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent-moss);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (pointer: fine) {
+      .exp-row:hover::after {
+        transform: scaleY(1);
+      }
+    }
+
+    .exp-row.is-pinned {
+      background-color: rgb(var(--c-elevated) / 0.72);
+    }
+
+    .exp-row.is-pinned::after {
+      transform: scaleY(1);
+      background: var(--accent-straw);
+    }
+
+    .exp-row.is-pinned .exp-node {
+      border-color: var(--accent-straw);
+      background-color: var(--accent-straw);
+      box-shadow: 0 0 0 4px var(--pulse-ring);
+    }
+
+    /* Contact Channel Left Accent Rail */
+    .contact-row {
+      position: relative;
+    }
+
+    .contact-row::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 0;
+      width: 2px;
+      background: var(--accent-moss);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (pointer: fine) {
+      .contact-row:hover::after {
+        transform: scaleY(1);
+      }
+    }
+
+    /* Theme Toggle Icon Spin Animation */
+    .theme-icon-spin {
+      animation: themeSpin 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes themeSpin {
+      0% { transform: rotate(-75deg) scale(0.75); opacity: 0.4; }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    /* Editorial Status Toast */
+    #editorial-toast {
+      transition:
+        opacity 240ms ease,
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scroll Reveal Motion (Transform + Opacity only) */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* About Word-by-Word Scroll Illumination */
+    .lightup-word {
+      display: inline-block;
+      opacity: 0.25;
+      transition: opacity 220ms ease-out;
+    }
+
+    /* Tech Stack Marquee (Transform only) */
+    .marquee-viewport {
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Interactive Logo Tile on Skills Conveyor Belt */
+    .marquee-logo-chip {
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+
+    @media (pointer: fine) {
+      .marquee-logo-chip:hover {
+        transform: translateY(-2px);
+        border-color: var(--card-hover-border);
+      }
+    }
+
+    /* Subtle Theme-Aware Selection Styling */
+    ::selection {
+      background-color: var(--text-cream);
+      color: var(--bg-obsidian);
+    }
+
+    /* Architectural Dual-Layer Editorial Cursor (Fine Pointer Only, Theme-Aware) */
+    #cursor-system {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    #cursor-system.is-visible {
+      opacity: 1;
+    }
+
+    #cursor-reticle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      will-change: transform;
+      transition:
+        width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease;
+    }
+
+    #cursor-reticle .cursor-bracket {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: var(--cursor-bracket);
+      transition:
+        border-color 220ms ease,
+        width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #cursor-reticle .cb-tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 3px; }
+    #cursor-reticle .cb-tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 3px; }
+    #cursor-reticle .cb-bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 3px; }
+    #cursor-reticle .cb-br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 3px; }
+
+    #cursor-system.is-interactive #cursor-reticle {
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+    }
+
+    #cursor-system.is-interactive #cursor-reticle .cursor-bracket {
+      width: 11px;
+      height: 11px;
+      border-color: var(--accent-straw);
+    }
+
+    #cursor-system.is-card #cursor-reticle {
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+    }
+
+    #cursor-system.is-card #cursor-reticle .cursor-bracket {
+      border-color: var(--cursor-bracket-card);
+    }
+
+    #cursor-system.is-pressed #cursor-reticle {
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+    }
+
+    #cursor-core {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+      background-color: var(--accent-straw);
+      border: 1px solid var(--bg-obsidian);
+      will-change: transform;
+      transition: background-color 200ms ease, width 200ms ease, height 200ms ease, margin 200ms ease;
+    }
+
+    #cursor-system.is-interactive #cursor-core {
+      background-color: var(--text-cream);
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+    }
+
+    #cursor-label {
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--cursor-label-border);
+      background-color: var(--cursor-label-bg);
+      color: var(--text-cream);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 180ms ease;
+    }
+
+    #cursor-system.has-label #cursor-label {
+      opacity: 1;
+    }
+
+    /* Strict Reduced Motion Respect */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .reveal-el {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .lightup-word {
+        opacity: 1 !important;
+        transition: none !important;
+      }
+      .spotlight-card:hover {
+        transform: none !important;
+      }
+      .interactive-press:active,
+      .hero-word:hover,
+      .skill-item-btn:hover,
+      .marquee-logo-chip:hover {
+        transform: none !important;
+      }
+      .click-ripple,
+      .btn-sheen::after {
+        display: none !important;
+      }
+      #cursor-system {
+        display: none !important;
+      }
+      .marquee-viewport {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-cream font-sans">
+  <!-- Accessible Skip Link -->
+  <a
+    id="skip-link"
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-cream focus:text-obsidian focus:font-semibold"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Subtle Film Grain Overlay (<= 3.2% opacity, no base64) -->
+  <svg
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-[60] h-full w-full"
+    style="opacity: var(--grain-opacity);"
+  >
+    <filter id="editorial-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#editorial-grain)" />
+  </svg>
+
+  <!-- Interactive Kinetic Savanna Flow Field Canvas (Theme-Aware) -->
+  <canvas
+    id="bg-terrain-canvas"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 h-full w-full"
+  ></canvas>
+
+  <!-- Fixed 2px Scroll Progress Bar (scaleX only) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed top-0 left-0 right-0 z-[70] h-[2px] bg-transparent"
+  >
+    <div
+      id="scroll-progress-bar"
+      class="h-full w-full origin-left bg-cream"
+      style="transform: scaleX(0);"
+    ></div>
+  </div>
+
+  <!-- Upgraded Architectural Viewfinder Cursor (Fine Pointer Only, Preserves Native Cursor) -->
+  <div id="cursor-system" aria-hidden="true" class="hidden">
+    <div id="cursor-reticle">
+      <span class="cursor-bracket cb-tl"></span>
+      <span class="cursor-bracket cb-tr"></span>
+      <span class="cursor-bracket cb-bl"></span>
+      <span class="cursor-bracket cb-br"></span>
+      <span class="absolute top-1/2 -left-1.5 h-px w-1.5 -translate-y-1/2 bg-moss/55"></span>
+      <span class="absolute top-1/2 -right-1.5 h-px w-1.5 -translate-y-1/2 bg-moss/55"></span>
+      <span class="absolute -top-1.5 left-1/2 h-1.5 w-px -translate-x-1/2 bg-moss/55"></span>
+      <span class="absolute -bottom-1.5 left-1/2 h-1.5 w-px -translate-x-1/2 bg-moss/55"></span>
+    </div>
+    <div id="cursor-core"></div>
+    <div id="cursor-label">OPEN</div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header
+    id="site-header"
+    class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-colors duration-300"
+  >
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
+      <!-- Text-Only Editorial Brand Logo -->
+      <a
+        href="#home"
+        class="group inline-flex items-center gap-2.5 py-2 font-heading text-lg font-bold tracking-[-0.02em] text-cream transition-opacity hover:opacity-85"
+      >
+        <span aria-hidden="true" class="h-2 w-2 rounded-full bg-moss transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="hidden sm:inline">Novanda Ega Arenta</span>
+        <span class="sm:hidden">Novanda</span>
+      </a>
+
+      <!-- Desktop Horizontal Navigation with Smooth Moving Active Indicator -->
+      <nav
+        id="desktop-nav"
+        aria-label="Primary navigation"
+        class="relative hidden items-center gap-1 lg:flex"
+      >
+        <div
+          id="nav-active-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 -z-10 h-9 -translate-y-1/2 rounded-lg border border-hairlineStrong bg-elevated opacity-0 transition-[transform,width,opacity] duration-300 ease-out"
+        ></div>
+        <div id="desktop-nav-links" class="flex items-center gap-1"></div>
+      </nav>
+
+      <!-- Right Controls: Light/Dark Theme Switcher + EN/ID Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          data-ripple
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+          class="interactive-press inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-hairline bg-surface text-cream hover:border-moss/60 hover:bg-elevated"
+        >
+          <!-- Sun Icon (shown in Dark Mode -> click to switch to Light) -->
+          <svg id="icon-theme-sun" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <!-- Moon Icon (shown in Light Mode -> click to switch to Dark) -->
+          <svg id="icon-theme-moon" class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <div
+          role="group"
+          id="lang-toggle-group"
+          aria-label="Language switcher"
+          class="inline-flex items-center rounded-lg border border-hairline bg-surface p-0.5"
+        >
+          <button
+            type="button"
+            data-lang-btn="en"
+            data-ripple
+            class="interactive-press min-h-[36px] min-w-[40px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang-btn="id"
+            data-ripple
+            class="interactive-press min-h-[36px] min-w-[40px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors"
+          >
+            ID
+          </button>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          data-ripple
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+          class="interactive-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairline bg-surface text-cream transition-colors hover:border-hairlineStrong hover:bg-elevated lg:hidden"
+        >
+          <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-drawer"
+      class="hidden border-t border-hairline bg-obsidian/95 backdrop-blur-md lg:hidden"
+    >
+      <nav aria-label="Mobile navigation" class="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+        <ul id="mobile-nav-links" class="flex flex-col gap-1"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN EDITORIAL CONTENT                                                -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="relative z-10">
+    <!-- =================================================================== -->
+    <!-- SECTION 01: HERO (#home)                                            -->
+    <!-- =================================================================== -->
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      class="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
+    >
+      <div
+        id="hero-stage"
+        class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 will-change-transform"
+      >
+        <!-- Top Editorial Masthead Strip -->
+        <div class="reveal-el mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4 lg:mb-12">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">01</span>
+            <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+            <span id="hero-positioning" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamSoft"></span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Optional Internship Status Pill (Hidden by default per resume.md) -->
+            <span
+              id="hero-internship-pill"
+              class="hidden items-center gap-2 rounded-md border border-moss/40 bg-mossDeep/70 px-2.5 py-1 text-xs font-medium text-cream"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+              <span id="hero-internship-text"></span>
+            </span>
+            <button
+              id="hero-school-jump"
+              type="button"
+              data-ripple
+              class="interactive-press hidden items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-xs font-medium uppercase tracking-[0.16em] text-creamMuted hover:border-hairlineStrong hover:bg-surface hover:text-cream sm:inline-flex"
+            >
+              <span>UNESA · Informatics Engineering</span>
+              <span aria-hidden="true" class="text-moss">&darr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Asymmetric Editorial Hero -->
+        <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          <!-- Left Column: Monumental Display Name > Editorial Statement > Description > CTAs -->
+          <div id="hero-text-col" class="lg:col-span-7 xl:col-span-8">
+            <h1 id="hero-heading" class="hero-name text-cream reveal-el">
+              <span class="block"><span class="hero-word">Novanda</span></span>
+              <span class="block text-cream/95">
+                <span class="hero-word">Ega</span> <span class="hero-word serif-emphasis font-normal text-straw">Arenta</span>
+              </span>
+            </h1>
+
+            <div class="reveal-el mt-8 border-l border-moss/50 pl-5 sm:pl-6 lg:mt-10" style="transition-delay: 80ms;">
+              <p
+                id="hero-headline"
+                class="max-w-2xl font-heading text-xl font-semibold leading-[1.35] tracking-[-0.01em] text-cream sm:text-2xl"
+              ></p>
+              <p
+                id="hero-description"
+                class="mt-4 max-w-2xl text-base leading-[1.68] text-creamSoft"
+              ></p>
+            </div>
+
+            <!-- Hero CTAs -->
+            <div
+              class="reveal-el mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10"
+              style="transition-delay: 160ms;"
+            >
+              <a
+                href="#projects"
+                data-magnetic
+                data-ripple="solid"
+                class="interactive-press btn-sheen group inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg bg-cream px-6 py-3 text-sm font-semibold text-obsidian transition-opacity duration-200 hover:opacity-95"
+              >
+                <span id="hero-cta-primary">Explore My Projects</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                data-magnetic
+                data-ripple
+                class="interactive-press group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-hairlineStrong bg-surface/60 px-6 py-3 text-sm font-medium text-cream transition-colors duration-200 hover:border-moss/60 hover:bg-elevated"
+              >
+                <span id="hero-cta-secondary">Get in Touch</span>
+                <span aria-hidden="true" class="text-moss transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Portrait Plate + Organic Savanna Moss Glow -->
+          <div class="reveal-el lg:col-span-5 xl:col-span-4" style="transition-delay: 140ms;">
+            <figure class="relative mx-auto max-w-sm lg:mx-0 lg:max-w-none">
+              <!-- Single Organic Radial Glow Behind Portrait -->
+              <div
+                id="hero-glow-layer"
+                aria-hidden="true"
+                class="hero-photo-glow pointer-events-none absolute -inset-12 -z-10 rounded-full"
+              ></div>
+
+              <!-- Editorial Framed Portrait Plate (3D Tilt + Specular Glare + Click to Inspect) -->
+              <div
+                id="hero-photo-layer"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect portrait frame"
+                data-ripple
+                class="group relative cursor-pointer overflow-hidden rounded-xl border border-hairlineStrong bg-surface p-2.5 shadow-2xl"
+              >
+                <!-- Specular Cursor Glare Layer -->
+                <div id="hero-photo-glare" aria-hidden="true" class="absolute inset-0 z-10 rounded-xl"></div>
+
+                <!-- Top Frame Bar -->
+                <div class="relative z-10 mb-2 flex items-center justify-between px-1 text-[11px] font-medium uppercase tracking-[0.16em] text-creamMuted">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-moss transition-transform duration-200 group-hover:scale-125"></span>
+                    <span>Portrait</span>
+                  </span>
+                  <span class="text-moss transition-colors group-hover:text-straw">01 / NE</span>
+                </div>
+
+                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-hairline bg-elevated">
+                  <img
+                    id="hero-profile-img"
+                    src="public/images/profile.png"
+                    alt="Portrait photo of Novanda Ega Arenta"
+                    class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    onerror="window.__showProfileFallback && window.__showProfileFallback()"
+                  />
+
+                  <!-- Elevated Editorial Monogram Fallback (Savanna Ridge Contour + "NE") -->
+                  <div
+                    id="hero-profile-fallback"
+                    class="relative hidden h-full w-full flex-col justify-between overflow-hidden bg-surface p-6"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 320 400"
+                      fill="none"
+                      class="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+                    >
+                      <path d="M-20 275 Q 75 215, 165 225 T 345 255" stroke="currentColor" class="text-moss" stroke-width="1" />
+                      <path d="M-20 295 Q 90 245, 180 258 T 345 280" stroke="currentColor" class="text-moss" stroke-width="0.8" opacity="0.6" />
+                      <path d="M-20 318 Q 105 278, 195 292 T 345 310" stroke="currentColor" class="text-straw" stroke-width="0.7" opacity="0.45" />
+                      <path d="M-20 344 Q 120 314, 210 328 T 345 342" stroke="currentColor" class="text-hairlineStrong" stroke-width="0.7" />
+                      <circle cx="255" cy="82" r="46" stroke="currentColor" class="text-hairlineStrong" stroke-width="0.75" stroke-dasharray="3 5" />
+                    </svg>
+
+                    <div class="relative flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-creamMuted">
+                      <span>Monogram</span>
+                      <span class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+                    </div>
+
+                    <div class="relative my-auto flex flex-col items-center justify-center py-6 text-center">
+                      <div class="flex h-28 w-28 items-center justify-center rounded-xl border border-hairlineStrong bg-elevated/90 shadow-inner transition-transform duration-300 group-hover:scale-105">
+                        <span class="font-heading text-4xl font-bold tracking-[-0.04em] text-cream">NE</span>
+                      </div>
+                      <p class="mt-5 font-heading text-sm font-semibold tracking-[0.02em] text-cream">
+                        Novanda Ega Arenta
+                      </p>
+                      <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-creamMuted">
+                        Informatics Engineering
+                      </p>
+                    </div>
+
+                    <div class="relative flex items-center justify-between border-t border-hairline pt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-creamMuted">
+                      <span>UNESA</span>
+                      <span class="text-straw">Portfolio</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Integrated Editorial Caption Strip -->
+                <figcaption class="relative z-10 mt-2.5 flex items-center justify-between gap-3 px-1 pt-1">
+                  <span id="hero-caption-school" class="text-[12.5px] font-medium leading-[1.4] text-creamSoft transition-colors group-hover:text-cream"></span>
+                  <span class="shrink-0 rounded border border-hairlineStrong bg-elevated px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-moss transition-colors group-hover:border-moss/60 group-hover:text-straw">
+                    UNESA
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline Divider -->
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="h-px w-full bg-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: ABOUT (#about) — ASYMMETRIC EDITORIAL SPREAD            -->
+    <!-- =================================================================== -->
+    <section id="about" aria-labelledby="about-heading" class="py-16 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Sticky Editorial Column: Section Header + Interactive Numbered Focus Index -->
+          <div class="reveal-el lg:col-span-5">
+            <div class="lg:sticky lg:top-28">
+              <div class="mb-3 flex items-center gap-3">
+                <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">02</span>
+                <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+                <span id="about-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+              </div>
+              <h2
+                id="about-heading"
+                class="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+              ></h2>
+              <p id="about-subtitle" class="mt-4 max-w-md text-[15px] leading-[1.65] text-creamSoft"></p>
+
+              <!-- Editorial Numbered Focus Areas (Click to Highlight Related Skills) -->
+              <div class="mt-8 border-t border-hairline pt-6">
+                <p
+                  id="about-focus-title"
+                  class="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"
+                ></p>
+                <ol id="about-interests-list" class="divide-y divide-hairline border-y border-hairline"></ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Reading Spread (max-w-3xl) with Scroll-Linked Word Illumination -->
+          <div class="lg:col-span-7">
+            <div
+              id="about-prose-wrapper"
+              class="max-w-3xl space-y-7 text-base leading-[1.78] text-cream sm:text-[17px]"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline Divider -->
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="h-px w-full bg-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: SKILLS (#skills) — ARCHITECTURAL BENTO HAIRLINE MATRIX  -->
+    <!-- =================================================================== -->
+    <section id="skills" aria-labelledby="skills-heading" class="py-16 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+          <div>
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">03</span>
+              <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+              <span id="skills-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+            </div>
+            <h2
+              id="skills-heading"
+              class="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+            ></h2>
+          </div>
+          <p id="skills-subtitle" class="max-w-md text-[15px] leading-[1.6] text-creamSoft"></p>
+        </div>
+
+        <!-- Interactive Architectural Tech Marquee Strip (Icon & Logo Conveyor Belt) -->
+        <div
+          id="skills-marquee-container"
+          aria-label="Core technologies and disciplines"
+          class="reveal-el marquee-viewport mb-10 overflow-hidden border-y border-hairline bg-surface/50 py-4"
+        >
+          <div id="skills-marquee-track" class="marquee-track items-center"></div>
+        </div>
+
+        <!-- Seamless Hairline-Separated 6-Cell Bento Matrix (No Progress Bars / No Percentages) -->
+        <div class="reveal-el overflow-hidden rounded-xl border border-hairline bg-hairline">
+          <div id="skills-grid" class="grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hairline Divider -->
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="h-px w-full bg-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: PROJECTS (#projects)                                    -->
+    <!-- =================================================================== -->
+    <section id="projects" aria-labelledby="projects-heading" class="py-16 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+          <div>
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">04</span>
+              <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+              <span id="projects-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+            </div>
+            <h2
+              id="projects-heading"
+              class="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+            ></h2>
+          </div>
+          <p id="projects-subtitle" class="max-w-md text-[15px] leading-[1.6] text-creamSoft"></p>
+        </div>
+
+        <!-- Dynamic Projects Root -->
+        <div id="projects-root"></div>
+      </div>
+    </section>
+
+    <!-- Hairline Divider -->
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="h-px w-full bg-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05: EXPERIENCE & EDUCATION (#experience)                    -->
+    <!-- =================================================================== -->
+    <section id="experience" aria-labelledby="experience-heading" class="py-16 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+          <div>
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">05</span>
+              <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+              <span id="experience-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+            </div>
+            <h2
+              id="experience-heading"
+              class="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+            ></h2>
+          </div>
+          <p id="experience-subtitle" class="max-w-md text-[15px] leading-[1.6] text-creamSoft"></p>
+        </div>
+
+        <!-- Milestones Ledger with Scroll-Drawn Vertical Rail -->
+        <div class="mb-14">
+          <h3
+            id="experience-milestones-title"
+            class="reveal-el mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"
+          ></h3>
+
+          <div id="experience-timeline-wrap" class="relative pl-6 sm:pl-10">
+            <!-- Base Hairline Rail -->
+            <div
+              aria-hidden="true"
+              class="absolute top-2 bottom-2 left-1.5 w-px bg-hairline sm:left-2.5"
+            ></div>
+            <!-- Scroll-Progress Drawn Rail (scaleY only) -->
+            <div
+              id="experience-rail-fill"
+              aria-hidden="true"
+              class="absolute top-2 bottom-2 left-1.5 w-px origin-top bg-moss sm:left-2.5"
+              style="transform: scaleY(0);"
+            ></div>
+
+            <ol id="experience-list" class="divide-y divide-hairline border-y border-hairline"></ol>
+          </div>
+        </div>
+
+        <!-- Education Architectural Split Panel -->
+        <div>
+          <h3
+            id="experience-education-title"
+            class="reveal-el mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"
+          ></h3>
+          <div class="reveal-el overflow-hidden rounded-xl border border-hairline bg-hairline">
+            <div id="education-grid" class="grid grid-cols-1 gap-px md:grid-cols-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 06: CERTIFICATIONS (#certifications) — CONDITIONAL          -->
+    <!-- Hidden completely when no public entries exist                      -->
+    <!-- =================================================================== -->
+    <div id="certifications-wrapper" class="hidden">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="h-px w-full bg-hairline"></div>
+      </div>
+
+      <section id="certifications" aria-labelledby="certifications-heading" class="py-16 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal-el mb-10 lg:mb-12">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">06</span>
+              <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+              <span id="certifications-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+            </div>
+            <h2
+              id="certifications-heading"
+              class="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+            ></h2>
+            <p id="certifications-subtitle" class="mt-3 max-w-2xl text-base text-creamSoft"></p>
+          </div>
+
+          <div id="certifications-root" class="space-y-10"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Hairline Divider -->
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="h-px w-full bg-hairline"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 07: CONTACT (#contact) — GRAND EDITORIAL CLOSING            -->
+    <!-- Verified direct channels only — no fake form, no private phone      -->
+    <!-- =================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" class="py-16 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Editorial Statement + Direct Email CTA -->
+          <div class="reveal-el lg:col-span-6">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">07</span>
+              <span aria-hidden="true" class="h-px w-6 bg-hairlineStrong"></span>
+              <span id="contact-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted"></span>
+            </div>
+            <h2
+              id="contact-heading"
+              class="font-heading text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] text-cream sm:text-[42px]"
+            ></h2>
+            <p id="contact-description" class="mt-4 max-w-lg text-base leading-[1.68] text-creamSoft"></p>
+
+            <!-- Primary Email Copy Action -->
+            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <button
+                id="copy-email-btn"
+                type="button"
+                data-magnetic
+                data-ripple="solid"
+                class="interactive-press btn-sheen inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-cream px-5 py-2.5 text-sm font-semibold text-obsidian transition-opacity hover:opacity-95"
+              >
+                <svg id="copy-icon-default" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg id="copy-icon-check" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="copy-email-label">Copy Email</span>
+              </button>
+              <span
+                id="copy-email-feedback"
+                role="status"
+                aria-live="polite"
+                class="text-xs font-medium text-moss opacity-0 transition-opacity duration-200"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Directory of Verified Channels -->
+          <div class="reveal-el lg:col-span-6" style="transition-delay: 80ms;">
+            <div class="overflow-hidden rounded-xl border border-hairline bg-surface">
+              <div id="contact-links-grid" class="divide-y divide-hairline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-hairline bg-surface/65 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <a href="#home" class="inline-flex items-center gap-2 font-heading text-base font-bold tracking-[-0.02em] text-cream">
+          <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+          <span class="hidden sm:inline">Novanda Ega Arenta</span>
+          <span class="sm:hidden">Novanda</span>
+        </a>
+        <p id="footer-copyright" class="mt-1.5 text-[13px] text-creamMuted"></p>
+      </div>
+
+      <div id="footer-social-icons" class="flex items-center gap-2"></div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ACCESSIBLE BACK-TO-TOP BUTTON (Visible after >400px scroll)           -->
+  <!-- ===================================================================== -->
+  <button
+    id="back-to-top"
+    type="button"
+    data-magnetic
+    data-ripple
+    aria-label="Back to top"
+    class="interactive-press pointer-events-none fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 translate-y-3 items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream shadow-lg opacity-0 transition-[opacity,transform,background-color,border-color] duration-250 hover:border-moss/70 hover:bg-elevated"
+  >
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <!-- Floating Editorial Micro-Toast (Theme-Aware Feedback for Interactive Actions) -->
+  <div
+    id="editorial-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-5 z-[75] flex max-w-[calc(100vw-5.5rem)] translate-y-3 items-center gap-2.5 rounded-lg border border-hairlineStrong bg-surface/95 px-3.5 py-2.5 text-xs font-medium text-cream shadow-xl backdrop-blur-md opacity-0"
+  >
+    <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-moss"></span>
+    <span id="editorial-toast-text" class="truncate"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ACCESSIBLE MODAL / LIGHTBOX SHELL (Focus Trap + Escape Support)       -->
+  <!-- ===================================================================== -->
+  <div
+    id="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-[80] hidden items-center justify-center bg-obsidian/75 p-4 backdrop-blur-sm sm:p-6"
+  >
+    <div
+      id="modal-panel"
+      class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-hairlineStrong bg-surface p-6 text-cream shadow-2xl sm:p-8"
+    >
+      <div class="mb-6 flex items-start justify-between gap-4 border-b border-hairline pb-4">
+        <div class="min-w-0">
+          <p id="modal-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-moss"></p>
+          <h3 id="modal-title" class="mt-1 font-heading text-xl font-semibold text-cream sm:text-2xl"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          data-ripple
+          aria-label="Close"
+          class="interactive-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-elevated text-cream transition-colors hover:border-moss/60"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-5 text-[15px] leading-[1.65] text-creamSoft"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA, VISIBILITY RULES & INTERACTIVE ENGINE               -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+       * 1. CONTENT SOURCE OF TRUTH (Strictly from resume.md & plan.md)
+       * =================================================================== */
+      const PROFILE = {
+        name: 'Novanda Ega Arenta',
+        shortName: 'Novanda',
+        fallbackInitials: 'NE',
+        educationCaption: {
+          en: 'Informatics Engineering — Universitas Negeri Surabaya',
+          id: 'Teknik Informatika — Universitas Negeri Surabaya',
+        },
+        positioning: {
+          en: 'Computer Science Student · Aspiring IT Professional',
+          id: 'Mahasiswa Teknik Informatika · Calon Profesional IT',
+        },
+        headlineParts: {
+          en: {
+            before: 'Exploring Technology. Building ',
+            emphasis: 'Solutions.',
+            after: ' Growing Through Every Project.',
+          },
+          id: {
+            before: 'Mengeksplorasi Teknologi. Membangun ',
+            emphasis: 'Solusi.',
+            after: ' Bertumbuh Melalui Setiap Proyek.',
+          },
+        },
+        heroDescription: {
+          en: 'An Informatics Engineering student interested in Machine Learning, Systems Analysis, and AI-Assisted Software Development. I enjoy exploring how technology can solve practical problems and continuously improve my skills through projects and experimentation.',
+          id: 'Mahasiswa Teknik Informatika yang tertarik pada Machine Learning, Analisis Sistem, dan Pengembangan Perangkat Lunak Berbantuan AI. Saya senang mengeksplorasi bagaimana teknologi dapat menyelesaikan masalah nyata serta terus mengasah kemampuan melalui proyek dan eksperimen.',
+        },
+        aboutParagraphs: {
+          en: [
+            'I am an Informatics Engineering student at Universitas Negeri Surabaya (UNESA) with a strong curiosity for how software and data-driven systems solve practical problems.',
+            'Through coursework, collaborative academic projects, and campus activities—including serving as a laboratory teaching assistant—I am continuously strengthening my fundamentals in programming, data structures, and structured problem solving.',
+            'Currently, my main areas of exploration are Machine Learning, Systems & Data Analysis, and AI-Assisted Software Development. I prefer learning through hands-on implementation: breaking requirements down clearly, experimenting with tools, validating outputs, and refining solutions step by step.',
+          ],
+          id: [
+            'Saya adalah mahasiswa Teknik Informatika di Universitas Negeri Surabaya (UNESA) yang memiliki ketertarikan besar pada bagaimana perangkat lunak dan sistem berbasis data dapat membantu menyelesaikan permasalahan nyata.',
+            'Melalui perkuliahan, proyek akademik kolaboratif, serta aktivitas kampus—termasuk berperan sebagai asisten praktikum—saya terus memperkuat fondasi saya di bidang pemrograman, struktur data, dan pemecahan masalah secara terstruktur.',
+            'Saat ini, fokus eksplorasi utama saya mencakup Machine Learning, Analisis Sistem & Data, serta Pengembangan Perangkat Lunak Berbantuan AI. Saya lebih menyukai proses belajar melalui praktik langsung: menguraikan kebutuhan secara jelas, bereksperimen dengan teknologi, memvalidasi hasil, dan menyempurnakan solusi langkah demi langkah.',
+          ],
+        },
+        interests: [
+          { en: 'Machine Learning', id: 'Machine Learning', skillCategoryId: 'ml-data' },
+          { en: 'Systems & Data Analysis', id: 'Analisis Sistem & Data', skillCategoryId: 'analysis' },
+          { en: 'AI-Assisted Software Development', id: 'Pengembangan Perangkat Lunak Berbantuan AI', skillCategoryId: 'ai-assisted' },
+        ],
+        photo: {
+          src: 'public/images/profile.png',
+          alt: {
+            en: 'Portrait photo of Novanda Ega Arenta',
+            id: 'Foto profil Novanda Ega Arenta',
+          },
+        },
+        internshipStatus: {
+          enabled: false,
+          label: {
+            en: 'Open to Internship Opportunities',
+            id: 'Terbuka untuk Kesempatan Magang',
+          },
+        },
+        contact: {
+          email: 'novanda.arenta@gmail.com',
+          github: 'https://github.com/zenoxyn',
+          githubHandle: 'github.com/zenoxyn',
+          linkedin: 'https://www.linkedin.com/in/novanda-ega-arenta/',
+          linkedinHandle: 'in/novanda-ega-arenta',
+          instagram: {
+            url: 'https://www.instagram.com/novanda_arenta/',
+            handle: '@novanda_arenta',
+            enabled: true,
+          },
+        },
+      };
+
+      /* 6 Verified Skill Groups — Only Apache Spark / Spark MLlib displays descriptor */
+      const SKILL_CATEGORIES = [
+        {
+          id: 'programming',
+          number: '01',
+          title: { en: 'Programming', id: 'Pemrograman' },
+          items: [
+            { name: { en: 'C++', id: 'C++' } },
+            { name: { en: 'Python', id: 'Python' } },
+            { name: { en: 'JavaScript', id: 'JavaScript' } },
+            { name: { en: 'HTML & CSS', id: 'HTML & CSS' } },
+          ],
+        },
+        {
+          id: 'cs-fundamentals',
+          number: '02',
+          title: { en: 'Computer Science Fundamentals', id: 'Dasar Ilmu Komputer' },
+          items: [
+            { name: { en: 'Data Structures', id: 'Struktur Data' } },
+            { name: { en: 'Object-Oriented Programming', id: 'Pemrograman Berorientasi Objek' } },
+            { name: { en: 'Problem Solving', id: 'Pemecahan Masalah' } },
+          ],
+        },
+        {
+          id: 'ml-data',
+          number: '03',
+          title: { en: 'Machine Learning & Data', id: 'Machine Learning & Data' },
+          items: [
+            { name: { en: 'Machine Learning Fundamentals', id: 'Dasar Machine Learning' } },
+            { name: { en: 'Data Processing', id: 'Pemrosesan Data' } },
+            { name: { en: 'SQL / Database Fundamentals', id: 'Dasar SQL & Basis Data' } },
+            { name: { en: 'Scikit-learn', id: 'Scikit-learn' } },
+            {
+              name: { en: 'Apache Spark / Spark MLlib', id: 'Apache Spark / Spark MLlib' },
+              descriptor: {
+                en: 'Project-based exposure',
+                id: 'Pengalaman berbasis proyek',
+              },
+            },
+          ],
+        },
+        {
+          id: 'analysis',
+          number: '04',
+          title: { en: 'Analysis', id: 'Analisis' },
+          items: [
+            { name: { en: 'Systems Analysis Fundamentals', id: 'Dasar Analisis Sistem' } },
+            { name: { en: 'Requirements Analysis', id: 'Analisis Kebutuhan' } },
+            { name: { en: 'Workflow Modeling', id: 'Pemodelan Alur Kerja' } },
+            { name: { en: 'Data Analysis Fundamentals', id: 'Dasar Analisis Data' } },
+          ],
+        },
+        {
+          id: 'ai-assisted',
+          number: '05',
+          title: { en: 'AI-Assisted Software Development', id: 'Pengembangan Perangkat Lunak Berbantuan AI' },
+          items: [
+            { name: { en: 'AI-assisted coding workflows', id: 'Alur kerja pemrograman berbantuan AI' } },
+            { name: { en: 'Requirements-to-implementation workflows', id: 'Alur kerja dari kebutuhan ke implementasi' } },
+            { name: { en: 'Prompting and task decomposition', id: 'Penyusunan prompt dan dekomposisi tugas' } },
+            { name: { en: 'Code review and validation', id: 'Peninjauan dan validasi kode' } },
+            { name: { en: 'Debugging and iterative development', id: 'Debugging dan pengembangan iteratif' } },
+          ],
+        },
+        {
+          id: 'tools-cloud',
+          number: '06',
+          title: { en: 'Tools & Cloud', id: 'Alat & Cloud' },
+          items: [
+            { name: { en: 'Git / GitHub', id: 'Git / GitHub' } },
+            { name: { en: 'Cloud Computing Fundamentals', id: 'Dasar Komputasi Awan' } },
+            { name: { en: 'Canva', id: 'Canva' } },
+            { name: { en: 'CapCut', id: 'CapCut' } },
+          ],
+        },
+      ];
+
+      /* Curated Interactive Marquee Stack Items with Custom Vector Logos (Theme-Aware, Zero Blue) */
+      const SKILL_LOGOS = {
+        python: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.2 0-3.5 1.4-3.5 3v2h5.5v1H6.5C4.6 9 3.5 10.2 3.5 12.5S4.6 16 6.5 16H8v-2.2c0-1.6 1.2-2.8 2.8-2.8h3.4c1.2 0 2.3-1 2.3-2.3V6c0-1.6-1.3-3-4.5-3Z"/><path d="M12 21c3.2 0 3.5-1.4 3.5-3v-2H10v-1h7.5c1.9 0 3-1.2 3-3.5S19.4 8 17.5 8H16v2.2c0 1.6-1.2 2.8-2.8 2.8H9.8c-1.2 0-2.3 1-2.3 2.3V18c0 1.6 1.3 3 4.5 3Z"/><circle cx="10" cy="5.75" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="18.25" r="0.8" fill="currentColor" stroke="none"/></svg>`,
+        cpp: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"/><path d="M10.8 9.2a3.2 3.2 0 1 0 0 5.6"/><path d="M13.5 12h3"/><path d="M15 10.5v3"/><path d="M17.2 12h2"/><path d="M18.2 11v2"/></svg>`,
+        javascript: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M10.5 9.5v5.3a1.7 1.7 0 0 1-3 .9"/><path d="M17 10.4a1.7 1.7 0 0 0-1.6-.9c-1 0-1.7.6-1.7 1.4 0 1 1 1.3 2 1.7 1 .4 1.6.9 1.6 1.9 0 1-.8 1.7-2 1.7a2.3 2.3 0 0 1-2-.9"/></svg>`,
+        htmlcss: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13.5" y1="5.5" x2="10.5" y2="18.5"/></svg>`,
+        datastructures: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="13" r="2.2"/><circle cx="18" cy="13" r="2.2"/><circle cx="14.5" cy="19.5" r="1.8"/><circle cx="20.5" cy="19.5" r="1.8"/><path d="M10.6 6.8 7.4 11.2"/><path d="M13.4 6.8 16.6 11.2"/><path d="M17.1 15 15.4 17.9"/><path d="M18.9 15l1.1 2.8"/></svg>`,
+        scikitlearn: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M4 4.5v15"/><path d="M5.5 16.5c3.5 0 4.5-8 8.5-8s4.5-2.5 5.5-3.5"/><circle cx="8" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r="1.3" fill="currentColor" stroke="none"/></svg>`,
+        spark: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5"/></svg>`,
+        sql: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg>`,
+        systems: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="6" rx="1.5"/><rect x="13.5" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M7 10v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2"/><path d="M12 12v2"/></svg>`,
+        workflow: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="6.5" height="5" rx="1.2"/><polygon points="17.2 4 21 7 17.2 10 13.4 7 17.2 4"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.2"/><path d="M9.5 7h3.9"/><path d="M17.2 10v4.5"/><path d="M6.2 9.5V17h7.3"/></svg>`,
+        ai: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M12 9.2 14.8 12 12 14.8 9.2 12 12 9.2Z"/><path d="M9 3v3"/><path d="M15 3v3"/><path d="M9 18v3"/><path d="M15 18v3"/><path d="M3 9h3"/><path d="M3 15h3"/><path d="M18 9h3"/><path d="M18 15h3"/></svg>`,
+        git: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6" r="2.2"/><circle cx="17.5" cy="8.5" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><path d="M6.5 8.2v7.6"/><path d="M17.5 10.7c0 3.6-2.4 5.1-8.8 6.4"/></svg>`,
+        cloud: `<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a4.2 4.2 0 0 1 .5 9.5Z"/></svg>`,
+      };
+
+      const MARQUEE_ITEMS = [
+        { label: 'Python', icon: 'python', categoryId: 'programming' },
+        { label: 'C++', icon: 'cpp', categoryId: 'programming' },
+        { label: 'JavaScript', icon: 'javascript', categoryId: 'programming' },
+        { label: 'HTML & CSS', icon: 'htmlcss', categoryId: 'programming' },
+        { label: 'Data Structures', icon: 'datastructures', categoryId: 'cs-fundamentals' },
+        { label: 'Scikit-learn', icon: 'scikitlearn', categoryId: 'ml-data' },
+        { label: 'Apache Spark / MLlib', icon: 'spark', categoryId: 'ml-data' },
+        { label: 'SQL & Databases', icon: 'sql', categoryId: 'ml-data' },
+        { label: 'Systems Analysis', icon: 'systems', categoryId: 'analysis' },
+        { label: 'Workflow Modeling', icon: 'workflow', categoryId: 'analysis' },
+        { label: 'AI-Assisted Workflows', icon: 'ai', categoryId: 'ai-assisted' },
+        { label: 'Git / GitHub', icon: 'git', categoryId: 'tools-cloud' },
+        { label: 'Cloud Fundamentals', icon: 'cloud', categoryId: 'tools-cloud' },
+      ];
+
+      /* 6 Hidden Candidate Projects — Strictly kept hidden until owner promotion */
+      const PROJECTS = [
+        {
+          id: 'nutritumbuh',
+          title: 'NutriTumbuh',
+          shortDescription: {
+            en: 'Child nutrition monitoring and recommendation system designed to support stunting prevention for children aged 12–59 months; includes nutrition risk classification and hybrid food/menu recommendation using indicative information (not a medical diagnosis).',
+            id: 'Sistem pemantauan dan rekomendasi gizi anak untuk mendukung pencegahan stunting pada anak usia 12–59 bulan; mencakup klasifikasi risiko gizi dan rekomendasi makanan/menu hibrida berbasis informasi indikatif (bukan diagnosis medis).',
+          },
+          category: 'Machine Learning',
+          technologies: ['Python', 'Scikit-learn', 'Machine Learning'],
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+        {
+          id: 'fp-growth-mba',
+          title: 'FP-Growth Market Basket Analysis',
+          shortDescription: {
+            en: 'Market basket analysis using Dunnhumby The Complete Journey transaction data covering frequent itemset mining, association rule analysis, and experimentation with minimum support and confidence.',
+            id: 'Analisis keranjang belanja menggunakan data transaksi Dunnhumby The Complete Journey yang mencakup frequent itemset mining, analisis aturan asosiasi, serta eksperimen nilai minimum support dan confidence.',
+          },
+          category: 'Machine Learning',
+          secondaryCategories: ['Analysis'],
+          technologies: ['Python', 'Apache Spark', 'Spark MLlib', 'FP-Growth'],
+          personalContribution: {
+            en: 'Experiment and result evaluation',
+            id: 'Eksperimen dan evaluasi hasil',
+          },
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+        {
+          id: 'nihongo-journey',
+          title: 'Nihongo Journey',
+          shortDescription: {
+            en: 'A Japanese-learning application project built with web application tooling and structured AI-assisted development.',
+            id: 'Proyek aplikasi pembelajaran bahasa Jepang yang dikembangkan dengan alur kerja pengembangan berbantuan AI.',
+          },
+          category: 'AI-Assisted Software Development',
+          secondaryCategories: ['Software Development'],
+          technologies: ['Laravel', 'PostgreSQL', 'Blade', 'Tailwind CSS', 'Vanilla JavaScript'],
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+        {
+          id: 'pacotta',
+          title: 'Pacotta',
+          shortDescription: {
+            en: 'An academic cake-ordering system project with requirements documentation, system workflow, WBS, activity diagrams, and system design artifacts.',
+            id: 'Proyek akademik sistem pemesanan kue dengan dokumentasi kebutuhan, alur kerja sistem, WBS, diagram aktivitas, dan desain sistem.',
+          },
+          category: 'Analysis',
+          secondaryCategories: ['Software Development'],
+          technologies: ['Systems Analysis', 'Workflow Modeling'],
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+        {
+          id: 'python-oop-game',
+          title: 'Python OOP Game Project',
+          shortDescription: {
+            en: 'A Python learning project applying object-oriented programming principles.',
+            id: 'Proyek pembelajaran Python yang menerapkan prinsip pemrograman berorientasi objek (OOP).',
+          },
+          category: 'Software Development',
+          secondaryCategories: ['Academic Projects'],
+          technologies: ['Python'],
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+        {
+          id: 'ecommerce-app',
+          title: 'E-Commerce Application',
+          shortDescription: {
+            en: 'An academic e-commerce software development project.',
+            id: 'Proyek akademik pengembangan aplikasi e-commerce.',
+          },
+          category: 'Software Development',
+          secondaryCategories: ['Academic Projects'],
+          technologies: ['Software Development'],
+          status: 'Candidate',
+          featured: false,
+          visibility: 'hidden',
+        },
+      ];
+
+      /* Verified Experience & Education Records */
+      const EXPERIENCES = [
+        {
+          id: 'ta-unesa',
+          number: '01',
+          role: { en: 'Teaching Assistant', id: 'Asisten Praktikum' },
+          organization: 'Universitas Negeri Surabaya',
+          period: { en: 'August 2025 – August 2026', id: 'Agustus 2025 – Agustus 2026' },
+          highlights: {
+            en: [
+              'Guided 36 students in Basic Programming and Data Structures laboratory sessions.',
+              'Prepared laboratory modules and exercises.',
+              'Evaluated student assignments and laboratory reports.',
+              'Supervised practical project demonstrations.',
+            ],
+            id: [
+              'Membimbing 36 mahasiswa dalam sesi praktikum Pemrograman Dasar dan Struktur Data.',
+              'Menyusun modul serta latihan praktikum.',
+              'Mengevaluasi tugas mahasiswa dan laporan praktikum.',
+              'Mengawasi demonstrasi proyek praktikum.',
+            ],
+          },
+        },
+        {
+          id: 'topscore-cpns',
+          number: '02',
+          role: { en: 'Question Bank Administrator', id: 'Administrator Bank Soal' },
+          organization: 'Top Score CPNS',
+          period: { en: 'November 2023 – June 2024', id: 'November 2023 – Juni 2024' },
+          highlights: {
+            en: [
+              'Managed question availability on the website.',
+              'Uploaded at least 50 questions daily.',
+              'Assigned question weights based on CPNS test standards.',
+            ],
+            id: [
+              'Mengelola ketersediaan soal pada situs web.',
+              'Mengunggah minimal 50 soal setiap hari.',
+              'Menetapkan pembobotan soal sesuai standar tes CPNS.',
+            ],
+          },
+        },
+        {
+          id: 'scout-sdn',
+          number: '03',
+          role: { en: 'Scout Trainer', id: 'Pembina / Pelatih Pramuka' },
+          organization: 'SDN Pulo Lor 1',
+          period: { en: 'October 2023 – January 2024', id: 'Oktober 2023 – Januari 2024' },
+          highlights: {
+            en: [
+              'Conducted weekly Scout training sessions.',
+              'Guided and prepared students for competitions.',
+            ],
+            id: [
+              'Melaksanakan sesi latihan Pramuka mingguan.',
+              'Membimbing dan mempersiapkan siswa untuk perlombaan.',
+            ],
+          },
+        },
+        {
+          id: 'giatops-sman3',
+          number: '04',
+          role: { en: 'Head of Giatops Division', id: 'Kepala Bidang Giatops' },
+          organization: 'Scout Organization, SMA Negeri 3 Jombang',
+          period: { en: 'November 2022 – October 2023', id: 'November 2022 – Oktober 2023' },
+          highlights: {
+            en: [
+              'Planned operational activities.',
+              'Coordinated Scout activities.',
+              'Prepared activity reports.',
+            ],
+            id: [
+              'Merencanakan kegiatan operasional.',
+              'Mengoordinasikan pelaksanaan kegiatan Pramuka.',
+              'Menyusun laporan kegiatan.',
+            ],
+          },
+        },
+      ];
+
+      const EDUCATION = [
+        {
+          id: 'unesa',
+          index: '01',
+          institution: 'Universitas Negeri Surabaya',
+          program: { en: 'Informatics Engineering', id: 'Teknik Informatika' },
+          period: { en: 'August 2024 – Present', id: 'Agustus 2024 – Sekarang' },
+        },
+        {
+          id: 'sman3-jombang',
+          index: '02',
+          institution: 'SMA Negeri 3 Jombang',
+          program: { en: 'Mathematics and Science', id: 'Matematika dan Ilmu Pengetahuan Alam (MIPA)' },
+          period: { en: 'July 2021 – May 2024', id: 'Juli 2021 – Mei 2024' },
+        },
+      ];
+
+      /* Certifications — Empty per resume.md (keeps section & nav link hidden) */
+      const CERTIFICATIONS = [];
+
+      /* Bilingual UI Translations Dictionary */
+      const TRANSLATIONS = {
+        en: {
+          seo: {
+            title: 'Novanda Ega Arenta — Personal Portfolio',
+            description:
+              'Personal portfolio of Novanda Ega Arenta, an Informatics Engineering student exploring Machine Learning, Systems & Data Analysis, and AI-Assisted Software Development.',
+          },
+          nav: {
+            home: 'Home',
+            about: 'About',
+            skills: 'Skills',
+            projects: 'Projects',
+            experience: 'Experience',
+            certifications: 'Certifications',
+            contact: 'Contact',
+            openMenu: 'Open navigation menu',
+            closeMenu: 'Close navigation menu',
+            languageLabel: 'Language switcher',
+            primaryLabel: 'Primary navigation',
+            switchToLight: 'Switch to light theme',
+            switchToDark: 'Switch to dark theme',
+          },
+          hero: {
+            exploreProjects: 'Explore My Projects',
+            getInTouch: 'Get in Touch',
+          },
+          about: {
+            eyebrow: 'About',
+            titleBefore: 'Structured thinking, ',
+            titleEmphasis: 'hands-on',
+            titleAfter: ' growth.',
+            subtitle: 'A grounded overview of my academic focus and how I approach technical learning.',
+            focusTitle: 'Main Areas of Interest',
+          },
+          skills: {
+            eyebrow: 'Capabilities',
+            titleBefore: 'Foundations & ',
+            titleEmphasis: 'working tools.',
+            titleAfter: '',
+            subtitle: 'Core technical areas built through university coursework, laboratory mentoring, and project exploration.',
+          },
+          projects: {
+            eyebrow: 'Selected Work',
+            titleBefore: 'Projects & ',
+            titleEmphasis: 'case studies.',
+            titleAfter: '',
+            subtitle: 'Every published project is documented transparently with verified scope, contribution, and limitations.',
+            featuredTitle: 'Featured Projects',
+            archiveTitle: 'Project Archive',
+            showArchive: 'Show Archive',
+            hideArchive: 'Hide Archive',
+            allCategories: 'All Categories',
+            searchPlaceholder: 'Search projects or technologies...',
+            viewDetails: 'View Details',
+            repository: 'Repository',
+            liveDemo: 'Live Demo',
+            emptyTitle: 'Projects Under Curation',
+            emptyDescription:
+              'Selected project case studies are currently being documented and verified before publication. Check back soon, or visit GitHub to explore ongoing code and learning repositories.',
+            emptyCta: 'Visit GitHub Profile',
+            emptyMetaLabel: 'Curation Status',
+            emptySteps: [
+              {
+                num: '01',
+                label: 'Scope & Context',
+                note: 'Documenting real problem boundaries',
+                detail: 'Defining each project context, constraints, and real academic or practical goals before drafting write-ups.',
+              },
+              {
+                num: '02',
+                label: 'Verification',
+                note: 'Reviewing personal contributions & outputs',
+                detail: 'Cross-checking individual contribution, tooling, AI-assisted workflows, and verified outcomes without exaggeration.',
+              },
+              {
+                num: '03',
+                label: 'Publication',
+                note: 'Releasing transparent case studies',
+                detail: 'Promoting approved entries from hidden drafts to public case studies alongside clean repositories and previews.',
+              },
+            ],
+            noFilterMatch: 'No published projects match the current filter.',
+            modalSections: {
+              overview: 'Overview',
+              problem: 'Problem',
+              objectives: 'Objectives',
+              technicalApproach: 'Technical Approach',
+              technologies: 'Technologies',
+              personalContribution: 'Personal Contribution',
+              aiAssistance: 'AI-Assisted Workflow',
+              results: 'Results',
+              limitations: 'Limitations',
+              lessonsLearned: 'Lessons Learned',
+              links: 'Links',
+            },
+          },
+          experience: {
+            eyebrow: 'Background',
+            titleBefore: 'Experience & ',
+            titleEmphasis: 'education.',
+            titleAfter: '',
+            subtitle: 'Academic mentoring, operational administration, and organizational leadership milestones.',
+            milestonesTitle: 'Experience Milestones',
+            educationTitle: 'Education',
+          },
+          certifications: {
+            eyebrow: 'Credentials',
+            titleBefore: 'Certifications & ',
+            titleEmphasis: 'learning.',
+            titleAfter: '',
+            subtitle: 'Verified certifications and structured technical learning programs.',
+            groups: {
+              completedCertifications: 'Completed Certifications',
+              completedLearningPrograms: 'Completed Learning Programs',
+              currentlyLearning: 'Currently Learning',
+              upcomingExaminations: 'Upcoming Examinations',
+            },
+            viewCredential: 'View Credential',
+            viewOnLinkedIn: 'View on LinkedIn',
+          },
+          contact: {
+            eyebrow: 'Contact',
+            titleBefore: 'Start a ',
+            titleEmphasis: 'conversation.',
+            titleAfter: '',
+            description:
+              'Open to academic discussions, collaborative technical learning, and future internship inquiries. Reach out directly through any of the verified channels.',
+            emailLabel: 'Email',
+            githubLabel: 'GitHub',
+            linkedinLabel: 'LinkedIn',
+            instagramLabel: 'Instagram',
+            copyEmail: 'Copy Email',
+            copiedFeedback: 'Email copied to clipboard.',
+            copiedButton: 'Copied',
+          },
+          footer: {
+            rights: 'All rights reserved.',
+            backToTop: 'Back to top',
+          },
+          common: {
+            close: 'Close',
+            skipToContent: 'Skip to main content',
+            inspectPortrait: 'Inspect portrait frame',
+            portraitModalEyebrow: 'Profile Plate · 01 / NE',
+            themeLightToast: 'Switched to Savanna Limestone (Light)',
+            themeDarkToast: 'Switched to Savanna Obsidian (Dark)',
+            langToast: 'Language set to English',
+            skillFocusToast: 'Highlighted in Skills:',
+            expFocusHint: 'Click any row to pin focus',
+            interestHint: 'Jump to related skills',
+          },
+        },
+        id: {
+          seo: {
+            title: 'Novanda Ega Arenta — Portofolio Pribadi',
+            description:
+              'Portofolio pribadi Novanda Ega Arenta, mahasiswa Teknik Informatika yang mengeksplorasi Machine Learning, Analisis Sistem & Data, dan Pengembangan Perangkat Lunak Berbantuan AI.',
+          },
+          nav: {
+            home: 'Beranda',
+            about: 'Tentang',
+            skills: 'Keahlian',
+            projects: 'Proyek',
+            experience: 'Pengalaman',
+            certifications: 'Sertifikasi',
+            contact: 'Kontak',
+            openMenu: 'Buka menu navigasi',
+            closeMenu: 'Tutup menu navigasi',
+            languageLabel: 'Pengalih bahasa',
+            primaryLabel: 'Navigasi utama',
+            switchToLight: 'Ganti ke tema terang',
+            switchToDark: 'Ganti ke tema gelap',
+          },
+          hero: {
+            exploreProjects: 'Lihat Proyek Saya',
+            getInTouch: 'Hubungi Saya',
+          },
+          about: {
+            eyebrow: 'Tentang',
+            titleBefore: 'Berpikir terstruktur, ',
+            titleEmphasis: 'bertumbuh',
+            titleAfter: ' lewat praktik.',
+            subtitle: 'Gambaran singkat mengenai fokus akademik dan cara saya mempelajari teknologi.',
+            focusTitle: 'Bidang Minat Utama',
+          },
+          skills: {
+            eyebrow: 'Keahlian',
+            titleBefore: 'Fondasi & ',
+            titleEmphasis: 'perangkat kerja.',
+            titleAfter: '',
+            subtitle: 'Kemampuan inti yang diasah melalui perkuliahan, asistensi praktikum, dan eksplorasi proyek.',
+          },
+          projects: {
+            eyebrow: 'Karya Pilihan',
+            titleBefore: 'Proyek & ',
+            titleEmphasis: 'studi kasus.',
+            titleAfter: '',
+            subtitle: 'Setiap proyek yang dipublikasikan didokumentasikan secara transparan beserta cakupan, kontribusi, dan keterbatasannya.',
+            featuredTitle: 'Proyek Unggulan',
+            archiveTitle: 'Arsip Proyek',
+            showArchive: 'Tampilkan Arsip',
+            hideArchive: 'Sembunyikan Arsip',
+            allCategories: 'Semua Kategori',
+            searchPlaceholder: 'Cari proyek atau teknologi...',
+            viewDetails: 'Lihat Detail',
+            repository: 'Repositori',
+            liveDemo: 'Demo Langsung',
+            emptyTitle: 'Proyek Sedang Dikurasi',
+            emptyDescription:
+              'Studi kasus proyek pilihan saat ini sedang didokumentasikan dan diverifikasi sebelum dipublikasikan. Silakan periksa kembali nanti atau kunjungi GitHub untuk melihat repositori yang sedang dikembangkan.',
+            emptyCta: 'Kunjungi Profil GitHub',
+            emptyMetaLabel: 'Status Kurasi',
+            emptySteps: [
+              {
+                num: '01',
+                label: 'Ruang Lingkup',
+                note: 'Mendokumentasikan batasan masalah nyata',
+                detail: 'Merumuskan konteks proyek, batasan teknis, serta tujuan akademik maupun praktis secara jelas sebelum ditulis.',
+              },
+              {
+                num: '02',
+                label: 'Verifikasi',
+                note: 'Meninjau kontribusi pribadi & keluaran',
+                detail: 'Memastikan kontribusi individu, teknologi yang digunakan, alur kerja berbantuan AI, serta hasil terverifikasi secara jujur.',
+              },
+              {
+                num: '03',
+                label: 'Publikasi',
+                note: 'Merilis studi kasus secara transparan',
+                detail: 'Mempromosikan proyek yang telah disetujui dari draf tersembunyi menjadi studi kasus publik lengkap dengan repositori.',
+              },
+            ],
+            noFilterMatch: 'Tidak ada proyek publik yang sesuai dengan filter saat ini.',
+            modalSections: {
+              overview: 'Ringkasan',
+              problem: 'Permasalahan',
+              objectives: 'Tujuan',
+              technicalApproach: 'Pendekatan Teknis',
+              technologies: 'Teknologi',
+              personalContribution: 'Kontribusi Pribadi',
+              aiAssistance: 'Alur Kerja Berbantuan AI',
+              results: 'Hasil',
+              limitations: 'Keterbatasan',
+              lessonsLearned: 'Pembelajaran',
+              links: 'Tautan',
+            },
+          },
+          experience: {
+            eyebrow: 'Latar Belakang',
+            titleBefore: 'Pengalaman & ',
+            titleEmphasis: 'pendidikan.',
+            titleAfter: '',
+            subtitle: 'Perjalanan asistensi akademik, administrasi operasional, dan kepemimpinan organisasi.',
+            milestonesTitle: 'Rekam Jejak Pengalaman',
+            educationTitle: 'Pendidikan',
+          },
+          certifications: {
+            eyebrow: 'Kredensial',
+            titleBefore: 'Sertifikasi & ',
+            titleEmphasis: 'pembelajaran.',
+            titleAfter: '',
+            subtitle: 'Sertifikasi terverifikasi dan program pembelajaran teknis terstruktur.',
+            groups: {
+              completedCertifications: 'Sertifikasi Selesai',
+              completedLearningPrograms: 'Program Pembelajaran Selesai',
+              currentlyLearning: 'Sedang Dipelajari',
+              upcomingExaminations: 'Ujian Mendatang',
+            },
+            viewCredential: 'Lihat Kredensial',
+            viewOnLinkedIn: 'Lihat di LinkedIn',
+          },
+          contact: {
+            eyebrow: 'Kontak',
+            titleBefore: 'Mulai ',
+            titleEmphasis: 'percakapan.',
+            titleAfter: '',
+            description:
+              'Terbuka untuk diskusi akademik, kolaborasi pembelajaran teknis, maupun informasi magang di masa mendatang. Hubungi langsung melalui kanal terverifikasi berikut.',
+            emailLabel: 'Email',
+            githubLabel: 'GitHub',
+            linkedinLabel: 'LinkedIn',
+            instagramLabel: 'Instagram',
+            copyEmail: 'Salin Email',
+            copiedFeedback: 'Alamat email berhasil disalin.',
+            copiedButton: 'Tersalin',
+          },
+          footer: {
+            rights: 'Hak cipta dilindungi.',
+            backToTop: 'Kembali ke atas',
+          },
+          common: {
+            close: 'Tutup',
+            skipToContent: 'Lewati ke konten utama',
+            inspectPortrait: 'Lihat detail bingkai potret',
+            portraitModalEyebrow: 'Bingkai Profil · 01 / NE',
+            themeLightToast: 'Beralih ke tema terang (Savanna Limestone)',
+            themeDarkToast: 'Beralih ke tema gelap (Savanna Obsidian)',
+            langToast: 'Bahasa diubah ke Indonesia',
+            skillFocusToast: 'Menyorot di bagian Keahlian:',
+            expFocusHint: 'Klik baris mana saja untuk menyorot',
+            interestHint: 'Lihat keahlian terkait',
+          },
+        },
+      };
+
+      /* ===================================================================
+       * 2. CENTRAL VISIBILITY & FILTERING UTILITIES
+       * =================================================================== */
+      function getVisibleProjects(includeArchived = false) {
+        return PROJECTS.filter((project) => {
+          if (project.visibility !== 'public') return false;
+          if (project.status === 'Candidate' || project.status === 'Reviewing') return false;
+          if (project.status === 'Archived' && !includeArchived) return false;
+          return (
+            project.status === 'Approved' ||
+            project.status === 'Featured' ||
+            (includeArchived && project.status === 'Archived')
+          );
+        });
+      }
+
+      function splitFeaturedAndArchive(publicProjects) {
+        const featured = publicProjects.filter((p) => p.featured === true || p.status === 'Featured');
+        const featuredIds = new Set(featured.map((p) => p.id));
+        const archive = publicProjects.filter((p) => !featuredIds.has(p.id));
+        return { featured, archive };
+      }
+
+      function getPublicCertificationsByGroup() {
+        const publicCerts = CERTIFICATIONS.filter((c) => c.visibility === 'public');
+        const groups = {};
+        publicCerts.forEach((cert) => {
+          if (!groups[cert.group]) groups[cert.group] = [];
+          groups[cert.group].push(cert);
+        });
+        return groups;
+      }
+
+      function hasPublicCertifications() {
+        return CERTIFICATIONS.some((c) => c.visibility === 'public');
+      }
+
+      /* ===================================================================
+       * 3. APPLICATION STATE, THEME ENGINE & ENVIRONMENT DETECTION
+       * =================================================================== */
+      const STORAGE_KEY = 'portfolio-language';
+      const THEME_STORAGE_KEY = 'portfolio-theme';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const pointerFineQuery = window.matchMedia('(pointer: fine)');
+
+      let currentLang = 'en';
+      try {
+        const savedLang = localStorage.getItem(STORAGE_KEY);
+        if (savedLang === 'en' || savedLang === 'id') currentLang = savedLang;
+      } catch (_) {}
+
+      let currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') currentTheme = savedTheme;
+      } catch (_) {}
+
+      let activeSectionId = 'home';
+      let navClickLockId = null;
+      let navClickLockTimer = null;
+      let archiveExpanded = false;
+      let selectedCategory = 'ALL';
+      let searchQuery = '';
+      let lastFocusedBeforeModal = null;
+      let activeCurationStep = 0;
+      let pinnedExperienceId = null;
+      let pinnedSkillKey = null;
+      let toastTimer = null;
+
+      function isLightTheme() {
+        return currentTheme === 'light';
+      }
+
+      function showEditorialToast(message) {
+        const toast = document.getElementById('editorial-toast');
+        const text = document.getElementById('editorial-toast-text');
+        if (!toast || !text || !message) return;
+        text.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2400);
+      }
+
+      function updateThemeToggleUI() {
+        const btn = document.getElementById('theme-toggle-btn');
+        const sunIcon = document.getElementById('icon-theme-sun');
+        const moonIcon = document.getElementById('icon-theme-moon');
+        if (!btn || !sunIcon || !moonIcon) return;
+
+        const tNav = TRANSLATIONS[currentLang].nav;
+        const light = isLightTheme();
+        sunIcon.classList.toggle('hidden', light);
+        moonIcon.classList.toggle('hidden', !light);
+
+        const label = light ? tNav.switchToDark : tNav.switchToLight;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-pressed', String(light));
+      }
+
+      function applyTheme(theme, persist = true) {
+        if (theme !== 'light' && theme !== 'dark') return;
+        const changed = theme !== currentTheme;
+        currentTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, theme);
+          } catch (_) {}
+        }
+
+        const metaTheme = document.getElementById('theme-color-meta');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#F4F1E8' : '#0B0E0C');
+        }
+
+        const favicon = document.getElementById('site-favicon');
+        if (favicon) {
+          const bgHex = theme === 'light' ? '%23141915' : '%23F3EFE2';
+          const fgHex = theme === 'light' ? '%23F4F1E8' : '%230B0E0C';
+          favicon.setAttribute(
+            'href',
+            `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='${bgHex}'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='${fgHex}'%3EN%3C/text%3E%3C/svg%3E`
+          );
+        }
+
+        updateThemeToggleUI();
+
+        if (persist && changed) {
+          const activeIcon = document.getElementById(isLightTheme() ? 'icon-theme-moon' : 'icon-theme-sun');
+          if (activeIcon && !prefersReducedMotion.matches) {
+            activeIcon.classList.remove('theme-icon-spin');
+            void activeIcon.offsetWidth;
+            activeIcon.classList.add('theme-icon-spin');
+          }
+          const btn = document.getElementById('theme-toggle-btn');
+          if (btn && typeof window.__triggerBgRipple === 'function') {
+            const rect = btn.getBoundingClientRect();
+            window.__triggerBgRipple(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          }
+          const tc = TRANSLATIONS[currentLang].common;
+          showEditorialToast(isLightTheme() ? tc.themeLightToast : tc.themeDarkToast);
+        }
+
+        if (typeof window.__redrawBgTerrain === 'function') {
+          window.__redrawBgTerrain();
+        }
+      }
+
+      /* Jump smoothly to a Skill Bento Cell and briefly pulse its highlight border */
+      function focusSkillCategory(categoryId, labelText) {
+        const cell = document.querySelector(`[data-skill-cat="${categoryId}"]`);
+        if (!cell) return;
+
+        cell.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+          block: 'center',
+        });
+
+        document.querySelectorAll('[data-skill-cat].is-highlighted').forEach((el) => {
+          el.classList.remove('is-highlighted');
+        });
+        cell.classList.add('is-highlighted');
+
+        clearTimeout(window.__skillHighlightTimer);
+        window.__skillHighlightTimer = setTimeout(() => {
+          cell.classList.remove('is-highlighted');
+        }, 2600);
+
+        if (labelText) {
+          showEditorialToast(`${TRANSLATIONS[currentLang].common.skillFocusToast} ${labelText}`);
+        }
+      }
+
+      /* Profile Image Graceful Fallback Handler */
+      window.__showProfileFallback = function () {
+        const img = document.getElementById('hero-profile-img');
+        const fallback = document.getElementById('hero-profile-fallback');
+        if (img) img.classList.add('hidden');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderEditorialHeading(targetEl, before, emphasis, after) {
+        if (!targetEl) return;
+        targetEl.innerHTML =
+          escapeHtml(before) +
+          (emphasis ? `<span class="serif-emphasis font-normal text-straw">${escapeHtml(emphasis)}</span>` : '') +
+          escapeHtml(after);
+      }
+
+      /* ===================================================================
+       * 4. RENDER FUNCTIONS
+       * =================================================================== */
+      function getNavItems() {
+        const t = TRANSLATIONS[currentLang].nav;
+        const items = [
+          { id: 'home', label: t.home },
+          { id: 'about', label: t.about },
+          { id: 'skills', label: t.skills },
+          { id: 'projects', label: t.projects },
+          { id: 'experience', label: t.experience },
+        ];
+        if (hasPublicCertifications()) {
+          items.push({ id: 'certifications', label: t.certifications });
+        }
+        items.push({ id: 'contact', label: t.contact });
+        return items;
+      }
+
+      function renderNavigation() {
+        const t = TRANSLATIONS[currentLang];
+        const items = getNavItems();
+
+        const desktopNav = document.getElementById('desktop-nav');
+        const desktopContainer = document.getElementById('desktop-nav-links');
+        const mobileContainer = document.getElementById('mobile-nav-links');
+        const langGroup = document.getElementById('lang-toggle-group');
+        const skipLink = document.getElementById('skip-link');
+
+        if (desktopNav) desktopNav.setAttribute('aria-label', t.nav.primaryLabel);
+        if (langGroup) langGroup.setAttribute('aria-label', t.nav.languageLabel);
+        if (skipLink) skipLink.textContent = t.common.skipToContent;
+
+        desktopContainer.innerHTML = items
+          .map(
+            (item) => `
+            <a
+              href="#${item.id}"
+              data-nav-id="${item.id}"
+              data-ripple
+              class="interactive-press inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                activeSectionId === item.id ? 'text-cream' : 'text-creamSoft hover:text-cream'
+              }"
+            >
+              ${escapeHtml(item.label)}
+            </a>`
+          )
+          .join('');
+
+        mobileContainer.innerHTML = items
+          .map(
+            (item) => `
+            <li>
+              <a
+                href="#${item.id}"
+                data-mobile-link="${item.id}"
+                data-ripple
+                class="interactive-press flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  activeSectionId === item.id
+                    ? 'border border-hairlineStrong bg-elevated text-cream'
+                    : 'text-creamSoft hover:bg-surface hover:text-cream'
+                }"
+              >
+                <span>${escapeHtml(item.label)}</span>
+                <span aria-hidden="true" class="text-xs text-moss">&rarr;</span>
+              </a>
+            </li>`
+          )
+          .join('');
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className =
+            'interactive-press min-h-[36px] min-w-[40px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ' +
+            (isActive ? 'bg-cream text-obsidian' : 'text-creamSoft hover:text-cream');
+        });
+
+        mobileContainer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+
+        requestAnimationFrame(updateActiveNavPill);
+      }
+
+      function updateActiveNavPill() {
+        const pill = document.getElementById('nav-active-pill');
+        const activeLink = document.querySelector(`#desktop-nav-links a[data-nav-id="${activeSectionId}"]`);
+        if (!pill || !activeLink) {
+          if (pill) pill.style.opacity = '0';
+          return;
+        }
+        pill.style.width = `${activeLink.offsetWidth}px`;
+        pill.style.transform = `translate3d(${activeLink.offsetLeft}px, -50%, 0)`;
+        pill.style.opacity = '1';
+
+        document.querySelectorAll('#desktop-nav-links a').forEach((a) => {
+          const isCurrent = a.getAttribute('data-nav-id') === activeSectionId;
+          a.classList.toggle('text-cream', isCurrent);
+          a.classList.toggle('text-creamSoft', !isCurrent);
+          if (isCurrent) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+
+        document.querySelectorAll('#mobile-nav-links a').forEach((a) => {
+          const isCurrent = a.getAttribute('data-mobile-link') === activeSectionId;
+          a.classList.toggle('border', isCurrent);
+          a.classList.toggle('border-hairlineStrong', isCurrent);
+          a.classList.toggle('bg-elevated', isCurrent);
+          a.classList.toggle('text-cream', isCurrent);
+          a.classList.toggle('text-creamSoft', !isCurrent);
+          if (isCurrent) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      function lockActiveSectionOnClick(sectionId) {
+        if (!sectionId) return;
+        activeSectionId = sectionId;
+        navClickLockId = sectionId;
+        updateActiveNavPill();
+        clearTimeout(navClickLockTimer);
+        navClickLockTimer = setTimeout(() => {
+          navClickLockId = null;
+          updateActiveSectionFromScroll();
+        }, 850);
+      }
+
+      function releaseNavClickLock() {
+        if (!navClickLockId) return;
+        clearTimeout(navClickLockTimer);
+        navClickLockId = null;
+      }
+
+      function renderHero() {
+        const t = TRANSLATIONS[currentLang];
+        document.getElementById('hero-positioning').textContent = PROFILE.positioning[currentLang];
+
+        const hParts = PROFILE.headlineParts[currentLang];
+        renderEditorialHeading(
+          document.getElementById('hero-headline'),
+          hParts.before,
+          hParts.emphasis,
+          hParts.after
+        );
+
+        document.getElementById('hero-description').textContent = PROFILE.heroDescription[currentLang];
+        document.getElementById('hero-cta-primary').textContent = t.hero.exploreProjects;
+        document.getElementById('hero-cta-secondary').textContent = t.hero.getInTouch;
+        document.getElementById('hero-caption-school').textContent = PROFILE.educationCaption[currentLang];
+
+        const img = document.getElementById('hero-profile-img');
+        if (img) img.setAttribute('alt', PROFILE.photo.alt[currentLang]);
+
+        const photoLayer = document.getElementById('hero-photo-layer');
+        if (photoLayer) photoLayer.setAttribute('aria-label', t.common.inspectPortrait);
+
+        const pill = document.getElementById('hero-internship-pill');
+        const pillText = document.getElementById('hero-internship-text');
+        if (PROFILE.internshipStatus.enabled) {
+          pill.classList.remove('hidden');
+          pill.classList.add('inline-flex');
+          pillText.textContent = PROFILE.internshipStatus.label[currentLang];
+        } else {
+          pill.classList.add('hidden');
+          pill.classList.remove('inline-flex');
+        }
+      }
+
+      function renderAbout() {
+        const t = TRANSLATIONS[currentLang].about;
+        document.getElementById('about-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('about-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('about-subtitle').textContent = t.subtitle;
+        document.getElementById('about-focus-title').textContent = t.focusTitle;
+
+        const proseWrap = document.getElementById('about-prose-wrapper');
+        const paragraphs = PROFILE.aboutParagraphs[currentLang];
+        proseWrap.innerHTML = paragraphs
+          .map((para, idx) => {
+            const wordsHtml = para
+              .split(' ')
+              .map((w) => `<span class="lightup-word">${escapeHtml(w)}</span>`)
+              .join(' ');
+            const leadClass =
+              idx === 0
+                ? 'font-heading text-xl font-medium leading-[1.52] tracking-[-0.01em] text-cream sm:text-[23px]'
+                : 'text-base leading-[1.78] text-creamSoft sm:text-[17px]';
+            return `<p class="${leadClass}">${wordsHtml}</p>`;
+          })
+          .join('');
+
+        // Interactive Numbered Editorial Interest Index
+        const interestsList = document.getElementById('about-interests-list');
+        interestsList.innerHTML = PROFILE.interests
+          .map(
+            (item, idx) => `
+            <li>
+              <button
+                type="button"
+                data-interest-target="${escapeHtml(item.skillCategoryId)}"
+                data-interest-label="${escapeHtml(item[currentLang])}"
+                data-ripple
+                title="${escapeHtml(TRANSLATIONS[currentLang].common.interestHint)}"
+                class="interactive-press group flex w-full items-center justify-between gap-4 rounded-md px-2 py-3.5 text-left text-[15px] font-medium text-cream hover:bg-surface/80"
+              >
+                <span class="transition-transform duration-200 group-hover:translate-x-1">${escapeHtml(item[currentLang])}</span>
+                <span class="inline-flex shrink-0 items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-[0.12em] text-moss transition-colors group-hover:text-straw">0${idx + 1}</span>
+                  <svg aria-hidden="true" class="h-3.5 w-3.5 text-creamMuted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-straw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </button>
+            </li>`
+          )
+          .join('');
+
+        interestsList.querySelectorAll('[data-interest-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            focusSkillCategory(
+              btn.getAttribute('data-interest-target'),
+              btn.getAttribute('data-interest-label')
+            );
+          });
+        });
+
+        updateAboutWordLightup();
+      }
+
+      function renderSkills() {
+        const t = TRANSLATIONS[currentLang].skills;
+        document.getElementById('skills-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('skills-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('skills-subtitle').textContent = t.subtitle;
+
+        // Interactive Editorial Logo Conveyor Belt (Marquee)
+        const marqueeTrack = document.getElementById('skills-marquee-track');
+        const renderMarqueeChip = (item) => `
+          <button
+            type="button"
+            data-marquee-cat="${escapeHtml(item.categoryId)}"
+            data-marquee-label="${escapeHtml(item.label)}"
+            data-ripple
+            class="marquee-logo-chip interactive-press group inline-flex shrink-0 items-center gap-2.5 rounded-lg border border-hairline bg-surface/95 py-1.5 pr-3.5 pl-1.5 text-left hover:bg-elevated"
+          >
+            <span
+              aria-hidden="true"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-hairlineStrong bg-elevated text-moss transition-all duration-200 group-hover:scale-105 group-hover:border-moss/60 group-hover:bg-mossDeep/70 group-hover:text-straw"
+            >
+              ${SKILL_LOGOS[item.icon] || ''}
+            </span>
+            <span class="font-heading text-[13px] font-semibold tracking-[0.04em] uppercase text-creamSoft transition-colors group-hover:text-cream">
+              ${escapeHtml(item.label)}
+            </span>
+          </button>`;
+
+        if (prefersReducedMotion.matches) {
+          marqueeTrack.className = 'flex flex-wrap items-center gap-2.5';
+          marqueeTrack.style.transform = 'none';
+          marqueeTrack.innerHTML = MARQUEE_ITEMS.map(renderMarqueeChip).join('');
+        } else {
+          marqueeTrack.className = 'marquee-track items-center';
+          const singleSequence = MARQUEE_ITEMS.map(
+            (item) => `<span class="inline-flex shrink-0 items-center pr-3.5">${renderMarqueeChip(item)}</span>`
+          ).join('');
+          marqueeTrack.innerHTML = singleSequence + singleSequence;
+        }
+
+        marqueeTrack.querySelectorAll('[data-marquee-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            focusSkillCategory(
+              btn.getAttribute('data-marquee-cat'),
+              btn.getAttribute('data-marquee-label')
+            );
+          });
+        });
+
+        // Seamless 6-Cell Architectural Hairline Bento Matrix
+        const grid = document.getElementById('skills-grid');
+        grid.innerHTML = SKILL_CATEGORIES.map(
+          (cat) => `
+            <article
+              data-skill-cat="${escapeHtml(cat.id)}"
+              class="spotlight-cell group flex flex-col justify-between p-6 sm:p-7"
+            >
+              <span aria-hidden="true" class="bento-accent-bar"></span>
+              <div>
+                <div class="mb-5 flex items-start justify-between gap-3">
+                  <h3 class="font-heading text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-cream lg:text-[19px]">
+                    ${escapeHtml(cat.title[currentLang])}
+                  </h3>
+                  <span class="shrink-0 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw">
+                    ${cat.number}
+                  </span>
+                </div>
+                <ul class="space-y-1.5 border-t border-hairline pt-3.5">
+                  ${cat.items
+                    .map((item, idx) => {
+                      const skillKey = `${cat.id}-${idx}`;
+                      const isPinned = pinnedSkillKey === skillKey;
+                      return `
+                      <li>
+                        <button
+                          type="button"
+                          data-skill-key="${escapeHtml(skillKey)}"
+                          data-ripple
+                          aria-pressed="${String(isPinned)}"
+                          class="skill-item-btn interactive-press group/item flex w-full flex-wrap items-baseline justify-between gap-x-2 gap-y-1 rounded-md border border-transparent px-2 py-1.5 text-left text-[14.5px] leading-[1.5] text-creamSoft hover:border-hairlineStrong hover:bg-elevated/70 hover:text-cream ${
+                            isPinned ? 'is-pinned' : ''
+                          }"
+                        >
+                          <span class="flex items-baseline gap-2.5">
+                            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-moss transition-all duration-200 group-hover/item:rotate-45 group-hover/item:rounded-none group-hover/item:bg-straw ${
+                              isPinned ? 'rotate-45 rounded-none bg-straw' : ''
+                            }"></span>
+                            <span class="text-cream/90">${escapeHtml(item.name[currentLang])}</span>
+                          </span>
+                          ${
+                            item.descriptor
+                              ? `<span class="rounded-md border border-straw/35 bg-elevated px-2 py-0.5 text-[11.5px] font-medium text-straw">${escapeHtml(item.descriptor[currentLang])}</span>`
+                              : ''
+                          }
+                        </button>
+                      </li>`;
+                    })
+                    .join('')}
+                </ul>
+              </div>
+            </article>`
+        ).join('');
+
+        grid.querySelectorAll('[data-skill-key]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-skill-key');
+            pinnedSkillKey = pinnedSkillKey === key ? null : key;
+            grid.querySelectorAll('[data-skill-key]').forEach((el) => {
+              const active = el.getAttribute('data-skill-key') === pinnedSkillKey;
+              el.classList.toggle('is-pinned', active);
+              el.setAttribute('aria-pressed', String(active));
+              const dot = el.querySelector('span > span');
+              if (dot) {
+                dot.classList.toggle('rotate-45', active);
+                dot.classList.toggle('rounded-none', active);
+                dot.classList.toggle('bg-straw', active);
+              }
+            });
+          });
+        });
+
+        bindSpotlightCards(grid);
+      }
+
+      function renderProjects() {
+        const t = TRANSLATIONS[currentLang].projects;
+        document.getElementById('projects-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('projects-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('projects-subtitle').textContent = t.subtitle;
+
+        const root = document.getElementById('projects-root');
+        const publicProjects = getVisibleProjects(false);
+
+        if (publicProjects.length === 0) {
+          root.innerHTML = `
+            <div class="spotlight-card reveal-el overflow-hidden rounded-xl">
+              <div class="grid grid-cols-1 divide-y divide-hairline lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                <!-- Left Editorial Explanation + GitHub CTA -->
+                <div class="p-6 sm:p-8 lg:col-span-7 lg:p-10">
+                  <div class="mb-5 inline-flex items-center gap-2 rounded-md border border-moss/35 bg-mossDeep/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-moss">
+                    <span class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+                    <span>${escapeHtml(t.emptyMetaLabel)}</span>
+                  </div>
+                  <h3 class="font-heading text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-cream sm:text-[26px]">
+                    ${escapeHtml(t.emptyTitle)}
+                  </h3>
+                  <p class="mt-3.5 max-w-xl text-[15px] leading-[1.7] text-creamSoft sm:text-base">
+                    ${escapeHtml(t.emptyDescription)}
+                  </p>
+                  <div class="mt-7">
+                    <a
+                      href="${PROFILE.contact.github}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-magnetic
+                      data-ripple="solid"
+                      class="interactive-press btn-sheen group inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg bg-cream px-5 py-2.5 text-sm font-semibold text-obsidian transition-opacity hover:opacity-95"
+                    >
+                      <span>${escapeHtml(t.emptyCta)}</span>
+                      <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Right Interactive Curation Workflow Ledger -->
+                <div class="bg-elevated/45 p-6 sm:p-8 lg:col-span-5 lg:p-10">
+                  <ol class="space-y-2">
+                    ${t.emptySteps
+                      .map((step, idx) => {
+                        const isActive = idx === activeCurationStep;
+                        return `
+                        <li>
+                          <button
+                            type="button"
+                            data-curation-step="${idx}"
+                            data-ripple
+                            aria-expanded="${String(isActive)}"
+                            class="interactive-press group flex w-full items-start gap-4 rounded-lg border px-3.5 py-3.5 text-left transition-colors ${
+                              isActive
+                                ? 'border-moss/50 bg-surface shadow-sm'
+                                : 'border-transparent hover:border-hairlineStrong hover:bg-surface/65'
+                            }"
+                          >
+                            <span class="mt-0.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] ${
+                              isActive ? 'text-straw' : 'text-moss group-hover:text-straw'
+                            }">${step.num}</span>
+                            <div class="min-w-0 flex-1">
+                              <div class="flex items-center justify-between gap-2">
+                                <p class="font-heading text-[15px] font-semibold text-cream">${escapeHtml(step.label)}</p>
+                                <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full transition-colors ${
+                                  isActive ? 'bg-straw' : 'bg-hairlineStrong group-hover:bg-moss'
+                                }"></span>
+                              </div>
+                              <p class="mt-0.5 text-[13.5px] leading-[1.5] text-creamMuted">${escapeHtml(step.note)}</p>
+                              ${
+                                isActive && step.detail
+                                  ? `<p class="mt-2.5 border-t border-hairline pt-2.5 text-[13px] leading-[1.6] text-creamSoft">${escapeHtml(step.detail)}</p>`
+                                  : ''
+                              }
+                            </div>
+                          </button>
+                        </li>`;
+                      })
+                      .join('')}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          `;
+          root.querySelectorAll('[data-curation-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCurationStep = Number(btn.getAttribute('data-curation-step')) || 0;
+              renderProjects();
+            });
+          });
+          bindSpotlightCards(root);
+          bindMagneticElements(root);
+          observeReveals(root);
+          return;
+        }
+
+        // Full Featured + Expandable Archive + Category/Search Filter Renderer (auto-activates when projects become public)
+        const { featured, archive } = splitFeaturedAndArchive(publicProjects);
+        const categories = ['ALL', ...new Set(publicProjects.flatMap((p) => [p.category, ...(p.secondaryCategories || [])]))];
+
+        const matchesFilter = (p) => {
+          const catMatch =
+            selectedCategory === 'ALL' ||
+            p.category === selectedCategory ||
+            (p.secondaryCategories || []).includes(selectedCategory);
+          const q = searchQuery.trim().toLowerCase();
+          if (!q) return catMatch;
+          const hay = [p.title, p.shortDescription[currentLang], ...(p.technologies || [])].join(' ').toLowerCase();
+          return catMatch && hay.includes(q);
+        };
+
+        const filteredArchive = archive.filter(matchesFilter);
+
+        const renderCard = (project, idx) => `
+          <article
+            class="spotlight-card reveal-el flex h-full flex-col justify-between overflow-hidden rounded-xl"
+            style="transition-delay: ${idx * 60}ms;"
+          >
+            <div>
+              <div class="aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-elevated">
+                ${
+                  project.thumbnail
+                    ? `<img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.title)}" class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />`
+                    : `<div class="flex h-full w-full items-center justify-center text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">${escapeHtml(project.category)}</div>`
+                }
+              </div>
+              <div class="p-6">
+                <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-moss">${escapeHtml(project.category)}</p>
+                <h3 class="mt-2 font-heading text-xl font-semibold text-cream">${escapeHtml(project.title)}</h3>
+                <p class="mt-2.5 text-[15px] leading-[1.6] text-creamSoft">${escapeHtml(project.shortDescription[currentLang])}</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  ${(project.technologies || [])
+                    .map(
+                      (tech) =>
+                        `<span class="rounded-md border border-hairline bg-elevated px-2.5 py-1 text-[13px] font-medium text-cream">${escapeHtml(tech)}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 border-t border-hairline px-6 py-4">
+              <button
+                type="button"
+                data-open-project="${escapeHtml(project.id)}"
+                data-ripple="solid"
+                class="interactive-press btn-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cream px-4 py-2 text-sm font-semibold text-obsidian hover:opacity-95"
+              >
+                ${escapeHtml(t.viewDetails)}
+              </button>
+              ${
+                project.repositoryUrl
+                  ? `<a href="${escapeHtml(project.repositoryUrl)}" target="_blank" rel="noopener noreferrer" data-ripple class="interactive-press inline-flex min-h-[44px] items-center rounded-lg border border-hairlineStrong px-4 py-2 text-sm font-medium text-cream hover:bg-elevated">${escapeHtml(t.repository)}</a>`
+                  : ''
+              }
+            </div>
+          </article>
+        `;
+
+        root.innerHTML = `
+          ${
+            featured.length
+              ? `
+            <div class="mb-10">
+              <h3 class="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">${escapeHtml(t.featuredTitle)}</h3>
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                ${featured.map(renderCard).join('')}
+              </div>
+            </div>`
+              : ''
+          }
+          ${
+            archive.length
+              ? `
+            <div class="border-t border-hairline pt-8">
+              <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">${escapeHtml(t.archiveTitle)}</h3>
+                <button
+                  id="toggle-archive-btn"
+                  type="button"
+                  data-ripple
+                  class="interactive-press inline-flex min-h-[44px] items-center rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream hover:bg-elevated"
+                >
+                  ${escapeHtml(archiveExpanded ? t.hideArchive : t.showArchive)}
+                </button>
+              </div>
+              ${
+                archiveExpanded
+                  ? `
+                <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div class="flex flex-wrap gap-2">
+                    ${categories
+                      .map(
+                        (cat) => `
+                      <button
+                        type="button"
+                        data-filter-cat="${escapeHtml(cat)}"
+                        data-ripple
+                        class="interactive-press min-h-[42px] rounded-md border px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                          selectedCategory === cat
+                            ? 'border-cream bg-elevated text-cream'
+                            : 'border-hairline bg-surface text-creamSoft hover:text-cream'
+                        }"
+                      >
+                        ${escapeHtml(cat === 'ALL' ? t.allCategories : cat)}
+                      </button>`
+                      )
+                      .join('')}
+                  </div>
+                  <input
+                    id="project-search-input"
+                    type="search"
+                    value="${escapeHtml(searchQuery)}"
+                    placeholder="${escapeHtml(t.searchPlaceholder)}"
+                    class="min-h-[44px] w-full rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm text-cream placeholder:text-creamMuted lg:w-72"
+                  />
+                </div>
+                ${
+                  filteredArchive.length
+                    ? `<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">${filteredArchive.map(renderCard).join('')}</div>`
+                    : `<p class="rounded-xl border border-hairline bg-surface p-6 text-sm text-creamSoft">${escapeHtml(t.noFilterMatch)}</p>`
+                }`
+                  : ''
+              }
+            </div>`
+              : ''
+          }
+        `;
+
+        const toggleBtn = document.getElementById('toggle-archive-btn');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            archiveExpanded = !archiveExpanded;
+            renderProjects();
+          });
+        }
+        root.querySelectorAll('[data-filter-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCategory = btn.getAttribute('data-filter-cat');
+            renderProjects();
+          });
+        });
+        const searchInput = document.getElementById('project-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProjects();
+          });
+        }
+        root.querySelectorAll('[data-open-project]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = publicProjects.find((item) => item.id === btn.getAttribute('data-open-project'));
+            if (p) openProjectModal(p, btn);
+          });
+        });
+
+        bindSpotlightCards(root);
+        observeReveals(root);
+      }
+
+      function renderExperience() {
+        const t = TRANSLATIONS[currentLang].experience;
+        document.getElementById('experience-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('experience-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('experience-subtitle').textContent = t.subtitle;
+        document.getElementById('experience-milestones-title').textContent = t.milestonesTitle;
+        document.getElementById('experience-education-title').textContent = t.educationTitle;
+
+        // Numbered Editorial Experience Ledger Rows (Interactive Hover Accent + Click-to-Pin Focus)
+        const list = document.getElementById('experience-list');
+        list.innerHTML = EXPERIENCES.map((exp, idx) => {
+          const isPinned = pinnedExperienceId === exp.id;
+          return `
+            <li
+              data-exp-id="${escapeHtml(exp.id)}"
+              data-ripple
+              role="button"
+              tabindex="0"
+              aria-pressed="${String(isPinned)}"
+              title="${escapeHtml(TRANSLATIONS[currentLang].common.expFocusHint)}"
+              class="exp-row interactive-press reveal-el group relative cursor-pointer rounded-lg px-3 py-7 hover:bg-surface/75 sm:px-5 sm:py-8 ${
+                isPinned ? 'is-pinned' : ''
+              }"
+              style="transition-delay: ${idx * 55}ms;"
+            >
+              <!-- Timeline Node aligned to Vertical Rail -->
+              <span
+                aria-hidden="true"
+                class="exp-node absolute top-10 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-moss bg-obsidian transition-all duration-200 group-hover:scale-125 group-hover:border-straw group-hover:bg-straw sm:-left-[34px]"
+              ></span>
+
+              <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+                <div class="lg:col-span-5">
+                  <div class="flex items-center gap-3">
+                    <span class="font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw">${exp.number}</span>
+                    <span class="text-[12.5px] font-medium uppercase tracking-[0.1em] text-creamMuted">
+                      ${escapeHtml(exp.period[currentLang])}
+                    </span>
+                  </div>
+                  <h4 class="mt-2.5 font-heading text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-cream transition-transform duration-200 group-hover:translate-x-1 lg:text-[21px]">
+                    ${escapeHtml(exp.role[currentLang])}
+                  </h4>
+                  <p class="mt-1 text-[15px] font-medium text-straw">
+                    ${escapeHtml(exp.organization)}
+                  </p>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <ul class="space-y-2.5 text-[15px] leading-[1.65] text-creamSoft">
+                    ${exp.highlights[currentLang]
+                      .map(
+                        (point) => `
+                        <li class="flex items-start gap-3">
+                          <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-colors group-hover:bg-straw"></span>
+                          <span>${escapeHtml(point)}</span>
+                        </li>`
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+              </div>
+            </li>`;
+        }).join('');
+
+        list.querySelectorAll('[data-exp-id]').forEach((row) => {
+          const toggleExp = () => {
+            const id = row.getAttribute('data-exp-id');
+            pinnedExperienceId = pinnedExperienceId === id ? null : id;
+            list.querySelectorAll('[data-exp-id]').forEach((el) => {
+              const active = el.getAttribute('data-exp-id') === pinnedExperienceId;
+              el.classList.toggle('is-pinned', active);
+              el.setAttribute('aria-pressed', String(active));
+            });
+          };
+          row.addEventListener('click', toggleExp);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleExp();
+            }
+          });
+        });
+
+        // Architectural 2-Cell Hairline Education Panel
+        const eduGrid = document.getElementById('education-grid');
+        eduGrid.innerHTML = EDUCATION.map(
+          (edu) => `
+            <article
+              data-edu-id="${escapeHtml(edu.id)}"
+              data-ripple
+              tabindex="0"
+              class="spotlight-cell interactive-press group flex cursor-pointer flex-col justify-between p-6 sm:p-7"
+            >
+              <span aria-hidden="true" class="bento-accent-bar"></span>
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-moss transition-colors group-hover:text-straw">
+                    ${escapeHtml(edu.period[currentLang])}
+                  </p>
+                  <span class="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted transition-colors group-hover:text-straw">
+                    ${edu.index}
+                  </span>
+                </div>
+                <h4 class="mt-3 font-heading text-lg font-semibold leading-[1.3] text-cream transition-transform duration-200 group-hover:translate-x-1 lg:text-xl">
+                  ${escapeHtml(edu.institution)}
+                </h4>
+                <p class="mt-1.5 text-[15px] text-creamSoft">
+                  ${escapeHtml(edu.program[currentLang])}
+                </p>
+              </div>
+            </article>`
+        ).join('');
+
+        eduGrid.querySelectorAll('[data-edu-id]').forEach((cell) => {
+          const toggleEdu = () => cell.classList.toggle('is-highlighted');
+          cell.addEventListener('click', toggleEdu);
+          cell.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleEdu();
+            }
+          });
+        });
+
+        bindSpotlightCards(eduGrid);
+        observeReveals(list);
+      }
+
+      function renderCertifications() {
+        const wrapper = document.getElementById('certifications-wrapper');
+        if (!hasPublicCertifications()) {
+          wrapper.classList.add('hidden');
+          return;
+        }
+
+        wrapper.classList.remove('hidden');
+        const t = TRANSLATIONS[currentLang].certifications;
+        document.getElementById('certifications-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('certifications-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('certifications-subtitle').textContent = t.subtitle;
+
+        const grouped = getPublicCertificationsByGroup();
+        const root = document.getElementById('certifications-root');
+        root.innerHTML = Object.entries(grouped)
+          .map(
+            ([groupKey, entries]) => `
+            <div>
+              <h3 class="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
+                ${escapeHtml(t.groups[groupKey] || groupKey)}
+              </h3>
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                ${entries
+                  .map(
+                    (cert) => `
+                  <article class="spotlight-card rounded-xl p-6">
+                    <h4 class="font-heading text-lg font-semibold text-cream">${escapeHtml(cert.name[currentLang])}</h4>
+                    <p class="mt-1 text-sm text-creamSoft">${escapeHtml(cert.issuer)}</p>
+                    ${
+                      cert.completionDate
+                        ? `<p class="mt-2 text-xs uppercase tracking-[0.1em] text-creamMuted">${escapeHtml(cert.completionDate[currentLang])}</p>`
+                        : ''
+                    }
+                  </article>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+
+      function renderContactAndFooter() {
+        const t = TRANSLATIONS[currentLang].contact;
+        const tf = TRANSLATIONS[currentLang].footer;
+
+        document.getElementById('contact-eyebrow').textContent = t.eyebrow;
+        renderEditorialHeading(
+          document.getElementById('contact-heading'),
+          t.titleBefore,
+          t.titleEmphasis,
+          t.titleAfter
+        );
+        document.getElementById('contact-description').textContent = t.description;
+        document.getElementById('copy-email-label').textContent = t.copyEmail;
+
+        const channels = [
+          {
+            label: t.emailLabel,
+            value: PROFILE.contact.email,
+            href: `mailto:${PROFILE.contact.email}`,
+            external: false,
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+          },
+          {
+            label: t.githubLabel,
+            value: PROFILE.contact.githubHandle,
+            href: PROFILE.contact.github,
+            external: true,
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
+          },
+          {
+            label: t.linkedinLabel,
+            value: PROFILE.contact.linkedinHandle,
+            href: PROFILE.contact.linkedin,
+            external: true,
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
+          },
+        ];
+
+        if (PROFILE.contact.instagram.enabled) {
+          channels.push({
+            label: t.instagramLabel,
+            value: PROFILE.contact.instagram.handle,
+            href: PROFILE.contact.instagram.url,
+            external: true,
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+          });
+        }
+
+        const grid = document.getElementById('contact-links-grid');
+        grid.innerHTML = channels
+          .map(
+            (ch) => `
+            <a
+              href="${escapeHtml(ch.href)}"
+              ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+              data-ripple
+              class="contact-row spotlight-cell interactive-press group flex min-h-[76px] items-center justify-between gap-4 px-5 py-4 sm:px-6"
+            >
+              <div class="flex min-w-0 items-center gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairlineStrong bg-elevated text-moss transition-all duration-200 group-hover:scale-105 group-hover:border-moss/60 group-hover:text-cream">
+                  ${ch.icon}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-creamMuted">${escapeHtml(ch.label)}</p>
+                  <p class="mt-0.5 truncate text-[15px] font-medium text-cream transition-transform duration-200 group-hover:translate-x-0.5">${escapeHtml(ch.value)}</p>
+                </div>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="h-4 w-4 shrink-0 text-creamMuted transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-straw"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>`
+          )
+          .join('');
+
+        const year = new Date().getFullYear();
+        document.getElementById('footer-copyright').textContent = `© ${year} Novanda Ega Arenta. ${tf.rights}`;
+
+        const backToTop = document.getElementById('back-to-top');
+        if (backToTop) backToTop.setAttribute('aria-label', tf.backToTop);
+
+        const footerIcons = document.getElementById('footer-social-icons');
+        footerIcons.innerHTML = channels
+          .map(
+            (ch) => `
+            <a
+              href="${escapeHtml(ch.href)}"
+              ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+              aria-label="${escapeHtml(ch.label)}"
+              data-magnetic
+              data-ripple
+              class="interactive-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairline bg-surface text-creamSoft transition-colors hover:border-moss/60 hover:bg-elevated hover:text-cream"
+            >
+              ${ch.icon}
+            </a>`
+          )
+          .join('');
+
+        bindSpotlightCards(grid);
+        bindMagneticElements(footerIcons);
+      }
+
+      /* ===================================================================
+       * 5. ACCESSIBLE MODAL CONTROLLER (Focus Trap + Escape)
+       * =================================================================== */
+      function openPortraitModal(triggerEl) {
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+        const tc = TRANSLATIONS[currentLang].common;
+        const backdrop = document.getElementById('modal-backdrop');
+        const eyebrow = document.getElementById('modal-eyebrow');
+        const title = document.getElementById('modal-title');
+        const body = document.getElementById('modal-body');
+
+        const heroImg = document.getElementById('hero-profile-img');
+        const hasVisiblePhoto =
+          heroImg && !heroImg.classList.contains('hidden') && heroImg.complete && heroImg.naturalWidth > 0;
+
+        eyebrow.textContent = tc.portraitModalEyebrow;
+        title.textContent = PROFILE.name;
+
+        body.innerHTML = hasVisiblePhoto
+          ? `
+            <div class="overflow-hidden rounded-xl border border-hairlineStrong bg-elevated">
+              <img src="${escapeHtml(PROFILE.photo.src)}" alt="${escapeHtml(PROFILE.photo.alt[currentLang])}" class="max-h-[60vh] w-full object-contain" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+              <p class="text-sm font-medium text-cream">${escapeHtml(PROFILE.educationCaption[currentLang])}</p>
+              <span class="rounded border border-hairlineStrong bg-elevated px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-moss">UNESA</span>
+            </div>
+          `
+          : `
+            <div class="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-hairlineStrong bg-elevated px-6 py-12 text-center">
+              <div class="flex h-28 w-28 items-center justify-center rounded-xl border border-hairlineStrong bg-surface shadow-inner">
+                <span class="font-heading text-4xl font-bold tracking-[-0.04em] text-cream">${escapeHtml(PROFILE.fallbackInitials)}</span>
+              </div>
+              <p class="mt-5 font-heading text-lg font-semibold text-cream">${escapeHtml(PROFILE.name)}</p>
+              <p class="mt-1 text-sm text-creamSoft">${escapeHtml(PROFILE.positioning[currentLang])}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+              <p class="text-sm font-medium text-creamSoft">${escapeHtml(PROFILE.educationCaption[currentLang])}</p>
+              <span class="rounded border border-hairlineStrong bg-elevated px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-moss">UNESA</span>
+            </div>
+          `;
+
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modal-close-btn').focus();
+      }
+
+      function openProjectModal(project, triggerEl) {
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+        const t = TRANSLATIONS[currentLang].projects.modalSections;
+        const backdrop = document.getElementById('modal-backdrop');
+        const eyebrow = document.getElementById('modal-eyebrow');
+        const title = document.getElementById('modal-title');
+        const body = document.getElementById('modal-body');
+
+        eyebrow.textContent = project.category;
+        title.textContent = project.title;
+
+        const sections = [];
+        if (project.overview) {
+          sections.push(`<div><h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">${escapeHtml(t.overview)}</h4><p class="mt-2">${escapeHtml(project.overview[currentLang])}</p></div>`);
+        } else {
+          sections.push(`<div><h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">${escapeHtml(t.overview)}</h4><p class="mt-2">${escapeHtml(project.shortDescription[currentLang])}</p></div>`);
+        }
+
+        if (project.personalContribution) {
+          sections.push(`<div><h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">${escapeHtml(t.personalContribution)}</h4><p class="mt-2">${escapeHtml(project.personalContribution[currentLang])}</p></div>`);
+        }
+
+        if (project.technologies && project.technologies.length) {
+          sections.push(`<div><h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">${escapeHtml(t.technologies)}</h4><div class="mt-2.5 flex flex-wrap gap-2">${project.technologies
+            .map((tech) => `<span class="rounded-md border border-hairlineStrong bg-elevated px-2.5 py-1 text-[13px] font-medium text-cream">${escapeHtml(tech)}</span>`)
+            .join('')}</div></div>`);
+        }
+
+        body.innerHTML = sections.join('');
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modal-close-btn').focus();
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop.classList.contains('hidden')) return;
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+          lastFocusedBeforeModal.focus();
+        }
+      }
+
+      /* ===================================================================
+       * 6. MOTION & INTERACTION ENGINE (Transform & Opacity Only)
+       * =================================================================== */
+      let revealObserver = null;
+
+      function initRevealObserver() {
+        if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal-el').forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
+        );
+      }
+
+      function observeReveals(scope = document) {
+        const els = scope.querySelectorAll('.reveal-el');
+        if (!revealObserver || prefersReducedMotion.matches) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        els.forEach((el) => revealObserver.observe(el));
+      }
+
+      function initSectionObserver() {
+        document.addEventListener('click', (e) => {
+          const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+          if (!link) return;
+          const targetId = (link.getAttribute('href') || '').slice(1);
+          if (!targetId) return;
+          const validIds = getNavItems().map((item) => item.id);
+          if (validIds.includes(targetId)) {
+            lockActiveSectionOnClick(targetId);
+          }
+        });
+
+        window.addEventListener('wheel', releaseNavClickLock, { passive: true });
+        window.addEventListener('touchstart', releaseNavClickLock, { passive: true });
+        window.addEventListener(
+          'scrollend',
+          () => {
+            if (navClickLockId) {
+              releaseNavClickLock();
+              updateActiveSectionFromScroll();
+            }
+          },
+          { passive: true }
+        );
+
+        updateActiveSectionFromScroll();
+      }
+
+      function updateActiveSectionFromScroll() {
+        if (navClickLockId) return;
+
+        const items = getNavItems();
+        if (!items.length) return;
+
+        const scrollY = window.scrollY || 0;
+        const docHeight = document.documentElement.scrollHeight;
+        const viewHeight = window.innerHeight || 800;
+
+        if (scrollY < 40) {
+          if (activeSectionId !== 'home') {
+            activeSectionId = 'home';
+            updateActiveNavPill();
+          }
+          return;
+        }
+
+        if (scrollY + viewHeight >= docHeight - 24) {
+          const lastId = items[items.length - 1].id;
+          if (activeSectionId !== lastId) {
+            activeSectionId = lastId;
+            updateActiveNavPill();
+          }
+          return;
+        }
+
+        const header = document.getElementById('site-header');
+        const headerHeight = header ? header.offsetHeight : 80;
+        const probeY = headerHeight + 96;
+
+        let currentId = items[0].id;
+        for (let i = 0; i < items.length; i++) {
+          const el = document.getElementById(items[i].id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.height === 0) continue;
+          if (rect.top <= probeY) {
+            currentId = items[i].id;
+          } else {
+            break;
+          }
+        }
+
+        if (activeSectionId !== currentId) {
+          activeSectionId = currentId;
+          updateActiveNavPill();
+        }
+      }
+
+      function bindSpotlightCards(scope = document) {
+        if (!pointerFineQuery.matches || prefersReducedMotion.matches) return;
+        scope.querySelectorAll('.spotlight-card, .spotlight-cell').forEach((card) => {
+          if (card.dataset.spotlightBound) return;
+          card.dataset.spotlightBound = '1';
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function bindMagneticElements(scope = document) {
+        if (!pointerFineQuery.matches || prefersReducedMotion.matches) return;
+        scope.querySelectorAll('[data-magnetic]').forEach((el) => {
+          if (el.dataset.magneticBound) return;
+          el.dataset.magneticBound = '1';
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+      }
+
+      /* Global Tactile Click Ripple, 3D Portrait Tilt + Specular Glare & Masthead Jump */
+      function initInteractiveMicroEffects() {
+        document.addEventListener('pointerdown', (e) => {
+          if (prefersReducedMotion.matches) return;
+          const target = e.target instanceof Element ? e.target.closest('[data-ripple]') : null;
+          if (!target) return;
+
+          const rect = target.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height) * 1.45;
+          const ripple = document.createElement('span');
+          const isSolid = target.getAttribute('data-ripple') === 'solid';
+          ripple.className = isSolid ? 'click-ripple on-solid' : 'click-ripple';
+          ripple.style.width = `${size}px`;
+          ripple.style.height = `${size}px`;
+          ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+          target.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        });
+
+        const photoLayer = document.getElementById('hero-photo-layer');
+        const glareLayer = document.getElementById('hero-photo-glare');
+        if (photoLayer) {
+          if (pointerFineQuery.matches && !prefersReducedMotion.matches) {
+            photoLayer.addEventListener('pointermove', (e) => {
+              const rect = photoLayer.getBoundingClientRect();
+              const rx = (e.clientX - rect.left) / rect.width;
+              const ry = (e.clientY - rect.top) / rect.height;
+              const tiltX = (0.5 - ry) * 7.5;
+              const tiltY = (rx - 0.5) * 7.5;
+              photoLayer.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateZ(0)`;
+              if (glareLayer) {
+                glareLayer.style.setProperty('--glare-x', `${(rx * 100).toFixed(1)}%`);
+                glareLayer.style.setProperty('--glare-y', `${(ry * 100).toFixed(1)}%`);
+              }
+            });
+
+            photoLayer.addEventListener('pointerleave', () => {
+              photoLayer.style.transform = '';
+            });
+          }
+
+          photoLayer.addEventListener('click', () => openPortraitModal(photoLayer));
+          photoLayer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openPortraitModal(photoLayer);
+            }
+          });
+        }
+
+        const schoolJump = document.getElementById('hero-school-jump');
+        if (schoolJump) {
+          schoolJump.addEventListener('click', () => {
+            const unesaCard = document.querySelector('[data-edu-id="unesa"]');
+            if (!unesaCard) return;
+            unesaCard.scrollIntoView({
+              behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+              block: 'center',
+            });
+            unesaCard.classList.add('is-highlighted');
+            clearTimeout(window.__eduHighlightTimer);
+            window.__eduHighlightTimer = setTimeout(() => {
+              unesaCard.classList.remove('is-highlighted');
+            }, 2200);
+          });
+        }
+      }
+
+      /* ===================================================================
+       * INTERACTIVE KINETIC SAVANNA FLOW FIELD (DARK & LIGHT THEME ADAPTIVE)
+       * =================================================================== */
+      function initInteractiveTerrainBackground() {
+        const canvas = document.getElementById('bg-terrain-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        let spacing = 36;
+        let cols = 0;
+        let rows = 0;
+        let cells = [];
+
+        const mouse = {
+          x: width * 0.65,
+          y: height * 0.4,
+          targetX: width * 0.65,
+          targetY: height * 0.4,
+          prevX: width * 0.65,
+          prevY: height * 0.4,
+          vx: 0,
+          vy: 0,
+          speed: 0,
+          active: false,
+        };
+
+        const waves = [];
+
+        function buildField() {
+          spacing = width < 640 ? 44 : width < 1024 ? 38 : 34;
+          cols = Math.ceil(width / spacing) + 2;
+          rows = Math.ceil(height / spacing) + 2;
+          const offsetX = (width - (cols - 1) * spacing) * 0.5;
+          const offsetY = (height - (rows - 1) * spacing) * 0.5;
+
+          cells = [];
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              cells.push({
+                bx: offsetX + c * spacing,
+                by: offsetY + r * spacing,
+                fx: 0,
+                fy: 0,
+                energy: 0,
+              });
+            }
+          }
+        }
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          buildField();
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
+        window.__triggerBgRipple = function (x, y) {
+          if (prefersReducedMotion.matches) return;
+          waves.push({ x, y, radius: 12, maxRadius: Math.max(width, height) * 0.48, strength: 1 });
+          if (waves.length > 4) waves.shift();
+        };
+
+        if (pointerFineQuery.matches) {
+          window.addEventListener(
+            'pointermove',
+            (e) => {
+              if (e.pointerType !== 'mouse') return;
+              mouse.targetX = e.clientX;
+              mouse.targetY = e.clientY;
+              mouse.active = true;
+            },
+            { passive: true }
+          );
+
+          window.addEventListener(
+            'pointerdown',
+            (e) => {
+              if (e.pointerType !== 'mouse') return;
+              window.__triggerBgRipple(e.clientX, e.clientY);
+            },
+            { passive: true }
+          );
+
+          document.addEventListener('pointerleave', () => {
+            mouse.active = false;
+          });
+        } else {
+          window.addEventListener(
+            'touchstart',
+            (e) => {
+              if (e.touches && e.touches[0]) {
+                window.__triggerBgRipple(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        function sampleWind(x, y, t) {
+          const nx = x * 0.0024;
+          const ny = y * 0.0024;
+          const waveA = Math.sin(nx * 1.4 - t * 0.9 + Math.cos(ny * 1.1 + t * 0.4));
+          const waveB = Math.cos(ny * 1.6 + nx * 0.8 - t * 0.65);
+          const angle = -0.45 + (waveA * 0.55 + waveB * 0.35);
+          const gust = Math.max(0, (waveA * 0.5 + waveB * 0.5 + 1) * 0.5);
+          return { angle, gust };
+        }
+
+        function drawFrame(timeMs) {
+          const reduced = prefersReducedMotion.matches;
+          const light = isLightTheme();
+          const t = reduced ? 0 : timeMs * 0.00075;
+          const scrollY = window.scrollY || 0;
+          const parallaxOffset = (scrollY * 0.18) % spacing;
+
+          mouse.prevX = mouse.x;
+          mouse.prevY = mouse.y;
+          mouse.x += (mouse.targetX - mouse.x) * 0.22;
+          mouse.y += (mouse.targetY - mouse.y) * 0.22;
+          mouse.vx = mouse.x - mouse.prevX;
+          mouse.vy = mouse.y - mouse.prevY;
+          mouse.speed = Math.hypot(mouse.vx, mouse.vy);
+
+          ctx.clearRect(0, 0, width, height);
+
+          // 1. Volumetric Atmospheric Wash (Adapts to Obsidian Dark vs Limestone Light)
+          const wash1X = width * (0.76 + Math.sin(t * 0.45) * 0.08);
+          const wash1Y = height * (0.24 + Math.cos(t * 0.38) * 0.07);
+          const wash1 = ctx.createRadialGradient(wash1X, wash1Y, 0, wash1X, wash1Y, Math.max(width, height) * 0.56);
+          if (light) {
+            wash1.addColorStop(0, 'rgba(61, 92, 46, 0.075)');
+            wash1.addColorStop(0.5, 'rgba(126, 98, 34, 0.035)');
+            wash1.addColorStop(1, 'rgba(244, 241, 232, 0)');
+          } else {
+            wash1.addColorStop(0, 'rgba(146, 173, 116, 0.095)');
+            wash1.addColorStop(0.5, 'rgba(66, 86, 56, 0.038)');
+            wash1.addColorStop(1, 'rgba(11, 14, 12, 0)');
+          }
+          ctx.fillStyle = wash1;
+          ctx.fillRect(0, 0, width, height);
+
+          const wash2X = width * (0.18 + Math.cos(t * 0.35) * 0.07);
+          const wash2Y = height * (0.78 + Math.sin(t * 0.42) * 0.06);
+          const wash2 = ctx.createRadialGradient(wash2X, wash2Y, 0, wash2X, wash2Y, Math.max(width, height) * 0.52);
+          if (light) {
+            wash2.addColorStop(0, 'rgba(156, 126, 52, 0.065)');
+            wash2.addColorStop(0.55, 'rgba(61, 92, 46, 0.025)');
+            wash2.addColorStop(1, 'rgba(244, 241, 232, 0)');
+          } else {
+            wash2.addColorStop(0, 'rgba(214, 198, 144, 0.065)');
+            wash2.addColorStop(0.55, 'rgba(146, 173, 116, 0.025)');
+            wash2.addColorStop(1, 'rgba(11, 14, 12, 0)');
+          }
+          ctx.fillStyle = wash2;
+          ctx.fillRect(0, 0, width, height);
+
+          // 2. Cursor Atmospheric Glow
+          if (mouse.active && pointerFineQuery.matches && !reduced) {
+            const lantern = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 320);
+            if (light) {
+              lantern.addColorStop(0, 'rgba(126, 98, 34, 0.085)');
+              lantern.addColorStop(0.42, 'rgba(61, 92, 46, 0.048)');
+              lantern.addColorStop(1, 'rgba(244, 241, 232, 0)');
+            } else {
+              lantern.addColorStop(0, 'rgba(214, 198, 144, 0.09)');
+              lantern.addColorStop(0.4, 'rgba(146, 173, 116, 0.055)');
+              lantern.addColorStop(1, 'rgba(11, 14, 12, 0)');
+            }
+            ctx.fillStyle = lantern;
+            ctx.fillRect(0, 0, width, height);
+          }
+
+          for (let w = waves.length - 1; w >= 0; w--) {
+            const wv = waves[w];
+            wv.radius += 7.2;
+            wv.strength *= 0.962;
+            if (wv.radius > wv.maxRadius || wv.strength < 0.02) {
+              waves.splice(w, 1);
+            }
+          }
+
+          // 3. Kinetic Savanna Vector Matrix
+          const cursorRadius = 215;
+          const cursorRadiusSq = cursorRadius * cursorRadius;
+          const speedBoost = Math.min(2.2, 0.45 + mouse.speed * 0.09);
+
+          ctx.lineCap = 'round';
+
+          for (let i = 0; i < cells.length; i++) {
+            const cell = cells[i];
+            const px = cell.bx;
+            const py = cell.by - parallaxOffset;
+
+            cell.fx *= 0.91;
+            cell.fy *= 0.91;
+            cell.energy *= 0.935;
+
+            if (mouse.active && pointerFineQuery.matches && !reduced) {
+              const dx = px - mouse.x;
+              const dy = py - mouse.y;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq < cursorRadiusSq) {
+                const dist = Math.sqrt(distSq) || 1;
+                const falloff = 1 - dist / cursorRadius;
+                const smoothF = falloff * falloff;
+
+                cell.fx += (mouse.vx * 0.16 + (dx / dist) * 0.35) * smoothF;
+                cell.fy += (mouse.vy * 0.16 + (dy / dist) * 0.35) * smoothF;
+                const targetEnergy = Math.min(1, smoothF * speedBoost);
+                if (targetEnergy > cell.energy) {
+                  cell.energy += (targetEnergy - cell.energy) * 0.45;
+                }
+              }
+            }
+
+            for (let w = 0; w < waves.length; w++) {
+              const wv = waves[w];
+              const wdx = px - wv.x;
+              const wdy = py - wv.y;
+              const wdist = Math.hypot(wdx, wdy) || 1;
+              const band = Math.abs(wdist - wv.radius);
+              if (band < 42) {
+                const wf = (1 - band / 42) * wv.strength;
+                cell.fx += (wdx / wdist) * wf * 3.4;
+                cell.fy += (wdy / wdist) * wf * 3.4;
+                cell.energy = Math.min(1, Math.max(cell.energy, wf * 0.95));
+              }
+            }
+
+            const wind = sampleWind(px, py + scrollY * 0.12, t);
+            const finalVx = Math.cos(wind.angle) + cell.fx;
+            const finalVy = Math.sin(wind.angle) + cell.fy;
+            const angle = Math.atan2(finalVy, finalVx);
+
+            const totalEnergy = Math.min(1, cell.energy + wind.gust * 0.24);
+            const halfLen = 3.2 + totalEnergy * 8.2;
+            const cosA = Math.cos(angle) * halfLen;
+            const sinA = Math.sin(angle) * halfLen;
+
+            let strokeStyle;
+            if (light) {
+              if (cell.energy > 0.38) {
+                const mix = Math.min(1, (cell.energy - 0.38) / 0.62);
+                const r = Math.round(61 + (126 - 61) * mix);
+                const g = Math.round(92 + (98 - 92) * mix);
+                const b = Math.round(46 + (34 - 46) * mix);
+                const a = 0.24 + cell.energy * 0.42;
+                strokeStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+              } else {
+                const a = 0.1 + totalEnergy * 0.2;
+                strokeStyle = `rgba(61, 92, 46, ${a.toFixed(3)})`;
+              }
+            } else {
+              if (cell.energy > 0.38) {
+                const mix = Math.min(1, (cell.energy - 0.38) / 0.62);
+                const r = Math.round(146 + (235 - 146) * mix);
+                const g = Math.round(173 + (222 - 173) * mix);
+                const b = Math.round(116 + (168 - 116) * mix);
+                const a = 0.28 + cell.energy * 0.48;
+                strokeStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+              } else {
+                const a = 0.11 + totalEnergy * 0.26;
+                strokeStyle = `rgba(146, 173, 116, ${a.toFixed(3)})`;
+              }
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(px - cosA, py - sinA);
+            ctx.lineTo(px + cosA, py + sinA);
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = 0.9 + cell.energy * 0.9;
+            ctx.stroke();
+
+            if (cell.energy > 0.55) {
+              ctx.fillStyle = light
+                ? `rgba(20, 25, 21, ${((cell.energy - 0.55) * 0.85).toFixed(3)})`
+                : `rgba(243, 239, 226, ${((cell.energy - 0.55) * 1.15).toFixed(3)})`;
+              ctx.fillRect(px + cosA - 0.85, py + sinA - 0.85, 1.7, 1.7);
+            }
+          }
+
+          // 4. Subtle Edge Vignette for Depth & Text Crispness
+          const vignette = ctx.createRadialGradient(
+            width * 0.5,
+            height * 0.45,
+            Math.min(width, height) * 0.25,
+            width * 0.5,
+            height * 0.5,
+            Math.max(width, height) * 0.85
+          );
+          if (light) {
+            vignette.addColorStop(0, 'rgba(244, 241, 232, 0)');
+            vignette.addColorStop(1, 'rgba(220, 214, 198, 0.42)');
+          } else {
+            vignette.addColorStop(0, 'rgba(11, 14, 12, 0)');
+            vignette.addColorStop(1, 'rgba(11, 14, 12, 0.58)');
+          }
+          ctx.fillStyle = vignette;
+          ctx.fillRect(0, 0, width, height);
+
+          if (!reduced) {
+            requestAnimationFrame(drawFrame);
+          }
+        }
+
+        window.__redrawBgTerrain = function () {
+          if (prefersReducedMotion.matches) {
+            drawFrame(0);
+          }
+        };
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      /* ===================================================================
+       * UPGRADED ARCHITECTURAL VIEWFINDER CURSOR (Context-Aware + Theme-Aware)
+       * =================================================================== */
+      function initCursorFollower() {
+        const system = document.getElementById('cursor-system');
+        const reticle = document.getElementById('cursor-reticle');
+        const core = document.getElementById('cursor-core');
+        const label = document.getElementById('cursor-label');
+        if (!system || !reticle || !core || !label) return;
+        if (!pointerFineQuery.matches || prefersReducedMotion.matches) return;
+
+        system.classList.remove('hidden');
+
+        let targetX = -100;
+        let targetY = -100;
+        let coreX = -100;
+        let coreY = -100;
+        let retX = -100;
+        let retY = -100;
+        let retAngle = 0;
+        let targetAngle = 0;
+        let visible = false;
+
+        function resolveCursorContext(target) {
+          if (!target || !(target instanceof Element)) {
+            return { mode: 'default', text: '' };
+          }
+          const themeBtn = target.closest('#theme-toggle-btn');
+          if (themeBtn) {
+            return {
+              mode: 'interactive',
+              text: isLightTheme()
+                ? currentLang === 'id' ? 'GELAP' : 'DARK'
+                : currentLang === 'id' ? 'TERANG' : 'LIGHT',
+            };
+          }
+
+          const copyBtn = target.closest('#copy-email-btn');
+          if (copyBtn) return { mode: 'interactive', text: currentLang === 'id' ? 'SALIN' : 'COPY' };
+
+          const langBtn = target.closest('[data-lang-btn]');
+          if (langBtn) return { mode: 'interactive', text: langBtn.getAttribute('data-lang-btn').toUpperCase() };
+
+          const interestBtn = target.closest('[data-interest-target]');
+          if (interestBtn) return { mode: 'interactive', text: currentLang === 'id' ? 'LIHAT' : 'VIEW' };
+
+          const marqueeBtn = target.closest('[data-marquee-cat]');
+          if (marqueeBtn) return { mode: 'interactive', text: currentLang === 'id' ? 'CARI' : 'FIND' };
+
+          const curationBtn = target.closest('[data-curation-step]');
+          if (curationBtn) return { mode: 'interactive', text: currentLang === 'id' ? 'DETAIL' : 'INSPECT' };
+
+          const skillBtn = target.closest('[data-skill-key]');
+          if (skillBtn) return { mode: 'interactive', text: currentLang === 'id' ? 'SOROT' : 'PIN' };
+
+          const expRow = target.closest('[data-exp-id]');
+          if (expRow) return { mode: 'card', text: currentLang === 'id' ? 'FOKUS' : 'FOCUS' };
+
+          const link = target.closest('a');
+          if (link) {
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('mailto:')) return { mode: 'interactive', text: 'MAIL' };
+            if (href.startsWith('http')) return { mode: 'interactive', text: currentLang === 'id' ? 'BUKA' : 'OPEN' };
+            return { mode: 'interactive', text: currentLang === 'id' ? 'MENUJU' : 'GO' };
+          }
+
+          const btn = target.closest('button');
+          if (btn) return { mode: 'interactive', text: currentLang === 'id' ? 'KLIK' : 'CLICK' };
+
+          const portrait = target.closest('#hero-photo-layer');
+          if (portrait) return { mode: 'interactive', text: currentLang === 'id' ? 'LIHAT' : 'ZOOM' };
+
+          const card = target.closest('.spotlight-card, .spotlight-cell');
+          if (card) return { mode: 'card', text: '' };
+
+          return { mode: 'default', text: '' };
+        }
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType !== 'mouse') return;
+            targetX = e.clientX;
+            targetY = e.clientY;
+
+            if (!visible) {
+              visible = true;
+              coreX = retX = targetX;
+              coreY = retY = targetY;
+              system.classList.add('is-visible');
+            }
+
+            const ctx = resolveCursorContext(e.target);
+            const isInteractive = ctx.mode === 'interactive';
+            const isCard = ctx.mode === 'card';
+            system.classList.toggle('is-interactive', isInteractive);
+            system.classList.toggle('is-card', isCard);
+            targetAngle = isInteractive ? 45 : 0;
+
+            if (ctx.text) {
+              label.textContent = ctx.text;
+              system.classList.add('has-label');
+            } else {
+              system.classList.remove('has-label');
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (e.pointerType !== 'mouse') return;
+            system.classList.add('is-pressed');
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'pointerup',
+          () => {
+            system.classList.remove('is-pressed');
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('pointerleave', () => {
+          visible = false;
+          system.classList.remove('is-visible', 'is-interactive', 'is-card', 'has-label', 'is-pressed');
+        });
+
+        function tick() {
+          if (visible) {
+            coreX += (targetX - coreX) * 0.45;
+            coreY += (targetY - coreY) * 0.45;
+            retX += (targetX - retX) * 0.16;
+            retY += (targetY - retY) * 0.16;
+
+            const vx = targetX - retX;
+            const dynamicTilt = Math.max(-12, Math.min(12, vx * 0.18));
+            retAngle += (targetAngle + dynamicTilt - retAngle) * 0.16;
+
+            core.style.transform = `translate3d(${coreX.toFixed(1)}px, ${coreY.toFixed(1)}px, 0) rotate(45deg)`;
+            reticle.style.transform = `translate3d(${retX.toFixed(1)}px, ${retY.toFixed(1)}px, 0) rotate(${retAngle.toFixed(1)}deg)`;
+            label.style.transform = `translate3d(${(retX + 26).toFixed(1)}px, ${(retY + 22).toFixed(1)}px, 0)`;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function updateAboutWordLightup() {
+        const words = document.querySelectorAll('#about-prose-wrapper .lightup-word');
+        if (!words.length) return;
+        if (prefersReducedMotion.matches) {
+          words.forEach((w) => (w.style.opacity = '1'));
+          return;
+        }
+        const wrap = document.getElementById('about-prose-wrapper');
+        const rect = wrap.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const start = vh * 0.88;
+        const end = vh * 0.22;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.55)));
+        const litCount = Math.floor(progress * words.length * 1.15);
+
+        words.forEach((word, index) => {
+          word.style.opacity = index <= litCount ? '1' : '0.25';
+        });
+      }
+
+      let marqueeOffset = 0;
+      let marqueeVelocityBoost = 0;
+      let marqueePaused = false;
+
+      function initMarqueeLoop() {
+        const container = document.getElementById('skills-marquee-container');
+        const track = document.getElementById('skills-marquee-track');
+        if (!container || !track) return;
+
+        container.addEventListener('pointerenter', () => {
+          marqueePaused = true;
+        });
+        container.addEventListener('pointerleave', () => {
+          marqueePaused = false;
+        });
+
+        let lastTime = performance.now();
+        function frame(now) {
+          const dt = Math.min(48, now - lastTime);
+          lastTime = now;
+
+          if (!prefersReducedMotion.matches && !marqueePaused) {
+            const halfWidth = track.scrollWidth / 2;
+            if (halfWidth > 0) {
+              const baseSpeed = 0.036;
+              const boost = pointerFineQuery.matches ? marqueeVelocityBoost : 0;
+              marqueeOffset += (baseSpeed + boost) * dt;
+              if (marqueeOffset >= halfWidth) marqueeOffset -= halfWidth;
+              track.style.transform = `translate3d(-${marqueeOffset.toFixed(2)}px, 0, 0)`;
+            }
+          }
+          marqueeVelocityBoost *= 0.92;
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      let lastScrollY = window.scrollY;
+      let scrollTicking = false;
+
+      function onScrollFrame() {
+        scrollTicking = false;
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+        // 1. Scroll Progress Bar
+        const progressBar = document.getElementById('scroll-progress-bar');
+        if (progressBar) progressBar.style.transform = `scaleX(${scrollProgress.toFixed(4)})`;
+
+        // 2. Sticky Header Glass Surface
+        const header = document.getElementById('site-header');
+        if (header) {
+          const scrolled = scrollY > 24;
+          header.classList.toggle('bg-obsidian/85', scrolled);
+          header.classList.toggle('backdrop-blur-md', scrolled);
+          header.classList.toggle('border-hairline', scrolled);
+          header.classList.toggle('border-transparent', !scrolled);
+        }
+
+        // 3. Back-to-Top Visibility (>400px)
+        const backBtn = document.getElementById('back-to-top');
+        if (backBtn) {
+          const show = scrollY > 400;
+          backBtn.classList.toggle('opacity-100', show);
+          backBtn.classList.toggle('translate-y-0', show);
+          backBtn.classList.toggle('pointer-events-auto', show);
+          backBtn.classList.toggle('opacity-0', !show);
+          backBtn.classList.toggle('translate-y-3', !show);
+          backBtn.classList.toggle('pointer-events-none', !show);
+        }
+
+        // 4. About Word Illumination & Deterministic Scroll-Spy
+        updateAboutWordLightup();
+        updateActiveSectionFromScroll();
+
+        // 5. Experience Vertical Rail Draw
+        const railWrap = document.getElementById('experience-timeline-wrap');
+        const railFill = document.getElementById('experience-rail-fill');
+        if (railWrap && railFill) {
+          if (prefersReducedMotion.matches) {
+            railFill.style.transform = 'scaleY(1)';
+          } else {
+            const rect = railWrap.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const p = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / Math.max(1, rect.height)));
+            railFill.style.transform = `scaleY(${p.toFixed(4)})`;
+          }
+        }
+
+        // 6. Desktop Parallax & Hero Exit Scale/Fade + Marquee Velocity Nudge
+        const delta = Math.abs(scrollY - lastScrollY);
+        lastScrollY = scrollY;
+
+        if (pointerFineQuery.matches && !prefersReducedMotion.matches) {
+          marqueeVelocityBoost = Math.min(0.18, marqueeVelocityBoost + delta * 0.0012);
+
+          const heroSection = document.getElementById('home');
+          const heroStage = document.getElementById('hero-stage');
+          const photoLayer = document.getElementById('hero-photo-layer');
+          const glowLayer = document.getElementById('hero-glow-layer');
+
+          if (heroSection && heroStage) {
+            const heroH = heroSection.offsetHeight || 700;
+            const exitRatio = Math.min(1, Math.max(0, scrollY / (heroH * 0.95)));
+            const scale = 1 - exitRatio * 0.04;
+            const opacity = 1 - exitRatio * 0.35;
+
+            heroStage.style.transform = `scale(${scale.toFixed(4)})`;
+            heroStage.style.opacity = opacity.toFixed(3);
+            if (photoLayer && !photoLayer.matches(':hover')) {
+              photoLayer.style.transform = `translate3d(0, ${(scrollY * -0.06).toFixed(1)}px, 0)`;
+            }
+            if (glowLayer) glowLayer.style.transform = `translate3d(0, ${(scrollY * 0.08).toFixed(1)}px, 0)`;
+          }
+        }
+      }
+
+      function scheduleScrollFrame() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(onScrollFrame);
+        }
+      }
+
+      /* ===================================================================
+       * 7. MOBILE MENU, LANGUAGE SWITCH & COPY EMAIL HANDLERS
+       * =================================================================== */
+      function setMobileMenuOpen(isOpen) {
+        const drawer = document.getElementById('mobile-drawer');
+        const btn = document.getElementById('mobile-menu-btn');
+        const openIcon = document.getElementById('icon-menu-open');
+        const closeIcon = document.getElementById('icon-menu-close');
+        const t = TRANSLATIONS[currentLang].nav;
+
+        drawer.classList.toggle('hidden', !isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.setAttribute('aria-label', isOpen ? t.closeMenu : t.openMenu);
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+      }
+
+      function setLanguage(lang, notify = false) {
+        if (lang !== 'en' && lang !== 'id') return;
+        const changed = lang !== currentLang;
+        currentLang = lang;
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (_) {}
+
+        document.documentElement.lang = lang;
+        document.title = TRANSLATIONS[lang].seo.title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', TRANSLATIONS[lang].seo.description);
+
+        renderNavigation();
+        renderHero();
+        renderAbout();
+        renderSkills();
+        renderProjects();
+        renderExperience();
+        renderCertifications();
+        renderContactAndFooter();
+        updateThemeToggleUI();
+        bindMagneticElements(document);
+        scheduleScrollFrame();
+
+        if (notify && changed) {
+          showEditorialToast(TRANSLATIONS[lang].common.langToast);
+        }
+      }
+
+      function copyEmailToClipboard() {
+        const feedback = document.getElementById('copy-email-feedback');
+        const label = document.getElementById('copy-email-label');
+        const defaultIcon = document.getElementById('copy-icon-default');
+        const checkIcon = document.getElementById('copy-icon-check');
+
+        const textArea = document.createElement('textarea');
+        textArea.value = PROFILE.contact.email;
+        textArea.setAttribute('readonly', '');
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          const tc = TRANSLATIONS[currentLang].contact;
+          feedback.textContent = tc.copiedFeedback;
+          feedback.classList.remove('opacity-0');
+          feedback.classList.add('opacity-100');
+          if (label) label.textContent = tc.copiedButton;
+          if (defaultIcon) defaultIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          showEditorialToast(tc.copiedFeedback);
+
+          clearTimeout(window.__copyFeedbackTimer);
+          window.__copyFeedbackTimer = setTimeout(() => {
+            feedback.classList.remove('opacity-100');
+            feedback.classList.add('opacity-0');
+            if (label) label.textContent = TRANSLATIONS[currentLang].contact.copyEmail;
+            if (defaultIcon) defaultIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }, 2400);
+        } catch (_) {}
+        document.body.removeChild(textArea);
+      }
+
+      /* ===================================================================
+       * 8. INITIALIZATION
+       * =================================================================== */
+      function init() {
+        applyTheme(currentTheme, false);
+        initRevealObserver();
+        setLanguage(currentLang, false);
+        initSectionObserver();
+        initInteractiveTerrainBackground();
+        initCursorFollower();
+        initInteractiveMicroEffects();
+        initMarqueeLoop();
+        observeReveals(document);
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            applyTheme(isLightTheme() ? 'dark' : 'light', true);
+          });
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn'), true));
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuOpen(!isOpen);
+        });
+
+        document.getElementById('copy-email-btn').addEventListener('click', copyEmailToClipboard);
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+          });
+        });
+
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', (e) => {
+          if (e.target === modalBackdrop) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal();
+            setMobileMenuOpen(false);
+          }
+          if (e.key === 'Tab' && !modalBackdrop.classList.contains('hidden')) {
+            const focusables = modalBackdrop.querySelectorAll(
+              'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        window.addEventListener('scroll', scheduleScrollFrame, { passive: true });
+        window.addEventListener('resize', () => {
+          updateActiveNavPill();
+          scheduleScrollFrame();
+        });
+        prefersReducedMotion.addEventListener('change', () => {
+          renderSkills();
+          updateAboutWordLightup();
+        });
+
+        scheduleScrollFrame();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
