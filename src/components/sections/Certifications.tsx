@@ -21,13 +21,13 @@ function SectionHeading({
   id: string;
 }) {
   return (
-    <div className="reveal-el mb-10 lg:mb-12">
+    <div className="reveal-el mb-8 sm:mb-10 lg:mb-12">
       <div className="mb-3 flex items-center gap-3">
         <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">{num}</span>
         <span aria-hidden="true" className="h-px w-6 bg-hairlineStrong" />
         <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">{eyebrow}</span>
       </div>
-      <h2 id={id} className="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]">
+      <h2 id={id} className="font-heading text-[26px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream sm:text-[32px] lg:text-[38px]">
         <span>
           {before}
           <span className="serif-emphasis font-normal text-straw">{emphasis}</span>
@@ -50,7 +50,7 @@ export function Certifications() {
   }, [observe]);
 
   return (
-    <section id="certifications" aria-labelledby="certifications-heading" className="py-16 lg:py-24">
+    <section id="certifications" aria-labelledby="certifications-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           num="06"

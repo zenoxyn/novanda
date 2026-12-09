@@ -23,7 +23,7 @@ export function BackToTop({ visible }: BackToTopProps) {
       data-ripple
       aria-label={t.footer.backToTop}
       onClick={handleClick}
-      className={`interactive-press fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream shadow-lg transition-[opacity,transform,background-color,border-color] duration-250 hover:border-moss/70 hover:bg-elevated ${
+      className={`interactive-press fixed right-4 bottom-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream shadow-lg transition-[opacity,transform,background-color,border-color] duration-300 hover:border-moss/70 hover:bg-elevated sm:right-5 sm:bottom-5 ${
         visible
           ? 'pointer-events-auto translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-3 opacity-0'

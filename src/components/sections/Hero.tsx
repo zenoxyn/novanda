@@ -96,26 +96,26 @@ export function Hero() {
       id="home"
       aria-labelledby="hero-heading"
       ref={containerRef}
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden pt-24 pb-12 sm:pt-30 sm:pb-16 lg:pt-36 lg:pb-24"
     >
       <div
         id="hero-stage"
         className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 will-change-transform"
       >
-        <div className="reveal-el mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4 lg:mb-12">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">
+        <div className="reveal-el mb-6 flex flex-wrap items-center justify-between gap-2.5 border-b border-hairline pb-3.5 sm:mb-8 sm:gap-4 sm:pb-4 lg:mb-12">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] text-moss sm:text-[13px]">
               01
             </span>
-            <span aria-hidden="true" className="h-px w-6 bg-hairlineStrong" />
+            <span aria-hidden="true" className="h-px w-5 bg-hairlineStrong sm:w-6" />
             <span
               id="hero-positioning"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-creamSoft"
+              className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-creamSoft sm:text-xs sm:tracking-[0.16em]"
             >
               {PROFILE.positioning[lang]}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <span
               id="hero-internship-pill"
               className={
@@ -134,9 +134,10 @@ export function Hero() {
               type="button"
               data-ripple
               onClick={handleSchoolJump}
-              className="interactive-press hidden items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-xs font-medium uppercase tracking-[0.16em] text-creamMuted hover:border-hairlineStrong hover:bg-surface hover:text-cream sm:inline-flex"
+              className="interactive-press inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface/60 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-creamMuted hover:border-hairlineStrong hover:bg-surface hover:text-cream sm:border-transparent sm:bg-transparent sm:px-2 sm:text-xs sm:tracking-[0.16em]"
             >
-              <span>UNESA · Informatics Engineering</span>
+              <span className="sm:hidden">UNESA</span>
+              <span className="hidden sm:inline">UNESA · Informatics Engineering</span>
               <span aria-hidden="true" className="text-moss">
                 &darr;
               </span>
@@ -144,7 +145,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-end gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
           <div id="hero-text-col" className="lg:col-span-7 xl:col-span-8">
             <h1
               id="hero-heading"
@@ -162,12 +163,12 @@ export function Hero() {
             </h1>
 
             <div
-              className="reveal-el mt-8 border-l border-moss/50 pl-5 sm:pl-6 lg:mt-10"
+              className="reveal-el mt-6 border-l border-moss/50 pl-4 sm:mt-8 sm:pl-6 lg:mt-10"
               style={{ transitionDelay: '80ms' }}
             >
               <p
                 id="hero-headline"
-                className="max-w-2xl font-heading text-xl font-semibold leading-[1.35] tracking-[-0.01em] text-cream sm:text-2xl"
+                className="max-w-2xl font-heading text-lg font-semibold leading-[1.35] tracking-[-0.01em] text-cream sm:text-2xl"
               >
                 <EditorialHeading
                   before={headline.before}
@@ -177,14 +178,14 @@ export function Hero() {
               </p>
               <p
                 id="hero-description"
-                className="mt-4 max-w-2xl text-base leading-[1.68] text-creamSoft"
+                className="mt-3 max-w-2xl text-[15px] leading-[1.65] text-creamSoft sm:mt-4 sm:text-base sm:leading-[1.68]"
               >
                 {PROFILE.heroDescription[lang]}
               </p>
             </div>
 
             <div
-              className="reveal-el mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10"
+              className="reveal-el mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center lg:mt-10"
               style={{ transitionDelay: '160ms' }}
             >
               <a
@@ -228,7 +229,7 @@ export function Hero() {
             className="reveal-el lg:col-span-5 xl:col-span-4"
             style={{ transitionDelay: '140ms' }}
           >
-            <figure className="relative mx-auto max-w-sm lg:mx-0 lg:max-w-none">
+            <figure className="relative mx-auto max-w-[280px] sm:max-w-sm lg:mx-0 lg:max-w-none">
               <div
                 id="hero-glow-layer"
                 aria-hidden="true"

@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-hairline bg-surface/65 backdrop-blur-[4px]">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:gap-6 sm:px-6 sm:py-10 lg:px-8">
         <div>
           <a
             href="#home"

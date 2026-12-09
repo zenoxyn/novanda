@@ -78,30 +78,30 @@ export function Modal() {
       onClick={(e) => {
         if (e.target === backdropRef.current) closeModal();
       }}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-obsidian/75 p-4 backdrop-blur-[4px] sm:p-6"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-obsidian/75 p-3 backdrop-blur-[4px] sm:p-6"
     >
       <div
         id="modal-panel"
         className={`relative w-full rounded-xl border border-hairlineStrong bg-surface text-cream shadow-2xl ${
           isPortrait && !imgError
-            ? 'max-h-[calc(100dvh-2rem)] max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2rem_+_2px)] overflow-hidden p-4 sm:max-h-[calc(100dvh-3rem)] sm:max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2.5rem_+_2px)] sm:p-5'
+            ? 'max-h-[calc(100dvh-1.5rem)] max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2rem_+_2px)] overflow-hidden p-4 sm:max-h-[calc(100dvh-3rem)] sm:max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2.5rem_+_2px)] sm:p-5'
             : isPortrait
-              ? 'max-h-[92vh] max-w-md overflow-y-auto p-6 sm:p-8'
-              : 'max-h-[92vh] max-w-2xl overflow-y-auto p-6 sm:p-8'
+              ? 'max-h-[90dvh] max-w-md overflow-y-auto p-5 sm:p-8'
+              : 'max-h-[90dvh] max-w-2xl overflow-y-auto p-4 sm:p-8'
         }`}
       >
         <div
           className={`flex justify-between border-b border-hairline ${
             isPortrait
               ? 'mb-3 items-center gap-3 pb-2.5'
-              : 'mb-6 items-start gap-4 pb-4'
+              : 'mb-4 items-start gap-3 pb-3 sm:mb-6 sm:gap-4 sm:pb-4'
           }`}
         >
           <div className="min-w-0">
             <p
               id="modal-eyebrow"
               className={`font-semibold uppercase tracking-[0.16em] text-moss ${
-                isPortrait ? 'text-[11px]' : 'text-xs'
+                isPortrait ? 'text-[11px]' : 'text-[11px] sm:text-xs'
               }`}
             >
               {eyebrow}
@@ -109,7 +109,7 @@ export function Modal() {
             {!isPortrait && (
               <h3
                 id="modal-title"
-                className="mt-1 font-heading text-xl font-semibold text-cream sm:text-2xl"
+                className="mt-1 font-heading text-lg font-semibold leading-snug text-cream sm:text-2xl"
               >
                 {title}
               </h3>
@@ -123,11 +123,11 @@ export function Modal() {
             aria-label={t.common.close}
             onClick={closeModal}
             className={`interactive-press inline-flex shrink-0 items-center justify-center rounded-lg border border-hairline bg-elevated text-cream transition-colors hover:border-moss/60 ${
-              isPortrait ? 'h-9 w-9' : 'h-11 w-11'
+              isPortrait ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11'
             }`}
           >
             <svg
-              className={isPortrait ? 'h-4 w-4' : 'h-5 w-5'}
+              className={isPortrait ? 'h-4 w-4' : 'h-4 w-4 sm:h-5 sm:w-5'}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -142,8 +142,8 @@ export function Modal() {
 
         <div
           id="modal-body"
-          className={`text-[15px] leading-[1.65] text-creamSoft ${
-            isPortrait ? 'space-y-2.5' : 'space-y-5'
+          className={`text-[14px] leading-[1.65] text-creamSoft sm:text-[15px] ${
+            isPortrait ? 'space-y-2.5' : 'space-y-4 sm:space-y-5'
           }`}
         >
           {isPortrait ? (
@@ -188,7 +188,7 @@ export function Modal() {
           ) : (
             <>
               {modal.project.thumbnail && (
-                <div className="aspect-[16/9] max-h-60 w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated">
+                <div className="aspect-[16/9] max-h-44 w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated sm:max-h-60">
                   <img
                     src={modal.project.thumbnail}
                     alt={modal.project.title}
@@ -197,28 +197,28 @@ export function Modal() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-                <div className="rounded-lg border border-hairline bg-elevated/55 px-3.5 py-2.5 sm:col-span-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-creamMuted">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-12 sm:gap-2.5">
+                <div className="col-span-1 rounded-lg border border-hairline bg-elevated/55 px-3 py-2 sm:col-span-3 sm:px-3.5 sm:py-2.5">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-creamMuted sm:text-[11px]">
                     {t.projects.modalSections.year}
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-cream">
+                  <p className="mt-0.5 text-[13.5px] font-semibold text-cream sm:text-sm">
                     {modal.project.year}
                   </p>
                 </div>
-                <div className="rounded-lg border border-hairline bg-elevated/55 px-3.5 py-2.5 sm:col-span-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-creamMuted">
+                <div className="col-span-1 rounded-lg border border-hairline bg-elevated/55 px-3 py-2 sm:col-span-4 sm:px-3.5 sm:py-2.5">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-creamMuted sm:text-[11px]">
                     {t.projects.modalSections.context}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-cream">
+                  <p className="mt-0.5 text-[13.5px] font-medium text-cream sm:text-sm">
                     {modal.project.context[lang]}
                   </p>
                 </div>
-                <div className="rounded-lg border border-hairline bg-elevated/55 px-3.5 py-2.5 sm:col-span-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-creamMuted">
+                <div className="col-span-2 rounded-lg border border-hairline bg-elevated/55 px-3 py-2 sm:col-span-5 sm:px-3.5 sm:py-2.5">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-creamMuted sm:text-[11px]">
                     {t.projects.modalSections.role}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-cream">
+                  <p className="mt-0.5 text-[13.5px] font-medium text-cream sm:text-sm">
                     {modal.project.role[lang]}
                   </p>
                 </div>

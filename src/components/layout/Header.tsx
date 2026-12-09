@@ -142,7 +142,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
           </div>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <div
             role="group"
             id="lang-toggle-group"
@@ -159,7 +159,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
                   data-ripple
                   aria-pressed={isActive}
                   onClick={() => handleLangChange(code)}
-                  className={`interactive-press min-h-[36px] min-w-[38px] rounded-md px-2.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
+                  className={`interactive-press min-h-[34px] min-w-[34px] rounded-md px-2 text-[11.5px] font-semibold tracking-[0.08em] uppercase transition-colors sm:min-h-[36px] sm:min-w-[38px] sm:px-2.5 sm:text-xs ${
                     isActive
                       ? 'bg-cream text-obsidian'
                       : 'text-creamSoft hover:text-cream'
@@ -182,7 +182,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
             title={isLight ? t.nav.switchToDark : t.nav.switchToLight}
             aria-pressed={isLight}
             onClick={handleThemeToggle}
-            className="interactive-press inline-flex h-[42px] w-[42px] items-center justify-center rounded-lg border border-hairline bg-surface text-cream hover:border-moss/60 hover:bg-elevated"
+            className="interactive-press inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-surface text-cream hover:border-moss/60 hover:bg-elevated sm:h-[42px] sm:w-[42px]"
           >
             <svg
               ref={sunRef}
@@ -242,7 +242,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
             aria-controls="mobile-drawer"
             aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setMenuOpen((v) => !v)}
-            className="interactive-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairline bg-surface text-cream transition-colors hover:border-hairlineStrong hover:bg-elevated lg:hidden"
+            className="interactive-press inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-surface text-cream transition-colors hover:border-hairlineStrong hover:bg-elevated sm:h-11 sm:w-11 lg:hidden"
           >
             <svg
               id="icon-menu-open"
@@ -275,7 +275,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
 
       <div
         id="mobile-drawer"
-        className={`border-t border-hairline bg-obsidian/95 backdrop-blur-md lg:hidden ${
+        className={`max-h-[calc(100dvh_-_4rem)] overflow-y-auto border-t border-hairline bg-obsidian/95 shadow-2xl backdrop-blur-md lg:hidden ${
           menuOpen ? 'block' : 'hidden'
         }`}
       >

@@ -53,10 +53,10 @@ export function About() {
       id="about"
       ref={containerRef}
       aria-labelledby="about-heading"
-      className="py-16 lg:py-24"
+      className="py-12 sm:py-16 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="reveal-el lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="mb-3 flex items-center gap-3">
@@ -70,7 +70,7 @@ export function About() {
               </div>
               <h2
                 id="about-heading"
-                className="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]"
+                className="font-heading text-[26px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream sm:text-[32px] lg:text-[38px]"
               >
                 <AboutHeading
                   before={heading.titleBefore}
@@ -78,7 +78,7 @@ export function About() {
                   after={heading.titleAfter}
                 />
               </h2>
-              <p className="mt-4 max-w-md text-[15px] leading-[1.65] text-creamSoft">
+              <p className="mt-3 max-w-md text-[14.5px] leading-[1.6] text-creamSoft sm:mt-4 sm:text-[15px] sm:leading-[1.65]">
                 {heading.subtitle}
               </p>
 
@@ -132,15 +132,15 @@ export function About() {
           <div className="lg:col-span-7">
             <div
               id="about-prose-wrapper"
-              className="max-w-3xl space-y-7 text-base leading-[1.78] text-cream sm:text-[17px]"
+              className="max-w-3xl space-y-5 text-[15px] leading-[1.72] text-cream sm:space-y-7 sm:text-[17px] sm:leading-[1.78]"
             >
               {paragraphs.map((para, idx) => (
                 <p
                   key={idx}
                   className={
                     idx === 0
-                      ? 'font-heading text-xl font-medium leading-[1.52] tracking-[-0.01em] text-cream sm:text-[23px]'
-                      : 'text-base leading-[1.78] text-creamSoft sm:text-[17px]'
+                      ? 'font-heading text-[19px] font-medium leading-[1.5] tracking-[-0.01em] text-cream sm:text-[23px] sm:leading-[1.52]'
+                      : 'text-[15px] leading-[1.72] text-creamSoft sm:text-[17px] sm:leading-[1.78]'
                   }
                 >
                   {para.split(' ').map((word, wi) => (

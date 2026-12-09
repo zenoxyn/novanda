@@ -24,14 +24,14 @@ function SectionHeading({
   id: string;
 }) {
   return (
-    <div className="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+    <div className="reveal-el mb-8 flex flex-col justify-between gap-3.5 sm:mb-10 sm:gap-4 lg:mb-12 lg:flex-row lg:items-end">
       <div>
         <div className="mb-3 flex items-center gap-3">
           <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">{num}</span>
           <span aria-hidden="true" className="h-px w-6 bg-hairlineStrong" />
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">{eyebrow}</span>
         </div>
-        <h2 id={id} className="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]">
+        <h2 id={id} className="font-heading text-[26px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream sm:text-[32px] lg:text-[38px]">
           <span>
             {before}
             <span className="serif-emphasis font-normal text-straw">{emphasis}</span>
@@ -39,7 +39,7 @@ function SectionHeading({
           </span>
         </h2>
       </div>
-      <p className="max-w-md text-[15px] leading-[1.6] text-creamSoft">{subtitle}</p>
+      <p className="max-w-md text-[14.5px] leading-[1.6] text-creamSoft sm:text-[15px]">{subtitle}</p>
     </div>
   );
 }
@@ -54,13 +54,14 @@ function ProjectCard({
   onView: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const { lang, t } = useLang();
+  const extraTechCount = Math.max(0, project.technologies.length - 3);
   return (
     <article
       className="spotlight-card reveal-el flex h-full flex-col justify-between overflow-hidden rounded-xl"
       style={{ transitionDelay: `${index * 60}ms` }}
     >
       <div>
-        <div className="aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-elevated">
+        <div className="h-40 w-full overflow-hidden border-b border-hairline bg-elevated sm:h-auto sm:aspect-[16/10]">
           {project.thumbnail ? (
             <img
               src={project.thumbnail}
@@ -74,48 +75,55 @@ function ProjectCard({
             </div>
           )}
         </div>
-        <div className="p-6">
+        <div className="p-3.5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-moss">
+            <p className="truncate text-[11px] font-semibold uppercase tracking-[0.13em] text-moss sm:text-[12px] sm:tracking-[0.14em]">
               {project.category}
             </p>
-            <span className="shrink-0 font-heading text-xs font-semibold tracking-[0.08em] text-creamMuted">
+            <span className="shrink-0 font-heading text-[11.5px] font-semibold tracking-[0.08em] text-creamMuted sm:text-xs">
               {project.year}
             </span>
           </div>
-          <h3 className="mt-2 font-heading text-xl font-semibold leading-snug text-cream">
+          <h3 className="mt-1 font-heading text-[17px] font-semibold leading-snug text-cream sm:mt-2 sm:text-xl">
             {project.title}
           </h3>
-          <p className="mt-1 text-[13px] font-medium text-creamMuted">
+          <p className="mt-0.5 line-clamp-1 text-[12px] font-medium text-creamMuted sm:mt-1 sm:line-clamp-none sm:text-[13px]">
             {project.context[lang]}
           </p>
-          <p className="mt-2.5 text-[14.5px] leading-[1.6] text-creamSoft">
+          <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.52] text-creamSoft sm:mt-2.5 sm:line-clamp-none sm:text-[14.5px] sm:leading-[1.6]">
             {project.shortDescription[lang]}
           </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.technologies.map((tech) => (
+          <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-4">
+            {project.technologies.map((tech, idx) => (
               <span
                 key={tech}
-                className="rounded-md border border-hairline bg-elevated px-2.5 py-1 text-[12.5px] font-medium text-cream"
+                className={`rounded-md border border-hairline bg-elevated px-2 py-0.5 text-[11.5px] font-medium text-cream sm:px-2.5 sm:py-1 sm:text-[12.5px] ${
+                  idx >= 3 ? 'hidden sm:inline-flex' : 'inline-flex'
+                }`}
               >
                 {tech}
               </span>
             ))}
+            {extraTechCount > 0 && (
+              <span className="inline-flex rounded-md border border-hairline bg-surface px-2 py-0.5 text-[11.5px] font-medium text-creamMuted sm:hidden">
+                +{extraTechCount}
+              </span>
+            )}
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2.5 border-t border-hairline px-6 py-4">
+      <div className="flex items-center justify-between gap-2 border-t border-hairline px-3.5 py-2.5 sm:gap-2.5 sm:px-6 sm:py-4">
         <button
           type="button"
           data-open-project={project.id}
           data-ripple="solid"
           onClick={onView}
-          className="interactive-press btn-sheen inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-[13.5px] font-semibold text-obsidian hover:opacity-95"
+          className="interactive-press btn-sheen inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-cream px-3.5 py-1.5 text-[13px] font-semibold text-obsidian hover:opacity-95 sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-[13.5px]"
         >
           {t.projects.viewDetails}
         </button>
         {(project.liveUrl || project.repositoryUrl) && (
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -132,11 +140,11 @@ function ProjectCard({
                     ? t.projects.staticPreview
                     : t.projects.liveDemo
                 }
-                className="interactive-press inline-flex h-10 w-10 items-center justify-center rounded-lg border border-moss/40 bg-mossDeep/55 text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80"
+                className="interactive-press inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-moss/40 bg-mossDeep/55 text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80 sm:h-10 sm:w-10"
               >
                 <svg
                   aria-hidden="true"
-                  className="h-[18px] w-[18px]"
+                  className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -158,11 +166,11 @@ function ProjectCard({
                 data-ripple
                 aria-label={t.projects.repository}
                 title={t.projects.repository}
-                className="interactive-press inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream transition-colors hover:border-moss/60 hover:bg-elevated"
+                className="interactive-press inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream transition-colors hover:border-moss/60 hover:bg-elevated sm:h-10 sm:w-10"
               >
                 <svg
                   aria-hidden="true"
-                  className="h-[18px] w-[18px]"
+                  className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -287,7 +295,7 @@ function CurationEmptyState() {
 
 function ProjectGrid({ projects, onOpen }: { projects: Project[]; onOpen: (p: Project, el: Element) => void }) {
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, idx) => (
         <ProjectCard
           key={project.id}
@@ -369,7 +377,7 @@ export function Projects() {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-16 lg:py-24">
+    <section id="projects" aria-labelledby="projects-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           num="04"
@@ -383,8 +391,8 @@ export function Projects() {
 
         <div ref={containerRef}>
           {featured.length > 0 && (
-            <div className="mb-10">
-              <h3 className="reveal-el mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
+            <div className="mb-8 sm:mb-10">
+              <h3 className="reveal-el mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted sm:mb-5">
                 {t.projects.featuredTitle}
               </h3>
               <ProjectGrid projects={featured} onOpen={(p, el) => openProjectModal(p, el)} />
@@ -392,8 +400,8 @@ export function Projects() {
           )}
 
           {archive.length > 0 && (
-            <div className="border-t border-hairline pt-8">
-              <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="border-t border-hairline pt-7 sm:pt-8">
+              <div className="mb-4 flex flex-col justify-between gap-3.5 sm:mb-5 sm:flex-row sm:items-end sm:gap-4">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2.5">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
@@ -403,7 +411,7 @@ export function Projects() {
                       {archive.length}
                     </span>
                   </div>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-creamSoft">
+                  <p className="mt-2 text-[14px] leading-[1.6] text-creamSoft sm:text-[14.5px]">
                     {t.projects.archiveDescription}
                   </p>
                 </div>
@@ -413,7 +421,7 @@ export function Projects() {
                   data-ripple
                   aria-expanded={archiveExpanded}
                   onClick={() => setArchiveExpanded((v) => !v)}
-                  className="interactive-press inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream hover:border-moss/60 hover:bg-elevated sm:self-auto"
+                  className="interactive-press inline-flex min-h-[44px] w-full shrink-0 items-center justify-between gap-2 rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream hover:border-moss/60 hover:bg-elevated sm:w-auto sm:justify-center"
                 >
                   <span>
                     {archiveExpanded ? t.projects.hideArchive : `${t.projects.showArchive} (${archive.length})`}
@@ -434,10 +442,10 @@ export function Projects() {
               </div>
 
               {!archiveExpanded && (
-                <div className="rounded-xl border border-hairline bg-surface/55 px-5 py-4 text-[13.5px] leading-[1.65] text-creamMuted">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <div className="rounded-xl border border-hairline bg-surface/55 px-4 py-3.5 text-[13px] leading-[1.65] text-creamMuted sm:px-5 sm:py-4 sm:text-[13.5px]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-2.5 sm:gap-y-1.5">
                     {archive.map((item, idx) => (
-                      <span key={item.id} className="inline-flex items-center gap-2.5">
+                      <span key={item.id} className="inline-flex items-center gap-2 sm:gap-2.5">
                         {idx > 0 && (
                           <span aria-hidden="true" className="text-hairlineStrong">
                             ·
@@ -452,8 +460,8 @@ export function Projects() {
 
               {archiveExpanded && (
                 <>
-                  <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="flex flex-wrap gap-2">
+                  <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                       {categories.map((cat) => (
                         <button
                           key={cat}
@@ -461,7 +469,7 @@ export function Projects() {
                           data-filter-cat={cat}
                           data-ripple
                           onClick={() => setSelectedCategory(cat)}
-                          className={`interactive-press min-h-[42px] rounded-md border px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                          className={`interactive-press min-h-[38px] shrink-0 whitespace-nowrap rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors sm:min-h-[42px] sm:text-[13px] ${
                             selectedCategory === cat
                               ? 'border-cream bg-elevated text-cream'
                               : 'border-hairline bg-surface text-creamSoft hover:text-cream'

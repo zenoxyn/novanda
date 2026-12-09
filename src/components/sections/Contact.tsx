@@ -92,9 +92,9 @@ export function Contact() {
   }, [show, t.contact.copiedFeedback]);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-16 lg:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="reveal-el lg:col-span-6">
             <div className="mb-3 flex items-center gap-3">
               <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">07</span>
@@ -105,7 +105,7 @@ export function Contact() {
             </div>
             <h2
               id="contact-heading"
-              className="font-heading text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] text-cream sm:text-[42px]"
+              className="font-heading text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-cream sm:text-[36px] lg:text-[42px]"
             >
               <span>
                 {t.contact.titleBefore}
@@ -113,18 +113,18 @@ export function Contact() {
                 {t.contact.titleAfter}
               </span>
             </h2>
-            <p id="contact-description" className="mt-4 max-w-lg text-base leading-[1.68] text-creamSoft">
+            <p id="contact-description" className="mt-4 max-w-lg text-[15px] leading-[1.68] text-creamSoft sm:text-base">
               {t.contact.description}
             </p>
 
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
               <button
                 id="copy-email-btn"
                 type="button"
                 data-magnetic
                 data-ripple="solid"
                 onClick={handleCopy}
-                className="interactive-press btn-sheen inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-cream px-5 py-2.5 text-sm font-semibold text-obsidian transition-opacity hover:opacity-95"
+                className="interactive-press btn-sheen inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-lg bg-cream px-5 py-2.5 text-sm font-semibold text-obsidian transition-opacity hover:opacity-95 sm:w-auto"
               >
                 <svg
                   id="copy-icon-default"
@@ -158,7 +158,7 @@ export function Contact() {
                 role="status"
                 aria-live="polite"
                 className={`text-xs font-medium text-moss transition-opacity duration-200 ${
-                  copied ? 'opacity-100' : 'opacity-0'
+                  copied ? 'block opacity-100' : 'hidden sm:block sm:opacity-0'
                 }`}
               >
                 {t.contact.copiedFeedback}
@@ -176,7 +176,7 @@ export function Contact() {
                     target={ch.external ? '_blank' : undefined}
                     rel={ch.external ? 'noopener noreferrer' : undefined}
                     data-ripple
-                    className="contact-row spotlight-cell interactive-press group flex min-h-[76px] items-center justify-between gap-4 px-5 py-4 sm:px-6"
+                    className="contact-row spotlight-cell interactive-press group flex min-h-[68px] items-center justify-between gap-3 px-4 py-3.5 sm:min-h-[76px] sm:gap-4 sm:px-6 sm:py-4"
                   >
                     <div className="flex min-w-0 items-center gap-4">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairlineStrong bg-elevated text-moss transition-all duration-200 group-hover:scale-105 group-hover:border-moss/60 group-hover:text-cream">

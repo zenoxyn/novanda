@@ -146,6 +146,12 @@ body {
     color 320ms ease;
 }
 
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Theme-Aware Editorial Scrollbars (Dark & Light) */
 * {
   scrollbar-width: thin;
@@ -208,9 +214,9 @@ section[id] {
 /* Monumental Editorial Hero Typography */
 .hero-name {
   font-family: "Inter Tight", system-ui, sans-serif;
-  font-size: clamp(48px, 12vw, 76px);
+  font-size: clamp(40px, 11.5vw, 72px);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.035em;
 }
 
@@ -561,20 +567,33 @@ section[id] {
 /* About Word-by-Word Scroll Illumination */
 .lightup-word {
   display: inline-block;
-  opacity: 0.25;
+  opacity: 0.36;
   transition: opacity 220ms ease-out;
 }
 
 /* Tech Stack Marquee (Transform only) */
 .marquee-viewport {
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    #000 8%,
-    #000 92%,
+    #000 5%,
+    #000 95%,
     transparent
   );
+}
+
+@media (min-width: 640px) {
+  .marquee-viewport {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
 }
 
 .marquee-track {

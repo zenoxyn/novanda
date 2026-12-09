@@ -120,9 +120,9 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="py-16 lg:py-24">
+    <section id="skills" aria-labelledby="skills-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+        <div className="reveal-el mb-7 flex flex-col justify-between gap-3.5 sm:mb-10 sm:gap-4 lg:mb-12 lg:flex-row lg:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3">
               <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">03</span>
@@ -131,7 +131,7 @@ export function Skills() {
                 {t.skills.eyebrow}
               </span>
             </div>
-            <h2 id="skills-heading" className="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]">
+            <h2 id="skills-heading" className="font-heading text-[26px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream sm:text-[32px] lg:text-[38px]">
               <EditorialHeading
                 before={t.skills.titleBefore}
                 emphasis={t.skills.titleEmphasis}
@@ -139,7 +139,7 @@ export function Skills() {
               />
             </h2>
           </div>
-          <p id="skills-subtitle" className="max-w-md text-[15px] leading-[1.6] text-creamSoft">
+          <p id="skills-subtitle" className="max-w-md text-[14.5px] leading-[1.6] text-creamSoft sm:text-[15px]">
             {t.skills.subtitle}
           </p>
         </div>
@@ -148,7 +148,7 @@ export function Skills() {
           id="skills-marquee-container"
           aria-label="Core technologies and disciplines"
           className={cn(
-            'reveal-el marquee-viewport mb-10 overflow-hidden border-y border-hairline bg-surface/50 py-4',
+            'reveal-el marquee-viewport mb-7 overflow-hidden border-y border-hairline bg-surface/50 py-3 sm:mb-10 sm:py-4',
             reducedMotion && 'flex flex-wrap gap-2.5'
           )}
         >
@@ -182,29 +182,29 @@ export function Skills() {
         </div>
 
         <div ref={containerRef} className="reveal-el overflow-hidden rounded-xl border border-hairline bg-hairline">
-          <div id="skills-grid" className="grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-3">
+          <div id="skills-grid" className="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-3">
             {SKILL_CATEGORIES.map((cat) => (
               <article
                 key={cat.id}
                 data-skill-cat={cat.id}
-                className="spotlight-cell group flex flex-col justify-between p-6 sm:p-7"
+                className="spotlight-cell group flex flex-col justify-between p-4 sm:p-6 lg:p-7"
               >
                 <span aria-hidden="true" className="bento-accent-bar" />
                 <div>
-                  <div className="mb-5 flex items-start justify-between gap-3">
-                    <h3 className="font-heading text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-cream lg:text-[19px]">
+                  <div className="mb-3 flex items-start justify-between gap-3 sm:mb-5">
+                    <h3 className="font-heading text-[16px] font-semibold leading-[1.3] tracking-[-0.01em] text-cream sm:text-lg lg:text-[19px]">
                       {cat.title[lang]}
                     </h3>
                     <span className="shrink-0 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw">
                       {cat.number}
                     </span>
                   </div>
-                  <ul className="space-y-1.5 border-t border-hairline pt-3.5">
+                  <ul className="flex flex-wrap gap-1.5 border-t border-hairline pt-2.5 sm:block sm:space-y-1.5 sm:pt-3.5">
                     {cat.items.map((item, idx) => {
                       const skillKey = `${cat.id}-${idx}`;
                       const isPinned = pinnedSkillKey === skillKey;
                       return (
-                        <li key={skillKey}>
+                        <li key={skillKey} className="sm:w-full">
                           <button
                             type="button"
                             data-skill-key={skillKey}
@@ -215,15 +215,15 @@ export function Skills() {
                               setPinnedSkillKey((prev) => (prev === skillKey ? null : skillKey))
                             }
                             className={cn(
-                              'skill-item-btn interactive-press group/item flex w-full flex-wrap items-baseline justify-between gap-x-2 gap-y-1 rounded-md border border-transparent px-2 py-1.5 text-left text-[14.5px] leading-[1.5] text-creamSoft hover:border-hairlineStrong hover:bg-elevated/70 hover:text-cream',
+                              'skill-item-btn interactive-press group/item inline-flex items-center gap-1.5 rounded-md border border-hairline bg-elevated/55 px-2.5 py-1 text-left text-[13px] leading-[1.35] text-creamSoft hover:border-hairlineStrong hover:bg-elevated/70 hover:text-cream sm:flex sm:w-full sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-2 sm:gap-y-1 sm:border-transparent sm:bg-transparent sm:px-2 sm:py-1.5 sm:text-[14.5px] sm:leading-[1.5]',
                               isPinned && 'is-pinned'
                             )}
                           >
-                            <span className="flex items-baseline gap-2.5">
+                            <span className="flex items-center gap-2 sm:items-baseline sm:gap-2.5">
                               <span
                                 aria-hidden="true"
                                 className={cn(
-                                  'inline-block h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-moss transition-all duration-200 group-hover/item:rotate-45 group-hover/item:rounded-none group-hover/item:bg-straw',
+                                  'inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-all duration-200 group-hover/item:rotate-45 group-hover/item:rounded-none group-hover/item:bg-straw sm:-translate-y-0.5',
                                   isPinned && 'rotate-45 rounded-none bg-straw'
                                 )}
                               />

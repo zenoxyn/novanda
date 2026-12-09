@@ -22,14 +22,14 @@ function SectionHeading({
   id: string;
 }) {
   return (
-    <div className="reveal-el mb-10 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
+    <div className="reveal-el mb-8 flex flex-col justify-between gap-3.5 sm:mb-10 sm:gap-4 lg:mb-12 lg:flex-row lg:items-end">
       <div>
         <div className="mb-3 flex items-center gap-3">
           <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">{num}</span>
           <span aria-hidden="true" className="h-px w-6 bg-hairlineStrong" />
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">{eyebrow}</span>
         </div>
-        <h2 id={id} className="font-heading text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream lg:text-[38px]">
+        <h2 id={id} className="font-heading text-[26px] font-semibold leading-[1.16] tracking-[-0.02em] text-cream sm:text-[32px] lg:text-[38px]">
           <span>
             {before}
             <span className="serif-emphasis font-normal text-straw">{emphasis}</span>
@@ -78,7 +78,7 @@ export function Experience() {
   };
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="py-16 lg:py-24">
+    <section id="experience" aria-labelledby="experience-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           num="05"
@@ -90,8 +90,8 @@ export function Experience() {
           id="experience-heading"
         />
 
-        <div className="mb-14">
-          <h3 id="experience-milestones-title" className="reveal-el mb-6 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
+        <div className="mb-10 sm:mb-14">
+          <h3 id="experience-milestones-title" className="reveal-el mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted sm:mb-6">
             {t.experience.milestonesTitle}
           </h3>
 
@@ -126,37 +126,37 @@ export function Experience() {
                         toggleExp(exp.id);
                       }
                     }}
-                    className={`exp-row interactive-press reveal-el group relative cursor-pointer rounded-lg px-3 py-7 hover:bg-surface/75 sm:px-5 sm:py-8 ${
+                    className={`exp-row interactive-press reveal-el group relative cursor-pointer rounded-lg px-3 py-5 hover:bg-surface/75 sm:px-5 sm:py-8 ${
                       isPinned ? 'is-pinned' : ''
                     }`}
                     style={{ transitionDelay: `${idx * 55}ms` }}
                   >
                     <span
                       aria-hidden="true"
-                      className="exp-node absolute top-10 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-moss bg-obsidian transition-all duration-200 group-hover:scale-125 group-hover:border-straw group-hover:bg-straw sm:-left-[34px]"
+                      className="exp-node absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-moss bg-obsidian transition-all duration-200 group-hover:scale-125 group-hover:border-straw group-hover:bg-straw sm:top-10 sm:-left-[34px]"
                     />
-                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+                    <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-12 lg:gap-8">
                       <div className="lg:col-span-5">
-                        <div className="flex items-center gap-3">
-                          <span className="font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw">
+                        <div className="flex items-center gap-2.5 sm:gap-3">
+                          <span className="font-heading text-[12.5px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw sm:text-[13px]">
                             {exp.number}
                           </span>
-                          <span className="text-[12.5px] font-medium uppercase tracking-[0.1em] text-creamMuted">
+                          <span className="text-[12px] font-medium uppercase tracking-[0.09em] text-creamMuted sm:text-[12.5px] sm:tracking-[0.1em]">
                             {exp.period[lang]}
                           </span>
                         </div>
-                        <h4 className={`mt-2.5 font-heading text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-cream transition-transform duration-200 group-hover:translate-x-1 lg:text-[21px]`}>
+                        <h4 className={`mt-1.5 font-heading text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] text-cream transition-transform duration-200 group-hover:translate-x-1 sm:mt-2.5 sm:text-lg lg:text-[21px]`}>
                           {exp.role[lang]}
                         </h4>
-                        <p className="mt-1 text-[15px] font-medium text-straw">{exp.organization}</p>
+                        <p className="mt-0.5 text-[14px] font-medium text-straw sm:mt-1 sm:text-[15px]">{exp.organization}</p>
                       </div>
                       <div className="lg:col-span-7">
-                        <ul className="space-y-2.5 text-[15px] leading-[1.65] text-creamSoft">
+                        <ul className="space-y-1.5 text-[13.5px] leading-[1.55] text-creamSoft sm:space-y-2.5 sm:text-[15px] sm:leading-[1.65]">
                           {exp.highlights[lang].map((point, pIdx) => (
-                            <li key={pIdx} className="flex items-start gap-3">
+                            <li key={pIdx} className="flex items-start gap-2.5 sm:gap-3">
                               <span
                                 aria-hidden="true"
-                                className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-colors group-hover:bg-straw"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-colors group-hover:bg-straw sm:mt-2.5"
                               />
                               <span>{point}</span>
                             </li>
@@ -185,7 +185,7 @@ export function Experience() {
                     data-edu-id={edu.id}
                     data-ripple
                     tabIndex={0}
-                    className={`spotlight-cell interactive-press group flex cursor-pointer flex-col justify-between p-6 sm:p-7 ${
+                    className={`spotlight-cell interactive-press group flex cursor-pointer flex-col justify-between p-4 sm:p-7 ${
                       isHighlighted ? 'is-highlighted' : ''
                     }`}
                     onClick={() => setHighlightedEdu((prev) => (prev === edu.id ? null : edu.id))}
@@ -199,17 +199,17 @@ export function Experience() {
                     <span aria-hidden="true" className="bento-accent-bar" />
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-moss transition-colors group-hover:text-straw">
+                        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-moss transition-colors group-hover:text-straw sm:text-[12.5px]">
                           {edu.period[lang]}
                         </p>
                         <span className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted transition-colors group-hover:text-straw">
                           {edu.index}
                         </span>
                       </div>
-                      <h4 className={`mt-3 font-heading text-lg font-semibold leading-[1.3] text-cream transition-transform duration-200 group-hover:translate-x-1 lg:text-xl`}>
+                      <h4 className={`mt-2 font-heading text-[16.5px] font-semibold leading-[1.3] text-cream transition-transform duration-200 group-hover:translate-x-1 sm:mt-3 sm:text-lg lg:text-xl`}>
                         {edu.institution}
                       </h4>
-                      <p className="mt-1.5 text-[15px] text-creamSoft">{edu.program[lang]}</p>
+                      <p className="mt-1 text-[13.5px] text-creamSoft sm:mt-1.5 sm:text-[15px]">{edu.program[lang]}</p>
                     </div>
                   </article>
                 );
