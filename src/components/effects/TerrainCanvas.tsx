@@ -232,8 +232,9 @@ export function TerrainCanvas() {
           320
         );
         if (light) {
-          lantern.addColorStop(0, 'rgba(126, 98, 34, 0.085)');
-          lantern.addColorStop(0.42, 'rgba(61, 92, 46, 0.048)');
+          // Light bg is already bright, so the lantern darkens with a warm tint instead of brightening.
+          lantern.addColorStop(0, 'rgba(126, 98, 34, 0.22)');
+          lantern.addColorStop(0.42, 'rgba(61, 92, 46, 0.11)');
           lantern.addColorStop(1, 'rgba(244, 241, 232, 0)');
         } else {
           lantern.addColorStop(0, 'rgba(214, 198, 144, 0.09)');

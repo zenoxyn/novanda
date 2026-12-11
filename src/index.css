@@ -116,7 +116,7 @@ html[data-theme="light"] {
 
   --ripple-color: rgba(61, 92, 46, 0.18);
   --ripple-dark-color: rgba(244, 241, 232, 0.28);
-  --sheen-color: rgba(255, 255, 255, 0.42);
+  --sheen-color: rgba(126, 98, 34, 0.18);
   --sheen-btn-color: rgba(255, 255, 255, 0.42);
   --pulse-ring: rgba(61, 92, 46, 0.44);
 
@@ -631,7 +631,7 @@ section[id] {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 65;
+  z-index: 85;
   opacity: 0;
   transition: opacity 280ms ease;
 }
