@@ -1168,9 +1168,8 @@ Proposed display-group labels (prepared with Section 6 for the next website upda
 | --- | --- | --- |
 | `home` | `Home` | `Beranda` |
 | `about` | `About` | `Tentang` |
-| `skills` | `Skills` | `Keahlian` |
-| `projects` | `Projects` | `Proyek` |
 | `experience` | `Experience` | `Pengalaman` |
+| `projects` | `Projects` | `Proyek` |
 | `certifications` | `Certifications` | `Sertifikasi` (nav link only rendered when public certifications exist) |
 | `contact` | `Contact` | `Kontak` |
 
@@ -1180,10 +1179,10 @@ Proposed display-group labels (prepared with Section 6 for the next website upda
 | --- | --- | --- |
 | Hero | `home` | always |
 | About | `about` | always |
-| Skills | `skills` | always |
-| Projects | `projects` | always |
 | Experience | `experience` | always |
+| Projects | `projects` | always |
 | Certifications | `certifications` | only if `hasPublicCertifications()` returns true |
+| Skills | `skills` | always |
 | Contact | `contact` | always |
 
 Each main section is separated by a hairline divider. Supporting ids: `#main-content` (skip link target), `#site-header`, `#mobile-drawer`, `#footer-copyright`, `#footer-social-icons`, `#back-to-top` (BackToTop component).
@@ -1192,7 +1191,7 @@ Each main section is separated by a hairline divider. Supporting ids: `#main-con
 
 - Languages: `en` / `id` (persisted, switcher in header).
 - Themes: `dark` / `light` (toggled in header; theme names in toasts: Savanna Limestone / Savanna Obsidian).
-- Section numbers: Hero `01`, About `02`, Skills `03`, Projects `04`, Experience `05`, Certifications `06`.
+- Section numbers: Hero `01`, About `02`, Experience `03`, Projects `04`, Certifications `05`, Skills `06`, Contact `07`.
 - Hero: click the UNESA card (`data-edu-id="unesa"`) to jump-scroll to the UNESA education card.
 - Experience education panel cards have `data-edu-id="unesa"` and `data-edu-id="sman3-jombang"`.
 - Projects: category filter buttons + search input (`#project-search-input`); "Show Archive"/"Hide Archive" toggle for archived projects (or collapsible archive list); project cards have "View Details" opening a modal with project details (overview, technologies, personal contribution, limitations/notes, links).

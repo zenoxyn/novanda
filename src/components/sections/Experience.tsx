@@ -81,7 +81,7 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          num="05"
+          num="03"
           eyebrow={t.experience.eyebrow}
           before={t.experience.titleBefore}
           emphasis={t.experience.titleEmphasis}

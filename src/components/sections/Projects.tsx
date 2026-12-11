@@ -441,23 +441,6 @@ export function Projects() {
                 </button>
               </div>
 
-              {!archiveExpanded && (
-                <div className="rounded-xl border border-hairline bg-surface/55 px-4 py-3.5 text-[13px] leading-[1.65] text-creamMuted sm:px-5 sm:py-4 sm:text-[13.5px]">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-2.5 sm:gap-y-1.5">
-                    {archive.map((item, idx) => (
-                      <span key={item.id} className="inline-flex items-center gap-2 sm:gap-2.5">
-                        {idx > 0 && (
-                          <span aria-hidden="true" className="text-hairlineStrong">
-                            ·
-                          </span>
-                        )}
-                        <span className="font-medium text-creamSoft">{item.title}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {archiveExpanded && (
                 <>
                   <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">

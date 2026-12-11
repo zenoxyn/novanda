@@ -342,7 +342,7 @@ export function Certifications() {
     <section id="certifications" aria-labelledby="certifications-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          num="06"
+          num="05"
           eyebrow={t.certifications.eyebrow}
           before={t.certifications.titleBefore}
           emphasis={t.certifications.titleEmphasis}
@@ -402,30 +402,7 @@ export function Certifications() {
                 </button>
               </div>
 
-              {!expanded ? (
-                <div className="rounded-xl border border-hairline bg-surface/55 px-4 py-3.5 text-[13px] leading-[1.65] text-creamMuted sm:px-5 sm:py-4 sm:text-[13.5px]">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-2.5 sm:gap-y-1.5">
-                    {additionalGroups.map((section, idx) => (
-                      <span
-                        key={section.group}
-                        className="inline-flex items-center gap-2 sm:gap-2.5"
-                      >
-                        {idx > 0 && (
-                          <span aria-hidden="true" className="text-hairlineStrong">
-                            ·
-                          </span>
-                        )}
-                        <span className="font-medium text-creamSoft">
-                          {t.certifications.displayGroups[section.group]}
-                        </span>
-                        <span className="font-heading text-[11px] font-semibold text-moss">
-                          ({section.entries.length})
-                        </span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ) : (
+              {expanded && (
                 <div id="certifications-additional">
                   <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">

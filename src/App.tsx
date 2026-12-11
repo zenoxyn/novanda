@@ -56,17 +56,17 @@ function Portfolio() {
         <Divider />
         <About />
         <Divider />
-        <Skills />
+        <Experience />
         <Divider />
         <Projects />
-        <Divider />
-        <Experience />
         {hasPublicCertifications() && (
           <>
             <Divider />
             <Certifications />
           </>
         )}
+        <Divider />
+        <Skills />
         <Divider />
         <Contact />
       </main>

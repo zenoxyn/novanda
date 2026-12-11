@@ -125,7 +125,7 @@ export function Skills() {
         <div className="reveal-el mb-7 flex flex-col justify-between gap-3.5 sm:mb-10 sm:gap-4 lg:mb-12 lg:flex-row lg:items-end">
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">03</span>
+              <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-moss">06</span>
               <span aria-hidden="true" className="h-px w-6 bg-hairlineStrong" />
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
                 {t.skills.eyebrow}

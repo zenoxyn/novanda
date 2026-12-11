@@ -23,13 +23,12 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
 
   const navItems = [
     { id: 'about', label: t.nav.about },
-    { id: 'skills', label: t.nav.skills },
-    { id: 'projects', label: t.nav.projects },
     { id: 'experience', label: t.nav.journey },
+    { id: 'projects', label: t.nav.projects },
+    ...(hasPublicCertifications()
+      ? [{ id: 'certifications', label: t.nav.certifications }]
+      : []),
   ];
-  if (hasPublicCertifications()) {
-    navItems.push({ id: 'certifications', label: t.nav.certifications });
-  }
 
   const updateActiveNavPill = () => {
     const pill = pillRef.current;
