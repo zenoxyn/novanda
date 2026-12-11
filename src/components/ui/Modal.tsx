@@ -256,12 +256,12 @@ export function Modal() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-ripple="solid"
-                  className="interactive-press btn-sheen inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-sm font-semibold text-obsidian hover:opacity-95"
+                  className="interactive-press btn-sheen group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-sm font-semibold text-obsidian hover:opacity-95"
                 >
                   <span>{t.certifications.viewOriginal}</span>
                   <svg
                     aria-hidden="true"
-                    className="h-4 w-4"
+                    className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -282,12 +282,12 @@ export function Modal() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-ripple
-                    className="interactive-press inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-hairlineStrong bg-elevated px-4 py-2 text-sm font-medium text-cream hover:border-moss/60"
+                    className="interactive-press group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-hairlineStrong bg-elevated px-4 py-2 text-sm font-medium text-cream hover:border-moss/60"
                   >
                     <span>{t.certifications.viewCredential}</span>
                     <svg
                       aria-hidden="true"
-                      className="h-4 w-4"
+                      className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"

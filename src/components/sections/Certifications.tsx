@@ -42,7 +42,7 @@ function SectionHeading({
 }
 
 const certIconClassName =
-  'h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]';
+  'h-[17px] w-[17px] sm:h-[18px] sm:w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110';
 
 function OriginalDocumentIcon() {
   return (
@@ -157,7 +157,7 @@ function CertCard({
             data-ripple
             aria-label={t.certifications.viewOriginal}
             title={t.certifications.viewOriginal}
-            className="interactive-press inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream transition-colors hover:border-moss/60 hover:bg-elevated sm:h-10 sm:w-10"
+            className="interactive-press group inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-hairlineStrong bg-surface text-cream transition-colors hover:border-moss/60 hover:bg-elevated sm:h-10 sm:w-10"
           >
             <OriginalDocumentIcon />
           </a>
@@ -169,7 +169,7 @@ function CertCard({
               data-ripple
               aria-label={t.certifications.viewCredential}
               title={t.certifications.viewCredential}
-              className="interactive-press inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-moss/40 bg-mossDeep/55 text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80 sm:h-10 sm:w-10"
+              className="interactive-press group inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-moss/40 bg-mossDeep/55 text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80 sm:h-10 sm:w-10"
             >
               <CredentialShieldIcon />
             </a>
@@ -242,7 +242,7 @@ function FeaturedCertCard({
               target="_blank"
               rel="noopener noreferrer"
               data-ripple
-              className="interactive-press inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream transition-colors hover:border-moss/60 hover:bg-elevated sm:w-auto"
+              className="interactive-press group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream transition-colors hover:border-moss/60 hover:bg-elevated sm:w-auto"
             >
               <span>{t.certifications.viewOriginal}</span>
               <OriginalDocumentIcon />
@@ -253,7 +253,7 @@ function FeaturedCertCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-ripple
-                className="interactive-press inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-moss/40 bg-mossDeep/55 px-4 py-2 text-sm font-medium text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80 sm:w-auto"
+                className="interactive-press group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-moss/40 bg-mossDeep/55 px-4 py-2 text-sm font-medium text-cream transition-colors hover:border-moss/70 hover:bg-mossDeep/80 sm:w-auto"
               >
                 <span>{t.certifications.viewCredential}</span>
                 <CredentialShieldIcon />
