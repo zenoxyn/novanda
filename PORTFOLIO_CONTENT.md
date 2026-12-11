@@ -139,7 +139,7 @@ Curated structure synced from `PROJECT_CONTENT.md`: **3 Featured Projects** and 
 - **Role (EN):** `System Analyst & Machine Learning Developer`
 - **Role (ID):** `Analis Sistem & Pengembang Machine Learning`
 - **Status / Visibility:** `Featured` / `public`
-- **Thumbnail:** `/assets/aistudio/01-NutriTumbuh_cf34cac2.png`
+- **Thumbnail:** `/assets/aistudio/01-NutriTumbuh_cf34cac2.webp`
 
 **Short Description (ID):**
 Aplikasi web untuk membantu orang tua dan kader Posyandu memantau pertumbuhan anak, mencatat asupan makanan harian, mengevaluasi kecukupan gizi, serta mendapatkan rekomendasi menu sebagai dukungan pencegahan stunting.
@@ -197,7 +197,7 @@ NutriTumbuh brings child anthropometric tracking (WHO Z-Scores BB/U, TB/U, BB/TB
 - **Role (EN):** `Solo Developer`
 - **Role (ID):** `Pengembang Tunggal (Solo Developer)`
 - **Status / Visibility:** `Featured` / `public`
-- **Thumbnail:** `/assets/aistudio/02-Nihongo_Journey_a3844ae6.png`
+- **Thumbnail:** `/assets/aistudio/02-Nihongo_Journey_a3844ae6.webp`
 
 **Short Description (ID):**
 Platform belajar bahasa Jepang mandiri bergaya RPG dari dasar pengenalan kana hingga persiapan JLPT N5, dilengkapi 118 pelajaran terstruktur, sistem review SRS, kamus, latihan, dan simulasi ujian.
@@ -245,7 +245,7 @@ Designed and developed the application independently, from the 118-lesson curric
 - **Role (EN):** `Member 4 — Experimentation and Results Evaluation`
 - **Role (ID):** `Anggota 4 — Eksperimen dan Evaluasi Hasil`
 - **Status / Visibility:** `Featured` / `public`
-- **Thumbnail:** `/assets/aistudio/03-Dunnhumby_FP-Growth_Market_Basket_Analytics_4d883dda.png`
+- **Thumbnail:** `/assets/aistudio/03-Dunnhumby_FP-Growth_Market_Basket_Analytics_4d883dda.webp`
 
 **Short Description (ID):**
 Analisis keranjang belanja pada 275.889 transaksi retail Dunnhumby menggunakan Hadoop HDFS, PySpark, dan FP-Growth Spark MLlib di 24 skenario eksperimen, disajikan melalui showcase riset interaktif.
@@ -300,7 +300,7 @@ Developed for a Big Data university course, this project analyzes retail co-purc
 - **Context:** Personal Project
 - **Role (EN / ID):** `Solo Developer (AI-assisted development)` / `Pengembang Tunggal (Pengembangan berbantuan AI)`
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/04-HDin_44fd1aa1.png`
+- **Thumbnail:** `/assets/aistudio/04-HDin_44fd1aa1.webp`
 
 **Short Description (ID):**
 Aplikasi web berbasis browser untuk restorasi dan peningkatan kualitas foto dengan mode Studio & Batch, 6 profil restorasi, slider perbandingan before/after, dan optimasi otomatis tanpa mengunggah foto ke server.
@@ -346,7 +346,7 @@ HDin runs all image processing locally inside the browser (supporting Studio & B
 - **Context:** Digital Literacy Course Team Project
 - **Role (EN / ID):** `Full-Stack Team Member` / `Anggota Tim Pengembangan Full-Stack`
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/05-BongkarJudol_d65a996e.png`
+- **Thumbnail:** `/assets/aistudio/05-BongkarJudol_d65a996e.webp`
 
 **Short Description (ID):**
 Aplikasi web edukasi full-stack yang membongkar probabilitas dan risiko judi online melalui simulator koin mainan, uji Monte Carlo 100.000 putaran, statistik RTP & peluang rugi, pre/post-test, serta materi literasi.
@@ -392,7 +392,7 @@ Developed as a full-stack team project for a Digital Literacy course originally 
 - **Context:** Personal Project
 - **Role (EN / ID):** `Solo Developer` / `Pengembang Tunggal (Solo Developer)`
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/06-AIF-C01_Prep_Studio_38a97156.png`
+- **Thumbnail:** `/assets/aistudio/06-AIF-C01_Prep_Studio_38a97156.webp`
 
 **Short Description (ID):**
 Platform belajar mandiri untuk persiapan ujian AWS Certified AI Practitioner (AIF-C01) berisi 22 pelajaran di 5 domain ujian, panduan layanan AWS, 520+ soal latihan, review SRS, simulator ujian, dan analitik kesiapan.
@@ -438,7 +438,7 @@ AIF-C01 Prep Studio delivers 22 structured lessons spanning all 5 official AIF-C
 - **Context:** Completed Academic Project
 - **Role (EN / ID):** `Developer (Academic Project)` / `Pengembang (Proyek Akademik)` *(Adapted Python/OpenCV experiment into web lab)*
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/07-Adaptive_Median_Lab_4d5c9aa2.png`
+- **Thumbnail:** `/assets/aistudio/07-Adaptive_Median_Lab_4d5c9aa2.webp`
 
 **Short Description (ID):**
 Laboratorium web interaktif untuk membandingkan Standard Median Filter (SMF) dan Adaptive Median Filter (AMF) dalam meredam *salt-and-pepper noise* secara real-time di browser, lengkap dengan metrik MSE, PSNR, dan waktu komputasi.
@@ -481,7 +481,7 @@ Adapted from a Python/OpenCV experiment into a completed and evaluated academic 
 - **Context:** Personal Research Project
 - **Role (EN / ID):** `Solo Researcher & Developer` / `Peneliti & Pengembang Tunggal`
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia_00f585e7.png`
+- **Thumbnail:** `/assets/aistudio/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia_00f585e7.webp`
 
 **Short Description (ID):**
 Proyek riset mandiri pemodelan nilai kalor *Refuse-Derived Fuel* (RDF) pada 90 sampel uji dari 34 provinsi Indonesia menggunakan regresi polinomial derajat lima (`R² = 0,9964`) dan optimasi komposisi dengan *Golden Section Search*.
@@ -527,7 +527,7 @@ An independent Computational Science research project (2025/2026) covering 90 te
 - **Context:** Team Project
 - **Role (EN / ID):** `Full-Stack Developer (AI-assisted development)` / `Full-Stack Developer (Pengembangan berbantuan AI)`
 - **Status / Visibility:** `Approved` / `public`
-- **Thumbnail:** `/assets/aistudio/09-Gaming_Store_278ebcba.png`
+- **Thumbnail:** `/assets/aistudio/09-Gaming_Store_278ebcba.webp`
 
 **Short Description (ID):**
 Aplikasi marketplace item game berbasis Laravel (*FRYN.COM*) dengan multi-role buyer, seller, dan admin, kategori game populer, pencarian item/top-up, manajemen produk, wallet simulasi, negosiasi, pesanan, ulasan, dan chat.
@@ -1207,15 +1207,15 @@ Each main section is separated by a hairline divider. Supporting ids: `#main-con
 
 Seluruh **9 screenshot** proyek sudah diterima di `/public/assets/aistudio/` dan dicocokkan 1-ke-1 dengan proyeknya:
 
-1. `01-NutriTumbuh` → `/assets/aistudio/01-NutriTumbuh_cf34cac2.png`
-2. `02-Nihongo Journey` → `/assets/aistudio/02-Nihongo_Journey_a3844ae6.png`
-3. `03-Dunnhumby FP-Growth Market Basket Analytics` → `/assets/aistudio/03-Dunnhumby_FP-Growth_Market_Basket_Analytics_4d883dda.png`
-4. `04-HDin` → `/assets/aistudio/04-HDin_44fd1aa1.png`
-5. `05-BongkarJudol` → `/assets/aistudio/05-BongkarJudol_d65a996e.png`
-6. `06-AIF-C01 Prep Studio` → `/assets/aistudio/06-AIF-C01_Prep_Studio_38a97156.png`
-7. `07-Adaptive Median Lab` → `/assets/aistudio/07-Adaptive_Median_Lab_4d5c9aa2.png`
-8. `08-Regresi Polinomial Nilai Kalor RDF Indonesia` → `/assets/aistudio/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia_00f585e7.png`
-9. `09-Gaming Store` → `/assets/aistudio/09-Gaming_Store_278ebcba.png`
+1. `01-NutriTumbuh` → `/assets/aistudio/01-NutriTumbuh_cf34cac2.webp`
+2. `02-Nihongo Journey` → `/assets/aistudio/02-Nihongo_Journey_a3844ae6.webp`
+3. `03-Dunnhumby FP-Growth Market Basket Analytics` → `/assets/aistudio/03-Dunnhumby_FP-Growth_Market_Basket_Analytics_4d883dda.webp`
+4. `04-HDin` → `/assets/aistudio/04-HDin_44fd1aa1.webp`
+5. `05-BongkarJudol` → `/assets/aistudio/05-BongkarJudol_d65a996e.webp`
+6. `06-AIF-C01 Prep Studio` → `/assets/aistudio/06-AIF-C01_Prep_Studio_38a97156.webp`
+7. `07-Adaptive Median Lab` → `/assets/aistudio/07-Adaptive_Median_Lab_4d5c9aa2.webp`
+8. `08-Regresi Polinomial Nilai Kalor RDF Indonesia` → `/assets/aistudio/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia_00f585e7.webp`
+9. `09-Gaming Store` → `/assets/aistudio/09-Gaming_Store_278ebcba.webp`
 
 ### Confirmed Decisions (Resolved)
 

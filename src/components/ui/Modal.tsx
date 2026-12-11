@@ -304,7 +304,7 @@ export function Modal() {
           ) : (
             <>
               {modal.project.thumbnail && (
-                <div className="aspect-[16/9] max-h-44 w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated sm:max-h-60">
+                <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated">
                   <img
                     src={modal.project.thumbnail}
                     alt={modal.project.title}

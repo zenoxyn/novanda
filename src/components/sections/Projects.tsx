@@ -61,7 +61,7 @@ function ProjectCard({
       style={{ transitionDelay: `${index * 60}ms` }}
     >
       <div>
-        <div className="h-40 w-full overflow-hidden border-b border-hairline bg-elevated sm:h-auto sm:aspect-[16/10]">
+        <div className="aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-elevated">
           {project.thumbnail ? (
             <img
               src={project.thumbnail}
