@@ -30,14 +30,14 @@ Requirements: Node.js 20.19+ (22 LTS recommended, as required by Vite 8) and npm
 
 ```bash
 npm install
-npm run dev      # start the dev server on port 3000
+npm run dev      # start the Vite dev server (http://localhost:5173)
 ```
 
 ### Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start Vite dev server (`--host 0.0.0.0 --port 3000`) |
+| `npm run dev` | Start Vite dev server (`vite`, default `http://localhost:5173`) |
 | `npm run build` | Type-check and build for production (`tsc -b && vite build`) → `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run typecheck` | Strict type check only (`tsc -b --noEmit`) |
@@ -53,7 +53,7 @@ public/
   certificates/
     previews/                 Certificate preview images (WebP)
     originals/                Original certificate files (PDF/PNG)
-  assets/aistudio/            Project screenshot thumbnails
+  assets/projects/            Project screenshot thumbnails
 src/
   main.tsx                    Entry point
   App.tsx                     Provider composition & section order

@@ -2,10 +2,10 @@
 
 Baca dan pahami seluruh isi file berikut sebelum mulai bekerja:
 
-- `MIGRATION_GUIDE.md`
-- `novanda_ega_arenta_savanna_editorial_portfolio.html`
+- `docs/archive/migration_guide.md` (file ini)
+- `docs/archive/novanda_ega_arenta_savanna_editorial_portfolio.html`
 
-Kedua file tersebut berada di root workspace.
+Kedua file tersebut berada di `docs/archive/` (arsip migrasi yang sudah selesai dikerjakan).
 
 Tugasmu adalah memigrasikan portfolio HTML single-file menjadi aplikasi Vite + React + TypeScript + Tailwind CSS v4 yang modular, maintainable, responsive, performant, dan siap deploy ke Vercel.
 

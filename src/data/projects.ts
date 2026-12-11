@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
       en: 'The original production-oriented architecture was developed as a full-stack Laravel system integrated with Python/Scikit-learn ML models. The public Vercel demo was rebuilt in React (with an in-memory store) specifically for stateless cloud hosting.',
       id: 'Sistem aslinya dikembangkan sebagai aplikasi web full-stack menggunakan Laravel yang terintegrasi dengan model ML Python/Scikit-learn. Versi demo publik di Vercel dibangun ulang secara keseluruhan dengan React (penyimpanan in-memory) agar dapat di-hosting di Vercel.',
     },
-    thumbnail: '/assets/aistudio/01-NutriTumbuh_cf34cac2.webp',
+    thumbnail: '/assets/projects/01-NutriTumbuh.webp',
     overview: {
       en: 'NutriTumbuh unites toddler anthropometric tracking (WHO Z-Scores BB/U, TB/U, BB/TB for 0–60 months) and daily food intake evaluation across three interconnected workflows: Parents, Posyandu Cadres, and Reference Admin. Built around Permenkes No. 2/2020, AKG 2019, and TKPI 2020 standards, it integrates ML1 (risk classification) and ML2 (hybrid recipe ranking across 93 toddler menus).',
       id: 'NutriTumbuh menyatukan pemantauan antropometri balita (Z-Score WHO BB/U, TB/U, BB/TB usia 0–60 bulan) serta evaluasi asupan harian dalam alur kerja tiga peran: Orang Tua, Kader Posyandu, dan Admin Referensi. Aplikasi mengacu pada standar Permenkes No. 2/2020, AKG 2019, dan TKPI 2020, serta mengintegrasikan model ML1 (klasifikasi risiko) dan ML2 (rekomendasi 93 resep balita hybrid).',
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     },
     category: 'Frontend & EdTech',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Local Storage'],
-    thumbnail: '/assets/aistudio/02-Nihongo_Journey_a3844ae6.webp',
+    thumbnail: '/assets/projects/02-Nihongo_Journey.webp',
     overview: {
       en: 'Nihongo Journey ("Chronicles of N5") is a standalone, authentication-free Japanese learning studio. Learners progress through 220 Hiragana and Katakana characters, vocabulary, grammar, Kanji, an N5 dictionary, custom personal vocabulary lists, Spaced Repetition System (SRS) queues, and 3 JLPT N5 exam simulation packages directly in the browser.',
       id: 'Nihongo Journey ("Chronicles of N5") merupakan aplikasi belajar bahasa Jepang mandiri yang dapat langsung dipakai tanpa autentikasi atau backend. Pengguna dapat menempuh jalur belajar 220 karakter Hiragana & Katakana, kosakata, tata bahasa, Kanji, kamus referensi N5, kosakata pribadi, antrean review SRS, serta 3 paket simulasi ujian JLPT N5.',
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
       'Docker Compose',
     ],
     thumbnail:
-      '/assets/aistudio/03-Dunnhumby_FP-Growth_Market_Basket_Analytics_4d883dda.webp',
+      '/assets/projects/03-Dunnhumby_FP-Growth_Market_Basket_Analytics.webp',
     overview: {
       en: 'Built for a university Big Data course, this project mines retail co-purchase structure across 275,889 customer baskets (2,500 households, 92,015 unique SKUs) from Dunnhumby The Complete Journey using Hadoop HDFS 3.4.3 and Spark 3.5.6 MLlib FP-Growth across 24 reproducible runs. Findings are showcased in a bilingual interactive web app with Presentation Mode and an Association Network Preview.',
       id: 'Proyek mata kuliah Big Data ini menambang pola pembelian bersama pada 275.889 keranjang belanja (2.500 rumah tangga, 92.015 SKU unik) dari dataset Dunnhumby The Complete Journey menggunakan Hadoop HDFS 3.4.3 dan Spark 3.5.6 MLlib FP-Growth lewat 24 eksekusi eksperimen. Temuan disajikan dalam showcase web dwibahasa lengkap dengan Presentation Mode dan Association Network Preview.',
@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
     },
     category: 'Image Processing',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    thumbnail: '/assets/aistudio/04-HDin_44fd1aa1.webp',
+    thumbnail: '/assets/projects/04-HDin.webp',
     overview: {
       en: 'HDin performs client-side photo restoration directly in the browser (supporting drag-and-drop, Ctrl+V paste, and Batch processing) so images stay private on the user’s device. It applies progressive stepped resampling (1×/2×/4×), 3×3 bilateral-like denoising, and 3×3 Gaussian unsharp masking alongside 6 tailored restoration presets.',
       id: 'HDin memproses restorasi foto sepenuhnya di browser (mendukung drag-and-drop, tempel gambar Ctrl+V, serta mode Batch) sehingga privasi foto terjaga tanpa unggah ke server. Pemrosesan menggunakan progressive stepped resampling (1×/2×/4×), 3×3 bilateral-like denoising, dan 3×3 Gaussian unsharp mask.',
@@ -293,7 +293,7 @@ export const PROJECTS: Project[] = [
       en: 'Developed as a full-stack team project using Express and SQLite alongside React, TypeScript, and Chart.js. The Vercel live demo runs an adapted static client-side build backed by localStorage.',
       id: 'Dikembangkan sebagai proyek tim full-stack menggunakan Express dan SQLite bersama React, TypeScript, dan Chart.js. Versi live demo Vercel menjalankan build statis client-side dengan localStorage.',
     },
-    thumbnail: '/assets/aistudio/05-BongkarJudol_d65a996e.webp',
+    thumbnail: '/assets/projects/05-BongkarJudol.webp',
     overview: {
       en: 'Developed as a full-stack Digital Literacy course team project (Express + SQLite architecture alongside React 19, TypeScript, Tailwind CSS, and Chart.js), BongkarJudol illustrates how RNG, house edge, and variance erode player balances over time. Users test a 6×5 virtual-coin simulator (zero real money) backed by a 100,000-trial Monte Carlo proof (75.2% observed RTP, 24.8% house edge, 80.3% losing-spin odds).',
       id: 'Dikembangkan sebagai proyek tim full-stack mata kuliah Literasi Digital (arsitektur Express + SQLite bersama React 19, TypeScript, Tailwind CSS, dan Chart.js), BongkarJudol membuktikan bagaimana RNG, house edge, dan variansi menggerus saldo pemain. Pengguna mencoba simulator 6×5 berkoin mainan (tanpa uang asli) yang didukung uji Monte Carlo 100.000 putaran (RTP 75,2%, potongan bandar 24,8%, 80,3% peluang rugi).',
@@ -351,7 +351,7 @@ export const PROJECTS: Project[] = [
     category: 'Frontend & EdTech',
     secondaryCategories: ['AI & Machine Learning'],
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-    thumbnail: '/assets/aistudio/06-AIF-C01_Prep_Studio_38a97156.webp',
+    thumbnail: '/assets/projects/06-AIF-C01_Prep_Studio.webp',
     overview: {
       en: 'AIF-C01 Prep Studio organizes self-paced preparation across all 5 official AIF-C01 domains (AI & ML Fundamentals, Generative AI, FM Applications, Responsible AI, and Security & Governance). Learners can study 22 lessons, compare AWS services, practice 520+ AI-assisted exam-style questions, review missed items via SRS, and take timed 65-question / 90-minute mock exams without API keys.',
       id: 'AIF-C01 Prep Studio menyusun materi belajar mandiri untuk seluruh 5 domain resmi AIF-C01 (AI & ML Fundamentals, Generative AI, FM Applications, Responsible AI, dan Security & Governance). Tersedia 22 pelajaran, panduan perbandingan layanan AWS, 520+ soal latihan berbantuan AI, antrean SRS, serta simulator ujian 65 soal / 90 menit tanpa API key.',
@@ -419,7 +419,7 @@ export const PROJECTS: Project[] = [
       en: 'Interactive web lab implemented in React, TypeScript, Vite, Tailwind CSS, and HTML5 Canvas, adapted from an earlier Python/OpenCV image processing experiment.',
       id: 'Laboratorium web diimplementasikan menggunakan React, TypeScript, Vite, Tailwind CSS, dan HTML5 Canvas sebagai adaptasi dari eksperimen awal berbasis Python/OpenCV.',
     },
-    thumbnail: '/assets/aistudio/07-Adaptive_Median_Lab_4d5c9aa2.webp',
+    thumbnail: '/assets/projects/07-Adaptive_Median_Lab.webp',
     overview: {
       en: 'Adapted from a Python/OpenCV coursework experiment into a React interactive web lab, Adaptive Median Lab lets users evaluate how Standard Median Filter and Adaptive Median Filter behave under 0%–80% salt-and-pepper noise across 4 standard datasets (Lenna, Cameraman, MRI Brain, Fingerprint) or custom local uploads.',
       id: 'Diadaptasi dari eksperimen perkuliahan Python/OpenCV menjadi laboratorium web interaktif berbasis React, aplikasi ini menguji perbandingan kinerja Standard Median Filter dan Adaptive Median Filter terhadap 0%–80% salt-and-pepper noise pada 4 citra standar (Lenna, Cameraman, MRI Brain, Fingerprint) maupun unggahan lokal.',
@@ -487,7 +487,7 @@ export const PROJECTS: Project[] = [
       id: 'Pemodelan numerik, eliminasi Gauss, dan optimasi Golden Section Search dihitung menggunakan pipeline Python (NumPy/Pandas), sedangkan antarmuka showcase dwibahasa dibangun memakai React / Next.js dan Recharts.',
     },
     thumbnail:
-      '/assets/aistudio/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia_00f585e7.webp',
+      '/assets/projects/08-Regresi_Polinomial_Nilai_Kalor_RDF_Indonesia.webp',
     overview: {
       en: 'Executed independently as a Computational Science final project (2025/2026), this study models the calorific value of organic municipal waste across 90 samples from 34 Indonesian provinces. Degree-5 polynomial regression achieves R² = 0.996356 (RMSE = 66.88 kcal/kg, MAPE = 1.37%), and Golden Section Search identifies the optimal composition (68.337% organic yielding 5,981.81 kcal/kg).',
       id: 'Proyek akhir Sains Komputasi (2025/2026) yang dikerjakan secara mandiri, memodelkan nilai kalor sampah organik dari 90 sampel uji lintas 34 provinsi di Indonesia. Model regresi polinomial derajat 5 mencapai R² = 0,996356 (RMSE = 66,88 kcal/kg, MAPE = 1,37%) dengan titik optimum Golden Section Search pada 68,337% organik (5.981,81 kcal/kg).',
@@ -542,7 +542,7 @@ export const PROJECTS: Project[] = [
     },
     category: 'Full-Stack Web',
     technologies: ['Laravel', 'PHP', 'Tailwind CSS', 'JavaScript', 'MySQL'],
-    thumbnail: '/assets/aistudio/09-Gaming_Store_278ebcba.webp',
+    thumbnail: '/assets/projects/09-Gaming_Store.webp',
     overview: {
       en: 'Gaming Store (FRYN.COM) was developed as a collaborative team project using Laravel, PHP, Tailwind CSS, JavaScript, and MySQL. The original application implements buyer, seller, and admin role workflows across popular game categories alongside a simulated wallet (no real payment gateway). The Vercel URL provides a static UI preview populated with dummy data.',
       id: 'Gaming Store (FRYN.COM) dibangun dalam proyek tim menggunakan Laravel, PHP, Tailwind CSS, JavaScript, dan MySQL. Aplikasi aslinya mencakup alur kerja multi-role untuk buyer, seller, dan admin serta fitur wallet simulasi (bukan pembayaran riil). Tautan Vercel yang tersedia merupakan pratinjau antarmuka statis berbasis data dummy.',
