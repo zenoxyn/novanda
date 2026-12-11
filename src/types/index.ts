@@ -79,14 +79,30 @@ export type CertificationGroup =
   | 'currentlyLearning'
   | 'upcomingExaminations';
 
+export type CertificationDisplayGroup =
+  | 'professionalCertification'
+  | 'aiSoftwareTraining'
+  | 'cloudAiLearning'
+  | 'linuxFundamentals'
+  | 'academicRecognition';
+
 export interface Certification {
   id: string;
   name: LocalizedString;
   issuer: string;
   group: CertificationGroup;
+  displayGroup: CertificationDisplayGroup;
   completionDate?: LocalizedString;
+  expirationDate?: LocalizedString;
+  type?: LocalizedString;
+  description?: LocalizedString;
+  skills?: LocalizedString;
+  credentialId?: LocalizedString;
   credentialUrl?: string;
   linkedinUrl?: string;
+  previewImage: string;
+  additionalPreviewImages?: string[];
+  originalDocument: string;
   visibility: Visibility;
 }
 
@@ -244,8 +260,20 @@ export interface Translations {
     titleAfter: string;
     subtitle: string;
     groups: Record<CertificationGroup, string>;
+    displayGroups: Record<CertificationDisplayGroup, string>;
     viewCredential: string;
     viewOnLinkedIn: string;
+    viewDetails: string;
+    viewOriginal: string;
+    credentialId: string;
+    skillsTopics: string;
+    showAllCertifications: string;
+    hideCertifications: string;
+    archiveTitle: string;
+    archiveDescription: string;
+    allCategories: string;
+    searchPlaceholder: string;
+    noFilterMatch: string;
   };
   contact: {
     eyebrow: string;

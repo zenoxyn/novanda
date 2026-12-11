@@ -63,10 +63,17 @@ export function Modal() {
   if (!modal) return null;
 
   const isPortrait = modal.type === 'portrait';
+  const isCertification = modal.type === 'certification';
   const eyebrow = isPortrait
     ? t.common.portraitModalEyebrow
-    : `${modal.project.category} · ${modal.project.year}`;
-  const title = isPortrait ? PROFILE.name : modal.project.title;
+    : isCertification
+      ? `${modal.certification.issuer} · ${t.certifications.displayGroups[modal.certification.displayGroup]}`
+      : `${modal.project.category} · ${modal.project.year}`;
+  const title = isPortrait
+    ? PROFILE.name
+    : isCertification
+      ? modal.certification.name[lang]
+      : modal.project.title;
 
   return (
     <div
@@ -183,6 +190,115 @@ export function Modal() {
                 <span className="rounded border border-hairlineStrong bg-elevated px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-moss">
                   UNESA
                 </span>
+              </div>
+            </>
+          ) : modal.type === 'certification' ? (
+            <>
+              <div className="space-y-3">
+                {[modal.certification.previewImage, ...(modal.certification.additionalPreviewImages ?? [])].map(
+                  (src) => (
+                    <div
+                      key={src}
+                      className="w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated"
+                    >
+                      <img
+                        src={encodeURI(src)}
+                        alt={modal.certification.name[lang]}
+                        className="block h-auto w-full object-contain"
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+
+              <div>
+                {modal.certification.type && (
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.13em] text-moss sm:text-[13px]">
+                    {modal.certification.type[lang]}
+                  </p>
+                )}
+                {modal.certification.completionDate && (
+                  <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-creamMuted sm:text-[13px]">
+                    {modal.certification.completionDate[lang]}
+                    {modal.certification.expirationDate &&
+                      ` · ${modal.certification.expirationDate[lang]}`}
+                  </p>
+                )}
+              </div>
+
+              {modal.certification.description && (
+                <p>{modal.certification.description[lang]}</p>
+              )}
+
+              {modal.certification.skills && (
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">
+                    {t.certifications.skillsTopics}
+                  </h4>
+                  <p className="mt-2">{modal.certification.skills[lang]}</p>
+                </div>
+              )}
+
+              {modal.certification.credentialId && (
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-creamMuted">
+                    {t.certifications.credentialId}
+                  </h4>
+                  <p className="mt-2 [overflow-wrap:anywhere]">
+                    {modal.certification.credentialId[lang]}
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={encodeURI(modal.certification.originalDocument)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ripple="solid"
+                  className="interactive-press btn-sheen inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2 text-sm font-semibold text-obsidian hover:opacity-95"
+                >
+                  <span>{t.certifications.viewOriginal}</span>
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.85"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+                {modal.certification.credentialUrl && (
+                  <a
+                    href={modal.certification.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-ripple
+                    className="interactive-press inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-hairlineStrong bg-elevated px-4 py-2 text-sm font-medium text-cream hover:border-moss/60"
+                  >
+                    <span>{t.certifications.viewCredential}</span>
+                    <svg
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                )}
               </div>
             </>
           ) : (

@@ -1,13 +1,18 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import type { Project } from '../types';
+import type { Certification, Project } from '../types';
 import type { ReactNode } from 'react';
 
-type ModalKind = null | { type: 'portrait'; trigger: Element | null } | { type: 'project'; project: Project; trigger: Element | null };
+type ModalKind =
+  | null
+  | { type: 'portrait'; trigger: Element | null }
+  | { type: 'project'; project: Project; trigger: Element | null }
+  | { type: 'certification'; certification: Certification; trigger: Element | null };
 
 interface ModalContextType {
   modal: ModalKind;
   openPortraitModal: (trigger: Element | null) => void;
   openProjectModal: (project: Project, trigger: Element | null) => void;
+  openCertificationModal: (certification: Certification, trigger: Element | null) => void;
   closeModal: () => void;
 }
 
@@ -24,13 +29,20 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     setModal({ type: 'project', project, trigger });
   }, []);
 
+  const openCertificationModal = useCallback(
+    (certification: Certification, trigger: Element | null) => {
+      setModal({ type: 'certification', certification, trigger });
+    },
+    []
+  );
+
   const closeModal = useCallback(() => {
     setModal(null);
   }, []);
 
   const value = useMemo<ModalContextType>(
-    () => ({ modal, openPortraitModal, openProjectModal, closeModal }),
-    [modal]
+    () => ({ modal, openPortraitModal, openProjectModal, openCertificationModal, closeModal }),
+    [modal, openCertificationModal]
   );
 
   return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;

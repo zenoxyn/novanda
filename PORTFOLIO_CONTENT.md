@@ -592,10 +592,429 @@ Marquee items: `Python`, `React`, `TypeScript`, `Laravel`, `Express`, `Tailwind 
 
 ## 6. Certifications & Achievements
 
-- `src/data/certifications.ts`: `CERTIFICATIONS: Certification[] = []` — no verified public certifications exist yet (note: any entries currently shown in preview are temporary demo entries only).
-- The 4 group keys are defined (empty): `completedCertifications` / `completedLearningPrograms` / `currentlyLearning` / `upcomingExaminations`.
-- Group EN/ID labels: `Completed Certifications` / `Sertifikasi Selesai`; `Completed Learning Programs` / `Program Pembelajaran Selesai`; `Currently Learning` / `Sedang Dipelajari`; `Upcoming Examinations` / `Ujian Mendatang`.
-- Both the navigation link (`nav.certifications`) and the Certifications section remain hidden on the production website until at least one verified public entry is added.
+There are 21 unique achievements from 23 source files: the two Credly badge PDFs are duplicate-format representations of the MDL-566 and MDL-565 completions and are **not** listed as separate achievements (their printed Credly Verify URLs are recorded on E3 and E7). The seven newest source files (E15–E21) were renamed to the existing original-filename convention and their preview images were generated from the original PDFs. Preview/original paths below are the current website asset paths in `public/certificates/previews/` and `public/certificates/originals/`, corresponding to the web paths `/certificates/previews/…` and `/certificates/originals/…`. Credential dates, IDs, and URLs appear only where printed on the certificates; no certificate information was invented.
+
+- `src/data/certifications.ts`: the first 14 entries (E1–E14) are wired into the code with `visibility: public`. The seven new entries (E15–E21) are prepared content (with `visibility: public` intended) and are **not yet wired** into the code; they will appear on the website after the next wiring update.
+- The 4 existing group keys remain defined and unchanged in code: `completedCertifications` / `completedLearningPrograms` / `currentlyLearning` / `upcomingExaminations`. No entry is prepared for `currentlyLearning` or `upcomingExaminations`, so those two groups remain empty.
+- Existing group EN/ID labels (unchanged): `Completed Certifications` / `Sertifikasi Selesai`; `Completed Learning Programs` / `Program Pembelajaran Selesai`; `Currently Learning` / `Sedang Dipelajari`; `Upcoming Examinations` / `Ujian Mendatang`.
+- The navigation link (`nav.certifications`) and the Certifications section are shown on the production website because the first 14 entries (E1–E14) are wired into the code; the new entries (E15–E21) will join the existing section once wired (see also Sections 7 and 8).
+- Accuracy rules: only E14 (`aws-certified-ai-practitioner`) is an exam-based professional certification. Expiration/validity dates are shown only where printed on the certificate: E14 and the Dicoding certificates E15–E18 and E20–E21 print a validity period (“Berlaku hingga …”, three years from the issue date); the Orbit Future Academy certificate E19 prints no expiration date. The Dicoding entries E15–E18 and E20–E21 are graduation competency certificates (“Sertifikat Kompetensi Kelulusan”) for completed Dicoding classes — not professional certifications; E16's final evaluation is a project submission, while the other Dicoding classes print a final class exam (“Ujian akhir kelas”) as the evaluation. `aws-cloud-practitioner-essentials` and `dicoding-aws-ai-academy-basic-and-beginner` are training completion only. `red-hat-getting-started-with-linux-fundamentals-rh104` is course attendance only. IBM SkillsBuild course completions and Hacktiv8 certificates of achievement are labelled distinctly and never merged. Hacktiv8 wave numbers are not displayed (they appear only in source filenames/PDF metadata, not printed on the certificates, and only “Issued July 2025” is printed — no issue day was assumed). The UNESA Pemrograman Dasar certificate number is withheld because an ambiguous “1/I” character in the source print requires verification before publication.
+
+### 6.1 Curation Groups
+
+Entries are grouped for display so the section does not show 21 equally prominent cards. Grouping is presentation only: every entry remains its own separate certificate, and no group implies that multiple certificates are one certification. E14 is the primary professional certification and is presented first.
+
+| # | Display Group (EN) | Display Group (ID) | Existing Code Group Key | Entries |
+| --- | --- | --- | --- | --- |
+| 1 | `Professional Certification` | `Sertifikasi Profesional` | `completedCertifications` | 1 — E14 |
+| 2 | `AI & Software Development Training` | `Pelatihan AI & Pengembangan Perangkat Lunak` | `completedLearningPrograms` | 13 — E1, E2, E3, E4, E5, E6, E7, E8, E15, E16, E18, E20, E21 |
+| 3 | `Cloud & AI Learning` | `Pembelajaran Cloud & AI` | `completedLearningPrograms` | 4 — E11, E12, E17, E19 |
+| 4 | `Linux Fundamentals` | `Dasar-Dasar Linux` | `completedLearningPrograms` | 1 — E10 |
+| 5 | `Academic Teaching Assistant Recognition` | `Pengakuan Asisten Praktikum Akademik` | `completedLearningPrograms` | 2 — E9, E13 |
+
+### 6.2 Professional Certification / Sertifikasi Profesional
+
+#### E14 — AWS Certified AI Practitioner
+
+- **ID (prepared):** `aws-certified-ai-practitioner`
+- **Title (EN):** `AWS Certified AI Practitioner`
+- **Title (ID):** `AWS Certified AI Practitioner`
+- **Issuer:** `Amazon Web Services (AWS Certified)`
+- **Display Group:** EN `Professional Certification` / ID `Sertifikasi Profesional`
+- **Existing Code Group:** `completedCertifications`
+- **Type:** EN `Exam-based professional certification (Foundational)` / ID `Sertifikasi profesional berbasis ujian (Foundational)`
+- **Date:** EN `Issued 10 December 2026` / ID `Terbit 10 Desember 2026`
+- **Expiration Date:** EN `Expires 10 December 2029` / ID `Kedaluwarsa 10 Desember 2029`
+- **Short Description (EN):** Earned the AWS Certified AI Practitioner (Foundational level) professional certification, valid through 10 December 2029 as printed on the certificate.
+- **Short Description (ID):** Memperoleh sertifikasi profesional AWS Certified AI Practitioner (level Foundational), berlaku hingga 10 Desember 2029 sebagaimana tercantum pada sertifikat.
+- **Skills / Topics:** EN `AWS Certified AI Practitioner (Foundational); examination domains are not printed on the certificate` / ID `AWS Certified AI Practitioner (Foundational); domain ujian tidak tercantum pada sertifikat`
+- **Credential ID:** EN `Validation Code f41999a25757439992873d24f72e859f` / ID `Kode Validasi f41999a25757439992873d24f72e859f`
+- **Credential URL:** `https://aws.amazon.com/verification` (generic portal printed on the certificate; the validation code is required to verify — no personalised deep link exists on the certificate)
+- **Preview Image:** `public/certificates/previews/14-aws-certified-ai-practitioner.webp`
+- **Original Document:** `public/certificates/originals/2026-12 - AWS - AWS Certified AI Practitioner - Novanda Ega Arenta.pdf`
+
+### 6.3 AI & Software Development Training / Pelatihan AI & Pengembangan Perangkat Lunak
+
+#### E1 — Use Generative AI for Software Development (MDL-504)
+
+- **ID (prepared):** `use-generative-ai-for-software-development-mdl-504`
+- **Title (EN):** `Use Generative AI for Software Development (MDL-504)`
+- **Title (ID):** `Use Generative AI for Software Development (MDL-504)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild` / ID `Penyelesaian kursus — IBM SkillsBuild`
+- **Date:** EN `24 June 2025` / ID `24 Juni 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "Use Generative AI for Software Development" (MDL-504), focused on using generative AI in software development.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "Use Generative AI for Software Development" (MDL-504) yang berfokus pada penggunaan generative AI dalam pengembangan perangkat lunak.
+- **Skills / Topics:** EN `Generative AI for software development (1 hr learning hours as printed)` / ID `Generative AI untuk pengembangan perangkat lunak (1 jam pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-504 (course code; no personal credential ID printed)` / ID `MDL-504 (kode kursus; tidak ada ID kredensial personal tercetak)`
+- **Credential URL:** `https://skills.yourlearning.ibm.com/certificate/MDL-504`
+- **Preview Image:** `public/certificates/previews/01-use-generative-ai-for-software-development-mdl-504.webp`
+- **Original Document:** `public/certificates/originals/2025-06 - IBM SkillsBuild - Use Generative AI for Software Development (MDL-504) - Novanda Ega Arenta.pdf`
+
+#### E2 — IBM Granite Models for Software Development (MDL-567)
+
+- **ID (prepared):** `ibm-granite-models-for-software-development-mdl-567`
+- **Title (EN):** `IBM Granite Models for Software Development (MDL-567)`
+- **Title (ID):** `IBM Granite Models for Software Development (MDL-567)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild` / ID `Penyelesaian kursus — IBM SkillsBuild`
+- **Date:** EN `24 June 2025` / ID `24 Juni 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "IBM Granite Models for Software Development" (MDL-567), exploring IBM Granite models in a software development context.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "IBM Granite Models for Software Development" (MDL-567) yang mengeksplorasi model IBM Granite dalam konteks pengembangan perangkat lunak.
+- **Skills / Topics:** EN `IBM Granite models; software development (1 hr 30 mins learning hours as printed)` / ID `Model IBM Granite; pengembangan perangkat lunak (1 jam 30 menit pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-567 (course code; no personal credential ID printed)` / ID `MDL-567 (kode kursus; tidak ada ID kredensial personal tercetak)`
+- **Credential URL:** `https://skills.yourlearning.ibm.com/certificate/MDL-567`
+- **Preview Image:** `public/certificates/previews/02-ibm-granite-models-for-software-development-mdl-567.webp`
+- **Original Document:** `public/certificates/originals/2025-06 - IBM SkillsBuild - IBM Granite Models for Software Development (MDL-567) - Novanda Ega Arenta.pdf`
+
+#### E3 — Code Generation and Optimization Using IBM Granite (MDL-566)
+
+- **ID (prepared):** `code-generation-and-optimization-using-ibm-granite-mdl-566`
+- **Title (EN):** `Code Generation and Optimization Using IBM Granite (MDL-566)`
+- **Title (ID):** `Code Generation and Optimization Using IBM Granite (MDL-566)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild (with verifiable Credly digital badge)` / ID `Penyelesaian kursus — IBM SkillsBuild (dengan badge digital Credly yang dapat diverifikasi)`
+- **Date:** EN `26 June 2025` / ID `26 Juni 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "Code Generation and Optimization Using IBM Granite" (MDL-566) and earned the corresponding IBM SkillsBuild Credly badge, covering AI-assisted code generation and code optimization with IBM Granite.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "Code Generation and Optimization Using IBM Granite" (MDL-566) dan memperoleh badge Credly IBM SkillsBuild yang bersesuaian, mencakup pembuatan dan optimasi kode berbantuan AI menggunakan IBM Granite.
+- **Skills / Topics:** EN `Code generation; code optimization; IBM Granite (3 hrs 30 mins learning hours as printed)` / ID `Pembuatan kode; optimasi kode; IBM Granite (3 jam 30 menit pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-566 (course code); Credly badge ID 5f51fcb9-5c7d-47dc-979f-133ed8fe3631` / ID `MDL-566 (kode kursus); ID badge Credly 5f51fcb9-5c7d-47dc-979f-133ed8fe3631`
+- **Credential URL:** `https://www.credly.com/badges/5f51fcb9-5c7d-47dc-979f-133ed8fe3631` (course-certificate print URL, also printed on the source PDF: `https://skills.yourlearning.ibm.com/certificate/MDL-566`)
+- **Preview Image:** `public/certificates/previews/03-code-generation-and-optimization-using-ibm-granite-mdl-566.webp`
+- **Original Document:** `public/certificates/originals/2025-06 - IBM SkillsBuild - Code Generation and Optimization Using IBM Granite (MDL-566) - Novanda Ega Arenta.pdf`
+
+#### E4 — Code Generations and Optimization (Hacktiv8 Certificate of Achievement)
+
+- **ID (prepared):** `hacktiv8-code-generations-and-optimization-student-developer-initiative`
+- **Title (EN):** `Code Generations and Optimization — Student Developer Initiative`
+- **Title (ID):** `Code Generations and Optimization — Student Developer Initiative`
+- **Issuer:** `Hacktiv8 Indonesia, in collaboration with IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Training achievement with final project — Certificate of Achievement (Hacktiv8)` / ID `Pencapaian pelatihan dengan proyek akhir — Certificate of Achievement (Hacktiv8)`
+- **Date:** EN `Issued July 2025 (period 24 & 26 June 2025)` / ID `Terbit Juli 2025 (periode 24 & 26 Juni 2025)`
+- **Short Description (EN):** Received a Certificate of Achievement from Hacktiv8 Indonesia (in collaboration with IBM SkillsBuild) for outstanding performance in completing exploratory, experimental sessions and delivering a final project for the "Code Generations and Optimization" class in the Student Developer Initiative.
+- **Short Description (ID):** Menerima Certificate of Achievement dari Hacktiv8 Indonesia (bekerja sama dengan IBM SkillsBuild) atas kinerja yang sangat baik dalam menyelesaikan sesi eksplorasi dan eksperimen serta menyampaikan proyek akhir untuk kelas "Code Generations and Optimization" pada Student Developer Initiative.
+- **Skills / Topics:** EN `Code generation and optimization; exploratory and experimental sessions; final project delivery (as printed)` / ID `Pembuatan dan optimasi kode; sesi eksplorasi dan eksperimen; penyampaian proyek akhir (sebagaimana tercantum)`
+- **Credential ID:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/04-hacktiv8-code-generations-and-optimization-student-developer-initiative.webp`
+- **Original Document:** `public/certificates/originals/2025-07 - Hacktiv8 IBM - Code Generation and Optimization (Wave 3) - Novanda Ega Arenta.pdf`
+
+#### E5 — Classifying Data Using IBM Granite (MDL-563)
+
+- **ID (prepared):** `classifying-data-using-ibm-granite-mdl-563`
+- **Title (EN):** `Classifying Data Using IBM Granite (MDL-563)`
+- **Title (ID):** `Classifying Data Using IBM Granite (MDL-563)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild` / ID `Penyelesaian kursus — IBM SkillsBuild`
+- **Date:** EN `8 July 2025` / ID `8 Juli 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "Classifying Data Using IBM Granite" (MDL-563), focused on data classification using IBM Granite.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "Classifying Data Using IBM Granite" (MDL-563) yang berfokus pada klasifikasi data menggunakan IBM Granite.
+- **Skills / Topics:** EN `Data classification; IBM Granite (1 hr 30 mins learning hours as printed)` / ID `Klasifikasi data; IBM Granite (1 jam 30 menit pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-563 (course code; no personal credential ID printed)` / ID `MDL-563 (kode kursus; tidak ada ID kredensial personal tercetak)`
+- **Credential URL:** `https://skills.yourlearning.ibm.com/certificate/MDL-563`
+- **Preview Image:** `public/certificates/previews/05-classifying-data-using-ibm-granite-mdl-563.webp`
+- **Original Document:** `public/certificates/originals/2025-07 - IBM SkillsBuild - Classifying Data Using IBM Granite (MDL-563) - Novanda Ega Arenta.pdf`
+
+#### E6 — Summarizing Data Using IBM Granite (MDL-564)
+
+- **ID (prepared):** `summarizing-data-using-ibm-granite-mdl-564`
+- **Title (EN):** `Summarizing Data Using IBM Granite (MDL-564)`
+- **Title (ID):** `Summarizing Data Using IBM Granite (MDL-564)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild` / ID `Penyelesaian kursus — IBM SkillsBuild`
+- **Date:** EN `8 July 2025` / ID `8 Juli 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "Summarizing Data Using IBM Granite" (MDL-564), focused on data summarization using IBM Granite.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "Summarizing Data Using IBM Granite" (MDL-564) yang berfokus pada peringkasan data menggunakan IBM Granite.
+- **Skills / Topics:** EN `Data summarization; IBM Granite (1 hr 30 mins learning hours as printed)` / ID `Peringkasan data; IBM Granite (1 jam 30 menit pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-564 (course code; no personal credential ID printed)` / ID `MDL-564 (kode kursus; tidak ada ID kredensial personal tercetak)`
+- **Credential URL:** `https://skills.yourlearning.ibm.com/certificate/MDL-564`
+- **Preview Image:** `public/certificates/previews/06-summarizing-data-using-ibm-granite-mdl-564.webp`
+- **Original Document:** `public/certificates/originals/2025-07 - IBM SkillsBuild - Summarizing Data Using IBM Granite (MDL-564) - Novanda Ega Arenta.pdf`
+
+#### E7 — Data Classification and Summarization Using IBM Granite (MDL-565)
+
+- **ID (prepared):** `data-classification-and-summarization-using-ibm-granite-mdl-565`
+- **Title (EN):** `Data Classification and Summarization Using IBM Granite (MDL-565)`
+- **Title (ID):** `Data Classification and Summarization Using IBM Granite (MDL-565)`
+- **Issuer:** `IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course completion — IBM SkillsBuild (with verifiable Credly digital badge)` / ID `Penyelesaian kursus — IBM SkillsBuild (dengan badge digital Credly yang dapat diverifikasi)`
+- **Date:** EN `10 July 2025` / ID `10 Juli 2025`
+- **Short Description (EN):** Completed the IBM SkillsBuild course "Data Classification and Summarization Using IBM Granite" (MDL-565) and earned the corresponding IBM SkillsBuild Credly badge, covering data classification and summarization with IBM Granite.
+- **Short Description (ID):** Menyelesaikan kursus IBM SkillsBuild "Data Classification and Summarization Using IBM Granite" (MDL-565) dan memperoleh badge Credly IBM SkillsBuild yang bersesuaian, mencakup klasifikasi dan peringkasan data menggunakan IBM Granite.
+- **Skills / Topics:** EN `Data classification; data summarization; IBM Granite (3 hrs 30 mins learning hours as printed)` / ID `Klasifikasi data; peringkasan data; IBM Granite (3 jam 30 menit pembelajaran sebagaimana tercantum)`
+- **Credential ID:** EN `MDL-565 (course code); Credly badge ID 39d8135c-90fd-4f14-a719-572dbf63f62f` / ID `MDL-565 (kode kursus); ID badge Credly 39d8135c-90fd-4f14-a719-572dbf63f62f`
+- **Credential URL:** `https://www.credly.com/badges/39d8135c-90fd-4f14-a719-572dbf63f62f` (course-certificate print URL, also printed on the source PDF: `https://skills.yourlearning.ibm.com/certificate/MDL-565`)
+- **Preview Image:** `public/certificates/previews/07-data-classification-and-summarization-using-ibm-granite-mdl-565.webp`
+- **Original Document:** `public/certificates/originals/2025-07 - IBM SkillsBuild - Data Classification and Summarization Using IBM Granite (MDL-565) - Novanda Ega Arenta.pdf`
+
+#### E8 — Data Classification and Summarization (Hacktiv8 Certificate of Achievement)
+
+- **ID (prepared):** `hacktiv8-data-classification-and-summarization-student-developer-initiative`
+- **Title (EN):** `Data Classification and Summarization — Student Developer Initiative`
+- **Title (ID):** `Data Classification and Summarization — Student Developer Initiative`
+- **Issuer:** `Hacktiv8 Indonesia, in collaboration with IBM SkillsBuild`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Training achievement with final project — Certificate of Achievement (Hacktiv8)` / ID `Pencapaian pelatihan dengan proyek akhir — Certificate of Achievement (Hacktiv8)`
+- **Date:** EN `Issued July 2025 (period 8 & 10 July 2025)` / ID `Terbit Juli 2025 (periode 8 & 10 Juli 2025)`
+- **Short Description (EN):** Received a Certificate of Achievement from Hacktiv8 Indonesia (in collaboration with IBM SkillsBuild) for outstanding performance in completing exploratory, experimental sessions and delivering a final project for the "Data Classification and Summarization" class in the Student Developer Initiative.
+- **Short Description (ID):** Menerima Certificate of Achievement dari Hacktiv8 Indonesia (bekerja sama dengan IBM SkillsBuild) atas kinerja yang sangat baik dalam menyelesaikan sesi eksplorasi dan eksperimen serta menyampaikan proyek akhir untuk kelas "Data Classification and Summarization" pada Student Developer Initiative.
+- **Skills / Topics:** EN `Data classification; data summarization; exploratory and experimental sessions; final project delivery (as printed)` / ID `Klasifikasi data; peringkasan data; sesi eksplorasi dan eksperimen; penyampaian proyek akhir (sebagaimana tercantum)`
+- **Credential ID:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/08-hacktiv8-data-classification-and-summarization-student-developer-initiative.webp`
+- **Original Document:** `public/certificates/originals/2025-07 - Hacktiv8 IBM - Data Classification and Summarization (Wave 4) - Novanda Ega Arenta.pdf`
+
+#### E15 — Memulai Pemrograman dengan Python (Dicoding)
+
+- **ID (prepared):** `dicoding-memulai-pemrograman-dengan-python`
+- **Title (EN):** `Getting Started with Programming in Python`
+- **Title (ID):** `Memulai Pemrograman dengan Python`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding`
+- **Date:** EN `18 January 2026` / ID `18 Januari 2026`
+- **Expiration Date:** EN `Valid until 18 January 2029` / ID `Berlaku hingga 18 Januari 2029`
+- **Short Description (EN):** Completed the Dicoding class "Memulai Pemrograman dengan Python", aimed at beginners learning the basics of Python programming following industry standards; at the end of the class students can create programs with Python using IDEs such as Visual Studio Code, Jupyter Notebook, and Google Colaboratory (60 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Memulai Pemrograman dengan Python" yang ditujukan bagi pemula untuk mempelajari dasar pemrograman Python dengan mengacu pada standar industri; di akhir kelas siswa mampu membuat program dengan Python menggunakan berbagai IDE seperti Visual Studio Code, Jupyter Notebook, dan Google Colaboratory (total 60 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Python basics; interacting with data; expressions; sequential actions; control flow; arrays and their processing; matrices; subprograms; object-oriented programming (optional); Python style guide (PEP 8); unit testing; popular Python libraries (60 hours total as printed)` / ID `Dasar Python; berinteraksi dengan data; ekspresi; aksi sekuensial; control flow; array dan pemrosesannya; matriks; subprogram; pemrograman berorientasi objek (opsional); style guide Python (PEP 8); unit testing; library Python populer (total 60 jam sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID L4PQ20222ZO1` / ID `ID Sertifikat L4PQ20222ZO1`
+- **Credential URL:** `https://www.dicoding.com/certificates/L4PQ20222ZO1` (printed on the certificate as `dicoding.com/certificates/L4PQ20222ZO1`)
+- **Preview Image:** `public/certificates/previews/15-dicoding-memulai-pemrograman-dengan-python.webp`
+- **Additional Preview Image:** `public/certificates/previews/15-dicoding-memulai-pemrograman-dengan-python-page-2.webp` (printed class materials, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2026-01 - Dicoding - Memulai Pemrograman dengan Python - Novanda Ega Arenta.pdf`
+
+#### E16 — Belajar Machine Learning untuk Pemula (Dicoding)
+
+- **ID (prepared):** `dicoding-belajar-machine-learning-untuk-pemula`
+- **Title (EN):** `Learning Machine Learning for Beginners`
+- **Title (ID):** `Belajar Machine Learning untuk Pemula`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion with final project submission` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding dengan submission proyek akhir`
+- **Date:** EN `27 January 2026` / ID `27 Januari 2026`
+- **Expiration Date:** EN `Valid until 27 January 2029` / ID `Berlaku hingga 27 Januari 2029`
+- **Short Description (EN):** Completed the Dicoding class "Belajar Machine Learning untuk Pemula", designed for beginners starting a Machine Learning career following current industry competency standards; after completing the class students can develop machine learning projects focusing on classification, regression, and clustering on tabular data (90 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Belajar Machine Learning untuk Pemula" yang dirancang untuk pemula yang ingin memulai karier di bidang Machine Learning dengan mengikuti standar kompetensi industri terkini; setelah menyelesaikan kelas siswa memiliki kemampuan untuk mengembangkan proyek machine learning yang berfokus pada klasifikasi, regresi, dan clustering pada data tabular (total 90 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Machine learning basics; machine learning workflow; supervised learning — classification (KNN, Decision Tree); supervised learning — regression (linear regression); unsupervised learning — clustering (K-Means); feature engineering techniques; overfitting and underfitting; model optimisation with hyperparameter tuning; final submission project on supervised and unsupervised learning models for tabular data (90 hours total as printed)` / ID `Dasar machine learning; alur kerja machine learning; supervised learning — klasifikasi (KNN, Decision Tree); supervised learning — regresi (regresi linear); unsupervised learning — clustering (K-Means); teknik feature engineering; overfitting dan underfitting; optimasi model dengan hyperparameter tuning; submission akhir proyek model supervised dan unsupervised learning pada data tabular (total 90 jam sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID JMZVVK753ZN9` / ID `ID Sertifikat JMZVVK753ZN9`
+- **Credential URL:** `https://www.dicoding.com/certificates/JMZVVK753ZN9` (printed on the certificate as `dicoding.com/certificates/JMZVVK753ZN9`)
+- **Preview Image:** `public/certificates/previews/16-dicoding-belajar-machine-learning-untuk-pemula.webp`
+- **Additional Preview Images:** `public/certificates/previews/16-dicoding-belajar-machine-learning-untuk-pemula-page-2.webp` (printed class materials, page 2 of the original), `public/certificates/previews/16-dicoding-belajar-machine-learning-untuk-pemula-page-3.webp` (printed class materials continued and final submission, page 3 of the original)
+- **Original Document:** `public/certificates/originals/2026-01 - Dicoding - Belajar Machine Learning untuk Pemula - Novanda Ega Arenta.pdf`
+
+#### E18 — Spec-Driven Development dengan Kiro (Dicoding)
+
+- **ID (prepared):** `dicoding-spec-driven-development-dengan-kiro`
+- **Title (EN):** `Spec-Driven Development with Kiro`
+- **Title (ID):** `Spec-Driven Development dengan Kiro`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding`
+- **Date:** EN `8 July 2026` / ID `08 Juli 2026`
+- **Expiration Date:** EN `Valid until 8 July 2029` / ID `Berlaku hingga 08 Juli 2029`
+- **Short Description (EN):** Completed the Dicoding class "Spec-Driven Development dengan Kiro", aimed at software engineers moving from conventional coding (or basic prompting) to a standardised, professional AI-assisted workflow; at the end of the class students can apply the Spec-Driven Development cycle (Requirements, Design, to Task Implementation) using Kiro to build a complete, documented application feature (10 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Spec-Driven Development dengan Kiro" yang ditujukan bagi software engineer atau pengembang aplikasi yang ingin beralih dari metode coding konvensional (atau sekadar prompting dasar) ke alur kerja AI-assisted yang terstandar dan profesional; di akhir kelas siswa mampu menerapkan siklus Spec-Driven Development (dari Requirements, Design, hingga Implementasi Task) menggunakan Kiro untuk membangun fitur aplikasi yang lengkap dan terdokumentasi (total 10 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Introduction to Spec-Driven Development and Kiro; application specification design (including prompt engineering for spec-driven development); application development using Kiro; best practices and maintaining code quality (10 hours total as printed)` / ID `Pengenalan Spec-Driven Development dan Kiro; perancangan spesifikasi aplikasi (termasuk prompt engineering untuk spec-driven development); pengembangan aplikasi menggunakan Kiro; praktik terbaik dan menjaga kualitas kode (total 10 jam sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID JLX1VONDGZ72` / ID `ID Sertifikat JLX1VONDGZ72`
+- **Credential URL:** `https://www.dicoding.com/certificates/JLX1VONDGZ72` (printed on the certificate as `dicoding.com/certificates/JLX1VONDGZ72`)
+- **Preview Image:** `public/certificates/previews/18-dicoding-spec-driven-development-dengan-kiro.webp`
+- **Additional Preview Image:** `public/certificates/previews/18-dicoding-spec-driven-development-dengan-kiro-page-2.webp` (printed class materials, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2026-07 - Dicoding - Spec-Driven Development dengan Kiro - Novanda Ega Arenta.pdf`
+
+#### E20 — Belajar Dasar AI (Dicoding)
+
+- **ID (prepared):** `dicoding-belajar-dasar-ai`
+- **Title (EN):** `Learning the Basics of AI`
+- **Title (ID):** `Belajar Dasar AI`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding`
+- **Date:** EN `27 December 2025` / ID `27 Desember 2025`
+- **Expiration Date:** EN `Valid until 27 December 2028` / ID `Berlaku hingga 27 Desember 2028`
+- **Short Description (EN):** Completed the Dicoding class "Belajar Dasar AI", aimed at beginners starting a career in the world of AI; after following the class students are expected to be able to examine various basic concepts in AI and their applications (10 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Belajar Dasar AI" yang ditujukan untuk pemula yang ingin memulai karier di dunia AI; setelah mengikuti kelas, siswa diharapkan mampu menelaah berbagai konsep dasar dalam AI beserta penerapannya dengan baik (total 10 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Introduction to Artificial Intelligence; data for AI; introduction to Machine Learning; deep learning for everyone (10 hours total as printed)` / ID `Berkenalan dengan Artificial Intelligence (AI); data untuk AI; pengantar Machine Learning; deep learning untuk semua orang (total 10 jam sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID RVZKGYL0OXD5` / ID `ID Sertifikat RVZKGYL0OXD5`
+- **Credential URL:** `https://www.dicoding.com/certificates/RVZKGYL0OXD5` (printed on the certificate as `dicoding.com/certificates/RVZKGYL0OXD5`)
+- **Preview Image:** `public/certificates/previews/20-dicoding-belajar-dasar-ai.webp`
+- **Additional Preview Image:** `public/certificates/previews/20-dicoding-belajar-dasar-ai-page-2.webp` (printed class materials, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2025-12 - Dicoding - Belajar Dasar AI - Novanda Ega Arenta.pdf`
+
+#### E21 — Prompt Engineering untuk Software Developer (Dicoding)
+
+- **ID (prepared):** `dicoding-prompt-engineering-untuk-software-developer`
+- **Title (EN):** `Prompt Engineering for Software Developers`
+- **Title (ID):** `Prompt Engineering untuk Software Developer`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `AI & Software Development Training` / ID `Pelatihan AI & Pengembangan Perangkat Lunak`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding`
+- **Date:** EN `13 January 2026` / ID `13 Januari 2026`
+- **Expiration Date:** EN `Valid until 13 January 2029` / ID `Berlaku hingga 13 Januari 2029`
+- **Short Description (EN):** Completed the Dicoding class "Prompt Engineering untuk Software Developer", aimed at software developers learning prompt engineering, covering prompt patterns, best practices, and its application in various software development activities (16 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Prompt Engineering untuk Software Developer" yang ditujukan untuk software developer yang ingin mempelajari prompt engineering, mencakup pola-pola prompt, best practices, dan penerapannya dalam berbagai aktivitas software development (total 16 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Introduction to prompt engineering; various prompt engineering patterns; applying prompt engineering to software development activities; limitations and ethics of using prompt engineering for AI (16 hours total as printed)` / ID `Pengenalan prompt engineering; berbagai pola dalam prompt engineering; menerapkan prompt engineering untuk aktivitas software development; limitasi dan etika penggunaan prompt engineering untuk AI (total 16 jam sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID 1RXYQ98DQZVM` / ID `ID Sertifikat 1RXYQ98DQZVM`
+- **Credential URL:** `https://www.dicoding.com/certificates/1RXYQ98DQZVM` (printed on the certificate as `dicoding.com/certificates/1RXYQ98DQZVM`)
+- **Preview Image:** `public/certificates/previews/21-dicoding-prompt-engineering-untuk-software-developer.webp`
+- **Additional Preview Image:** `public/certificates/previews/21-dicoding-prompt-engineering-untuk-software-developer-page-2.webp` (printed class materials, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2026-01 - Dicoding - Prompt Engineering untuk Software Developer - Novanda Ega Arenta.pdf`
+
+### 6.4 Cloud & AI Learning / Pembelajaran Cloud & AI
+
+#### E11 — AWS Cloud Practitioner Essentials
+
+- **ID (prepared):** `aws-cloud-practitioner-essentials`
+- **Title (EN):** `AWS Cloud Practitioner Essentials`
+- **Title (ID):** `AWS Cloud Practitioner Essentials`
+- **Issuer:** `AWS Training & Certification`
+- **Display Group:** EN `Cloud & AI Learning` / ID `Pembelajaran Cloud & AI`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Training completion — not a professional certification` / ID `Penyelesaian pelatihan — bukan sertifikasi profesional`
+- **Date:** EN `Completed 14 July 2026` / ID `Selesai 14 Juli 2026`
+- **Short Description (EN):** Completed the "AWS Cloud Practitioner Essentials" training course issued by AWS Training & Certification.
+- **Short Description (ID):** Menyelesaikan pelatihan "AWS Cloud Practitioner Essentials" yang diterbitkan oleh AWS Training & Certification.
+- **Skills / Topics:** EN `AWS Cloud Practitioner Essentials training (specific topics are not printed on the certificate)` / ID `Pelatihan AWS Cloud Practitioner Essentials (topik spesifik tidak tercantum pada sertifikat)`
+- **Credential ID:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/11-aws-cloud-practitioner-essentials.webp`
+- **Original Document:** `public/certificates/originals/2026-07 - AWS - Cloud Practitioner Essentials - Novanda Ega Arenta.pdf`
+
+#### E12 — AWS AI Academy 2026 (Basic & Beginner)
+
+- **ID (prepared):** `dicoding-aws-ai-academy-basic-and-beginner`
+- **Title (EN):** `AWS AI Academy 2026 — Basic & Beginner Level Completion`
+- **Title (ID):** `AWS AI Academy 2026 — Penyelesaian Level Dasar & Pemula`
+- **Issuer:** `Dicoding Indonesia` (certificate also carries AWS Training and Certification branding)
+- **Display Group:** EN `Cloud & AI Learning` / ID `Pembelajaran Cloud & AI`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Training completion — not a professional certification` / ID `Penyelesaian pelatihan — bukan sertifikasi profesional`
+- **Date:** EN `7 August 2026` / ID `7 Agustus 2026`
+- **Short Description (EN):** Successfully completed the Basic & Beginner level training in the AWS AI Academy 2026 program, as certified by Dicoding Indonesia.
+- **Short Description (ID):** Berhasil menyelesaikan pelatihan level dasar dan pemula (Basic & Beginner) dari program AWS AI Academy 2026, sebagaimana disertifikasi oleh Dicoding Indonesia.
+- **Skills / Topics:** EN `AWS AI Academy basic and beginner level (specific topics are not printed on the certificate)` / ID `AWS AI Academy level dasar dan pemula (topik spesifik tidak tercantum pada sertifikat)`
+- **Credential ID:** EN `Nomor AWS2026/L1-AI-0208` / ID `Nomor AWS2026/L1-AI-0208`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/12-dicoding-aws-ai-academy-basic-and-beginner.webp`
+- **Original Document:** `public/certificates/originals/2026-08 - Dicoding AWS - AWS AI Academy Level Dasar dan Pemula - Novanda Ega Arenta.png` (PNG original — no PDF exists for this certificate)
+
+#### E17 — Belajar Dasar Cloud dan Gen AI di AWS (Dicoding)
+
+- **ID (prepared):** `dicoding-belajar-dasar-cloud-dan-gen-ai-di-aws`
+- **Title (EN):** `Learning Cloud and Generative AI Basics on AWS`
+- **Title (ID):** `Belajar Dasar Cloud dan Gen AI di AWS`
+- **Issuer:** `Dicoding Indonesia`
+- **Display Group:** EN `Cloud & AI Learning` / ID `Pembelajaran Cloud & AI`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Graduation competency certificate — Dicoding course completion` / ID `Sertifikat kompetensi kelulusan — penyelesaian kelas Dicoding`
+- **Date:** EN `18 July 2026` / ID `18 Juli 2026`
+- **Expiration Date:** EN `Valid until 18 July 2029` / ID `Berlaku hingga 18 Juli 2029`
+- **Short Description (EN):** Completed the Dicoding class "Belajar Dasar Cloud dan Gen AI di AWS", aimed at beginners starting a career in cloud computing following AWS's international competency standards; at the end of the class students can understand AWS Cloud with all its services, global infrastructure, and pricing (13 hours total as printed).
+- **Short Description (ID):** Menyelesaikan kelas Dicoding "Belajar Dasar Cloud dan Gen AI di AWS" yang ditujukan bagi pemula yang ingin memulai karirnya di bidang cloud computing dengan mengacu pada standar kompetensi internasional milik AWS; di akhir kelas, siswa dapat memahami AWS Cloud dengan segala jenis layanan, infrastruktur global, hingga harganya (total 13 jam sebagaimana tercantum).
+- **Skills / Topics:** EN `Introduction to Amazon Web Services; computing in the cloud (Amazon EC2, Elastic Load Balancing, Amazon SNS and Amazon SQS); global infrastructure and reliability (Availability Zones, Amazon CloudFront); networking (virtual private gateway and VPN, AWS Direct Connect, hybrid architecture); storage and databases (Amazon EBS, Amazon S3, Amazon EFS, Amazon DynamoDB); security (shared responsibility model, multi-factor authentication, AWS IAM, AWS Organizations); monitoring and analytics (Amazon CloudWatch, AWS CloudTrail, AWS Trusted Advisor); pricing and support (AWS Free Tier, AWS Budgets, AWS Cost Explorer, AWS Pricing Calculator, AWS Support Plans, AWS Marketplace); migration and innovation (AWS CAF); cloud journey (AWS Well-Architected Framework five pillars); AWS Certified Cloud Practitioner basics; AWS AI support / generative AI basics (13 hours total as printed)` / ID `Pengantar ke Amazon Web Services; komputasi di cloud (Amazon EC2, Elastic Load Balancing, perbedaan Amazon SNS dan Amazon SQS); infrastruktur global dan keandalan (Availability Zone, Amazon CloudFront); jaringan (virtual private gateway dan virtual private network, AWS Direct Connect, arsitektur hybrid); penyimpanan dan database (Amazon EBS, Amazon S3, Amazon EFS, Amazon DynamoDB); keamanan (shared responsibility model, multi-factor authentication, AWS IAM, AWS Organizations); pemantauan dan analitik (Amazon CloudWatch, AWS CloudTrail, AWS Trusted Advisor); harga dan dukungan (AWS Free Tier, AWS Budgets, AWS Cost Explorer, AWS Pricing Calculator, AWS Support Plan, AWS Marketplace); migrasi dan inovasi (AWS CAF); perjalanan cloud (lima pilar AWS Well-Architected Framework); dasar-dasar AWS Certified Cloud Practitioner; dukungan AI dari AWS (13 jam total sebagaimana tercantum)`
+- **Credential ID:** EN `Certificate ID 72ZDJG48QZYW` / ID `ID Sertifikat 72ZDJG48QZYW`
+- **Credential URL:** `https://www.dicoding.com/certificates/72ZDJG48QZYW` (printed on the certificate as `dicoding.com/certificates/72ZDJG48QZYW`)
+- **Preview Image:** `public/certificates/previews/17-dicoding-belajar-dasar-cloud-dan-gen-ai-di-aws.webp`
+- **Additional Preview Images:** `public/certificates/previews/17-dicoding-belajar-dasar-cloud-dan-gen-ai-di-aws-page-2.webp` (printed class materials, page 2 of the original), `public/certificates/previews/17-dicoding-belajar-dasar-cloud-dan-gen-ai-di-aws-page-3.webp` (printed class materials continued, page 3 of the original)
+- **Original Document:** `public/certificates/originals/2026-07 - Dicoding - Belajar Dasar Cloud dan Gen AI di AWS - Novanda Ega Arenta.pdf`
+
+#### E19 — AWS re/Start Program (Orbit Future Academy)
+
+- **ID (prepared):** `orbit-future-academy-aws-restart-program`
+- **Title (EN):** `AWS re/Start Program`
+- **Title (ID):** `AWS re/Start Program`
+- **Issuer:** `Orbit Future Academy`
+- **Display Group:** EN `Cloud & AI Learning` / ID `Pembelajaran Cloud & AI`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Certificate of completion — AWS re/Start program` / ID `Sertifikat penyelesaian — program AWS re/Start`
+- **Date:** EN `September 2026` / ID `September 2026` (printed with location `Jakarta, Indonesia`; no issue day is printed)
+- **Short Description (EN):** Received a Certificate of Completion for the AWS re/Start program from Orbit Future Academy, located in Jakarta, Indonesia, dated September 2026 as printed on the certificate.
+- **Short Description (ID):** Menerima Certificate of Completion untuk program AWS re/Start dari Orbit Future Academy, berlokasi di Jakarta, Indonesia, bertanggal September 2026 sebagaimana tercantum pada sertifikat.
+- **Skills / Topics:** EN `[NOT SPECIFIED — no topics are printed on the certificate]` / ID `[TIDAK TERCANTUM — tidak ada topik tercetak pada sertifikat]`
+- **Credential ID:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/19-orbit-future-academy-aws-restart-program.webp`
+- **Original Document:** `public/certificates/originals/2026-09 - Orbit Future Academy - AWS re-Start Program - Novanda Ega Arenta.pdf` (the program name is printed as “AWS re/Start”; the slash is written as a hyphen in the filename)
+
+### 6.5 Linux Fundamentals / Dasar-Dasar Linux
+
+#### E10 — Red Hat Training: Getting Started with Linux Fundamentals (RH104)
+
+- **ID (prepared):** `red-hat-getting-started-with-linux-fundamentals-rh104`
+- **Title (EN):** `Red Hat Training: Getting Started with Linux Fundamentals (RH104 - RHA) - Ver. 9.1`
+- **Title (ID):** `Red Hat Training: Getting Started with Linux Fundamentals (RH104 - RHA) - Ver. 9.1`
+- **Issuer:** `Red Hat`
+- **Display Group:** EN `Linux Fundamentals` / ID `Dasar-Dasar Linux`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Course attendance — Certificate of attendance (not a Red Hat professional certification)` / ID `Kehadiran kursus — Sertifikat kehadiran (bukan sertifikasi profesional Red Hat)`
+- **Date:** EN `30 March 2026` / ID `30 Maret 2026`
+- **Short Description (EN):** Attended the Red Hat Training course "Getting Started with Linux Fundamentals" (RH104 - RHA, Ver. 9.1), a 16-credit-hour Linux fundamentals course.
+- **Short Description (ID):** Mengikuti pelatihan Red Hat "Getting Started with Linux Fundamentals" (RH104 - RHA, Ver. 9.1), kursus fundamental Linux berbobot 16 credit hours.
+- **Skills / Topics:** EN `Linux fundamentals (RH104)` / ID `Dasar-dasar Linux (RH104)`
+- **Credential ID:** EN `Credly badge ID dde95e99-a063-4c88-9f18-23395ca30fca; course code RH104, Ver. 9.1` / ID `ID badge Credly dde95e99-a063-4c88-9f18-23395ca30fca; kode kursus RH104, Ver. 9.1`
+- **Credential URL:** `https://www.credly.com/badges/dde95e99-a063-4c88-9f18-23395ca30fca`
+- **Preview Image:** `public/certificates/previews/10-red-hat-getting-started-with-linux-fundamentals-rh104.webp`
+- **Original Document:** `public/certificates/originals/2026-03 - Red Hat - Getting Started with Linux Fundamentals (RH104) - Novanda Ega Arenta.pdf`
+
+### 6.6 Academic Teaching Assistant Recognition / Pengakuan Asisten Praktikum Akademik
+
+#### E9 — Co-Asisten Praktikum Pemrograman Dasar (UNESA)
+
+- **ID (prepared):** `unesa-co-asisten-praktikum-pemrograman-dasar`
+- **Title (EN):** `Basic Programming Laboratory Co-Teaching Assistant`
+- **Title (ID):** `Co-Asisten Praktikum Mata Kuliah Pemrograman Dasar`
+- **Issuer:** `Universitas Negeri Surabaya (UNESA), Fakultas Teknik`
+- **Display Group:** EN `Academic Teaching Assistant Recognition` / ID `Pengakuan Asisten Praktikum Akademik`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Academic service recognition — laboratory co-teaching assistant` / ID `Pengakuan layanan akademik — co-asisten praktikum`
+- **Date:** EN `23 January 2026` / ID `23 Januari 2026`
+- **Short Description (EN):** Recognized by the Faculty of Engineering, Universitas Negeri Surabaya, for serving as a laboratory co-teaching assistant (Co-Asisten Praktikum) for the Basic Programming course in the odd semester of 2025/2026, covering algorithms and flowcharts, C programming structure, branching, loops, case studies, and file operations across 1,050 minutes (17.5 hours) of sessions as recorded on the certificate.
+- **Short Description (ID):** Mendapatkan pengakuan dari Fakultas Teknik, Universitas Negeri Surabaya, atas perannya sebagai Co-Asisten Praktikum Mata Kuliah Pemrograman Dasar pada Semester Gasal 2025/2026, dengan materi algoritma dan flowchart, struktur penulisan C, percabangan, perulangan, studi kasus, dan operasi file selama total 1.050 menit (17,5 jam) sesi sebagaimana tercatat pada sertifikat.
+- **Skills / Topics:** EN `Algorithms and flowcharts; C programming structure; branching; loops; case studies and real applications; file operations` / ID `Algoritma dan flowchart; struktur penulisan bahasa pemrograman C; percabangan; perulangan; studi kasus dan aplikasi nyata; operasi file`
+- **Credential ID:** EN `[WITHHELD — certificate number not published pending verification of an ambiguous character in the source print]` / ID `[DITAHAN — nomor sertifikat tidak dipublikasikan menunggu verifikasi karakter ambigu pada cetakan sumber]`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/09-unesa-co-asisten-praktikum-pemrograman-dasar.webp`
+- **Additional Preview Image:** `public/certificates/previews/09-unesa-co-asisten-praktikum-pemrograman-dasar-page-2.webp` (printed session-topic recap, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2026-01 - UNESA - Co-Asisten Praktikum Pemrograman Dasar - Novanda Ega Arenta.pdf`
+
+#### E13 — Co-Asisten Praktikum Struktur Data (UNESA)
+
+- **ID (prepared):** `unesa-co-asisten-praktikum-struktur-data`
+- **Title (EN):** `Data Structures Laboratory Co-Teaching Assistant`
+- **Title (ID):** `Co-Asisten Praktikum Mata Kuliah Struktur Data`
+- **Issuer:** `Universitas Negeri Surabaya (UNESA), Fakultas Teknik`
+- **Display Group:** EN `Academic Teaching Assistant Recognition` / ID `Pengakuan Asisten Praktikum Akademik`
+- **Existing Code Group:** `completedLearningPrograms`
+- **Type:** EN `Academic service recognition — laboratory co-teaching assistant` / ID `Pengakuan layanan akademik — co-asisten praktikum`
+- **Date:** EN `10 September 2026` / ID `10 September 2026`
+- **Short Description (EN):** Recognized by the Faculty of Engineering, Universitas Negeri Surabaya, for serving as a laboratory co-teaching assistant (Co-Asisten Praktikum) for the Data Structures course in the even semester of 2025/2026, covering basic data-structure concepts, Linked List variations, Stack, Queue, recursion, and graphs across 1,050 minutes (17.5 hours) of sessions as recorded on the certificate.
+- **Short Description (ID):** Mendapatkan pengakuan dari Fakultas Teknik, Universitas Negeri Surabaya, atas perannya sebagai Co-Asisten Praktikum Mata Kuliah Struktur Data pada Semester Genap 2025/2026, dengan materi konsep dasar struktur data, variasi Linked List, Stack, Queue, rekursi, dan graph selama total 1.050 menit (17,5 jam) sesi sebagaimana tercatat pada sertifikat.
+- **Skills / Topics:** EN `Data-structure concepts; Linked List variations; Stack; Queue; recursion; graph` / ID `Konsep dasar struktur data; variasi Linked List; Stack; Queue; rekursi; graph`
+- **Credential ID:** EN `Certificate Nomor 134924/UN38.5/PM.05.10/2026` / ID `Nomor Sertifikat 134924/UN38.5/PM.05.10/2026`
+- **Credential URL:** EN `[NOT SPECIFIED — none printed on certificate]` / ID `[TIDAK TERCANTUM — tidak ada yang tercetak pada sertifikat]`
+- **Preview Image:** `public/certificates/previews/13-unesa-co-asisten-praktikum-struktur-data.webp`
+- **Additional Preview Image:** `public/certificates/previews/13-unesa-co-asisten-praktikum-struktur-data-page-2.webp` (printed session-topic recap, page 2 of the original)
+- **Original Document:** `public/certificates/originals/2026-09 - UNESA - Co-Asisten Praktikum Struktur Data - Novanda Ega Arenta.pdf`
+
 - Internship status is disabled (`enabled: false`; see Section 1).
 
 ---
@@ -713,6 +1132,16 @@ Curation steps (ID): `01` Ruang Lingkup / `Mendokumentasikan batasan masalah nya
 
 Group labels: `completedCertifications` = `Completed Certifications` / `Sertifikasi Selesai`; `completedLearningPrograms` = `Completed Learning Programs` / `Program Pembelajaran Selesai`; `currentlyLearning` = `Currently Learning` / `Sedang Dipelajari`; `upcomingExaminations` = `Upcoming Examinations` / `Ujian Mendatang`.
 
+Proposed display-group labels (prepared with Section 6 for the next website update; the existing group keys, keys above, and all existing `certifications.*` values are unchanged):
+
+| Display Group | English (EN) | Indonesian (ID) |
+| --- | --- | --- |
+| Professional Certification (primary; presented first) | `Professional Certification` | `Sertifikasi Profesional` |
+| AI & Software Development Training | `AI & Software Development Training` | `Pelatihan AI & Pengembangan Perangkat Lunak` |
+| Cloud & AI Learning | `Cloud & AI Learning` | `Pembelajaran Cloud & AI` |
+| Linux Fundamentals | `Linux Fundamentals` | `Dasar-Dasar Linux` |
+| Academic Teaching Assistant Recognition | `Academic Teaching Assistant Recognition` | `Pengakuan Asisten Praktikum Akademik` |
+
 ### Contact
 
 | Key | English (EN) | Indonesian (ID) |
@@ -808,3 +1237,5 @@ Seluruh **9 screenshot** proyek sudah diterima di `/public/assets/aistudio/` dan
 - [x] Clearly disclose local-only storage (`Nihongo Journey`, `BongkarJudol`), precomputed results (`Dunnhumby FP-Growth`), React demo vs Laravel original (`NutriTumbuh`), and static dummy preview limitations (`Gaming Store`).
 - [x] Do not publish unverified accuracy claims (`NutriTumbuh`) or unearned certifications (`AIF-C01 Prep Studio`).
 - [x] Clear temporary demo certifications in `src/data/certifications.ts` (`CERTIFICATIONS = []`).
+- [x] Wire the first 14 verified Section 6 certificate entries (E1–E14) into `src/data/certifications.ts` (prepared `visibility: public`), with `public/certificates/previews/` and `public/certificates/originals/` in place, and show the Certifications section/nav.
+- [ ] Wire the seven new Section 6 entries (E15–E21; Dicoding course certificates and the Orbit Future Academy AWS re/Start certificate — originals renamed to the filename convention and preview WebP images generated) into `src/data/certifications.ts` during the next website update.
