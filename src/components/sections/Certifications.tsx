@@ -453,7 +453,7 @@ export function Certifications() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t.certifications.searchPlaceholder}
-                      className="min-h-[44px] w-full rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm text-cream placeholder:text-creamMuted lg:w-72"
+                      className="min-h-[44px] w-full rounded-lg border border-hairlineStrong bg-surface px-3.5 py-2 text-[13px] text-cream placeholder:text-creamMuted sm:px-4 sm:text-sm lg:w-80 lg:shrink-0"
                     />
                   </div>
 
