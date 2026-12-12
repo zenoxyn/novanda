@@ -561,7 +561,7 @@ section[id] {
     transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-el.is-visible {
+.reveal-el[data-revealed='true'] {
   opacity: 1;
   transform: translateY(0);
 }

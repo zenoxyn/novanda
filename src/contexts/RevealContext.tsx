@@ -15,6 +15,15 @@ interface RevealContextType {
 const RevealContext = createContext<RevealContextType | undefined>(undefined);
 
 const REVEAL_SELECTOR = '.reveal-el';
+const REVEAL_VISIBLE_ATTRIBUTE = 'data-revealed';
+
+// Keep reveal state outside `className`. React owns the class attribute on
+// rerenders, so an imperative class such as `is-visible` can be removed when
+// an interactive element changes state (for example, pinning an Experience
+// row). A data attribute is not reconciled by React and therefore persists.
+function markRevealed(element: Element) {
+  element.setAttribute(REVEAL_VISIBLE_ATTRIBUTE, 'true');
+}
 
 export function RevealProvider({ children }: { children: ReactNode }) {
   const ioRef = useRef<IntersectionObserver | null>(null);
@@ -30,7 +39,7 @@ export function RevealProvider({ children }: { children: ReactNode }) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            markRevealed(entry.target);
             io.unobserve(entry.target);
           }
         });
@@ -46,7 +55,7 @@ export function RevealProvider({ children }: { children: ReactNode }) {
       if (seenRef.current.has(el)) return;
       const io = getObserver();
       if (!io) {
-        el.classList.add('is-visible');
+        markRevealed(el);
         seenRef.current.add(el);
         return;
       }
@@ -74,7 +83,7 @@ export function RevealProvider({ children }: { children: ReactNode }) {
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
       document
         .querySelectorAll(REVEAL_SELECTOR)
-        .forEach((el) => el.classList.add('is-visible'));
+        .forEach((el) => markRevealed(el));
       return;
     }
 
