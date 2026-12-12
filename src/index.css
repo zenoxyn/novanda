@@ -218,6 +218,12 @@ section[id] {
   outline-offset: 2px !important;
 }
 
+/* Search fields in the Projects/Certifications toolbars use the theme moss accent instead. */
+#project-search-input:focus-visible,
+#certification-search-input:focus-visible {
+  outline-color: var(--accent-moss) !important;
+}
+
 /* Monumental Editorial Hero Typography */
 .hero-name {
   font-family: "Inter Tight", system-ui, sans-serif;

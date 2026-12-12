@@ -435,7 +435,7 @@ export function Certifications() {
                           onClick={() => setSelectedCategory(cat)}
                           className={`interactive-press min-h-[38px] shrink-0 whitespace-nowrap rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors sm:min-h-[42px] sm:text-[13px] ${
                             selectedCategory === cat
-                              ? 'border-cream bg-elevated text-cream'
+                              ? 'border-moss/55 bg-mossDeep/65 text-cream'
                               : 'border-hairline bg-surface text-creamSoft hover:text-cream'
                           }`}
                         >
