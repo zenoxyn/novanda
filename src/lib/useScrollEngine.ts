@@ -82,7 +82,7 @@ export function useScrollEngine() {
       );
       const litCount = Math.floor(progress * words.length * 1.15);
       words.forEach((word, index) => {
-        word.style.opacity = index <= litCount ? '1' : '0.25';
+        word.style.opacity = index <= litCount ? '1' : '0.76';
       });
     };
 

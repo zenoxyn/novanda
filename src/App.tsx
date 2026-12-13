@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { LangProvider, useLang } from './contexts/LangContext';
 import { ToastProvider } from './contexts/ToastContext';
@@ -10,7 +11,6 @@ import { ViewfinderCursor } from './components/effects/ViewfinderCursor';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { BackToTop } from './components/layout/BackToTop';
-import { Modal } from './components/ui/Modal';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Skills } from './components/sections/Skills';
@@ -21,6 +21,10 @@ import { Contact } from './components/sections/Contact';
 import { hasPublicCertifications } from './data/certifications';
 import { useMicroEffects } from './lib/useMicroEffects';
 import { useScrollEngine } from './lib/useScrollEngine';
+
+const Modal = lazy(() =>
+  import('./components/ui/Modal').then((m) => ({ default: m.Modal }))
+);
 
 function Divider() {
   return (
@@ -73,7 +77,9 @@ function Portfolio() {
 
       <Footer />
       <BackToTop visible={showBackToTop} />
-      <Modal />
+      <Suspense fallback={null}>
+        <Modal />
+      </Suspense>
     </>
   );
 }

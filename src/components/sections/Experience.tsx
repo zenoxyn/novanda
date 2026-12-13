@@ -115,53 +115,57 @@ export function Experience() {
                     key={exp.id}
                     data-exp-id={exp.id}
                     data-ripple
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isPinned}
-                    title={t.common.expFocusHint}
-                    onClick={() => toggleExp(exp.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleExp(exp.id);
-                      }
-                    }}
                     className={`exp-row interactive-press reveal-el group relative cursor-pointer rounded-lg px-3 py-5 hover:bg-surface/75 sm:px-5 sm:py-8 ${
                       isPinned ? 'is-pinned' : ''
                     }`}
                     style={{ transitionDelay: `${idx * 55}ms` }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="exp-node absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-moss bg-obsidian transition-all duration-200 group-hover:scale-125 group-hover:border-straw group-hover:bg-straw sm:top-10 sm:-left-[34px]"
-                    />
-                    <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-12 lg:gap-8">
-                      <div className="lg:col-span-5">
-                        <div className="flex items-center gap-2.5 sm:gap-3">
-                          <span className="font-heading text-[12.5px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw sm:text-[13px]">
-                            {exp.number}
-                          </span>
-                          <span className="text-[12px] font-medium uppercase tracking-[0.09em] text-creamMuted sm:text-[12.5px] sm:tracking-[0.1em]">
-                            {exp.period[lang]}
-                          </span>
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isPinned}
+                      title={t.common.expFocusHint}
+                      onClick={() => toggleExp(exp.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleExp(exp.id);
+                        }
+                      }}
+                      className="h-full cursor-pointer"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="exp-node absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-moss bg-obsidian transition-all duration-200 group-hover:scale-125 group-hover:border-straw group-hover:bg-straw sm:top-10 sm:-left-[34px]"
+                      />
+                      <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-12 lg:gap-8">
+                        <div className="lg:col-span-5">
+                          <div className="flex items-center gap-2.5 sm:gap-3">
+                            <span className="font-heading text-[12.5px] font-semibold uppercase tracking-[0.14em] text-moss transition-colors group-hover:text-straw sm:text-[13px]">
+                              {exp.number}
+                            </span>
+                            <span className="text-[12px] font-medium uppercase tracking-[0.09em] text-creamMuted sm:text-[12.5px] sm:tracking-[0.1em]">
+                              {exp.period[lang]}
+                            </span>
+                          </div>
+                          <h4 className={`mt-1.5 font-heading text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] text-cream transition-transform duration-200 group-hover:translate-x-1 sm:mt-2.5 sm:text-lg lg:text-[21px]`}>
+                            {exp.role[lang]}
+                          </h4>
+                          <p className="mt-0.5 text-[14px] font-medium text-straw sm:mt-1 sm:text-[15px]">{exp.organization}</p>
                         </div>
-                        <h4 className={`mt-1.5 font-heading text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] text-cream transition-transform duration-200 group-hover:translate-x-1 sm:mt-2.5 sm:text-lg lg:text-[21px]`}>
-                          {exp.role[lang]}
-                        </h4>
-                        <p className="mt-0.5 text-[14px] font-medium text-straw sm:mt-1 sm:text-[15px]">{exp.organization}</p>
-                      </div>
-                      <div className="lg:col-span-7">
-                        <ul className="space-y-1.5 text-[13.5px] leading-[1.55] text-creamSoft sm:space-y-2.5 sm:text-[15px] sm:leading-[1.65]">
-                          {exp.highlights[lang].map((point, pIdx) => (
-                            <li key={pIdx} className="flex items-start gap-2.5 sm:gap-3">
-                              <span
-                                aria-hidden="true"
-                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-colors group-hover:bg-straw sm:mt-2.5"
-                              />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <div className="lg:col-span-7">
+                          <ul className="space-y-1.5 text-[13.5px] leading-[1.55] text-creamSoft sm:space-y-2.5 sm:text-[15px] sm:leading-[1.65]">
+                            {exp.highlights[lang].map((point, pIdx) => (
+                              <li key={pIdx} className="flex items-start gap-2.5 sm:gap-3">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-moss transition-colors group-hover:bg-straw sm:mt-2.5"
+                                />
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </li>
@@ -180,7 +184,7 @@ export function Experience() {
               {EDU_DATA.map((edu) => {
                 const isHighlighted = highlightedEdu === edu.id;
                 return (
-                  <article
+                  <div
                     key={edu.id}
                     data-edu-id={edu.id}
                     data-ripple
@@ -217,7 +221,7 @@ export function Experience() {
                       </h4>
                       <p className="mt-1 text-[13.5px] text-creamSoft sm:mt-1.5 sm:text-[15px]">{edu.program[lang]}</p>
                     </div>
-                  </article>
+                  </div>
                 );
               })}
             </div>

@@ -582,7 +582,7 @@ section[id] {
 /* About Word-by-Word Scroll Illumination */
 .lightup-word {
   display: inline-block;
-  opacity: 0.36;
+  opacity: 0.76;
   transition: opacity 220ms ease-out;
 }
 
