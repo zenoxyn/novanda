@@ -21,6 +21,7 @@ function MarqueeChip({
 }) {
   return (
     <span
+      inert={!!duplicate}
       className={duplicate ? 'inline-flex shrink-0 items-center pr-3.5' : 'inline-flex shrink-0'}
     >
       <button
@@ -29,7 +30,6 @@ function MarqueeChip({
         data-marquee-label={label}
         data-ripple
         tabIndex={duplicate ? -1 : 0}
-        aria-hidden={duplicate || undefined}
         onClick={onPick}
         className="marquee-logo-chip interactive-press group inline-flex shrink-0 items-center gap-2.5 rounded-lg border border-hairline bg-surface/95 py-1.5 pr-3.5 pl-1.5 text-left hover:bg-elevated"
       >
@@ -146,7 +146,6 @@ export function Skills() {
 
         <div
           id="skills-marquee-container"
-          aria-label="Core technologies and disciplines"
           className={cn(
             'reveal-el marquee-viewport mb-7 overflow-hidden border-y border-hairline bg-surface/50 py-3 sm:mb-10 sm:py-4',
             reducedMotion && 'flex flex-wrap gap-2.5'

@@ -68,28 +68,39 @@ export function Contact() {
     const email = PROFILE.contact.email;
     if (!email) return;
 
+    const copyWithExecCommand = () => {
+      const area = document.createElement('textarea');
+      area.value = email;
+      area.setAttribute('readonly', '');
+      area.style.position = 'absolute';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        document.body.removeChild(area);
+      }
+    };
+
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const area = document.createElement('textarea');
-        area.value = email;
-        area.setAttribute('readonly', '');
-        area.style.position = 'absolute';
-        area.style.left = '-9999px';
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        document.body.removeChild(area);
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          if (!copyWithExecCommand()) throw new Error('Copy failed');
+        }
+      } else if (!copyWithExecCommand()) {
+        throw new Error('Copy failed');
       }
       setCopied(true);
       show(t.contact.copiedFeedback);
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2400);
     } catch {
-      show(t.contact.copiedFeedback);
+      show(t.contact.copyFailedFeedback);
     }
-  }, [show, t.contact.copiedFeedback]);
+  }, [show, t.contact.copiedFeedback, t.contact.copyFailedFeedback]);
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="py-12 sm:py-16 lg:py-24">

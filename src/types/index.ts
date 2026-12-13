@@ -213,6 +213,7 @@ export interface Translations {
     showArchive: string;
     hideArchive: string;
     allCategories: string;
+    searchLabel: string;
     searchPlaceholder: string;
     viewDetails: string;
     repository: string;
@@ -272,6 +273,7 @@ export interface Translations {
     archiveTitle: string;
     archiveDescription: string;
     allCategories: string;
+    searchLabel: string;
     searchPlaceholder: string;
     noFilterMatch: string;
   };
@@ -287,6 +289,7 @@ export interface Translations {
     instagramLabel: string;
     copyEmail: string;
     copiedFeedback: string;
+    copyFailedFeedback: string;
     copiedButton: string;
   };
   footer: {

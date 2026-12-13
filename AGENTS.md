@@ -52,7 +52,7 @@
 
 - **Build**: `npm run build` → `dist/` static site.
 - **Vercel**: Push to a git repo (or use the built `dist/` folder) and connect to Vercel; it will serve the `dist/` as a static site.
-- Portrait lives at `public/images/profile.jpg` (1195×1593, 4:5). If missing, the `onError` fallback shows the monogram “NE”.
+- Portrait lives at `public/images/profile.jpg` (1195×1593, 3:4). If missing, the `onError` fallback shows the monogram “NE”.
 
 ## Gotchas (PowerShell / Windows)
 

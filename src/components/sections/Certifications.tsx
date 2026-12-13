@@ -105,6 +105,7 @@ function CertCard({
   onView: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const { lang, t } = useLang();
+  const [imgError, setImgError] = useState(false);
   return (
     <article
       className="spotlight-card reveal-el flex h-full flex-col justify-between overflow-hidden rounded-xl"
@@ -112,12 +113,24 @@ function CertCard({
     >
       <div>
         <div className="h-40 w-full overflow-hidden border-b border-hairline bg-elevated sm:h-auto sm:aspect-[16/10]">
-          <img
-            src={encodeURI(cert.previewImage)}
-            alt={cert.name[lang]}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-          />
+          {imgError ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-4 text-center">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
+                {cert.issuer}
+              </span>
+              <span className="font-heading text-sm font-semibold text-cream">
+                {cert.name[lang]}
+              </span>
+            </div>
+          ) : (
+            <img
+              src={encodeURI(cert.previewImage)}
+              alt={cert.name[lang]}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+            />
+          )}
         </div>
         <div className="p-3.5 sm:p-6">
           {cert.type && (
@@ -188,16 +201,29 @@ function FeaturedCertCard({
   onView: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const { lang, t } = useLang();
+  const [imgError, setImgError] = useState(false);
   return (
     <article className="spotlight-card reveal-el overflow-hidden rounded-xl">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="aspect-[4/3] w-full overflow-hidden border-b border-hairline bg-elevated lg:aspect-auto lg:h-full lg:min-h-[280px] lg:border-b-0 lg:border-r">
-          <img
-            src={encodeURI(cert.previewImage)}
-            alt={cert.name[lang]}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-          />
+          {imgError ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-4 text-center">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-creamMuted">
+                {cert.issuer}
+              </span>
+              <span className="font-heading text-sm font-semibold text-cream">
+                {cert.name[lang]}
+              </span>
+            </div>
+          ) : (
+            <img
+              src={encodeURI(cert.previewImage)}
+              alt={cert.name[lang]}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+            />
+          )}
         </div>
         <div className="flex flex-col justify-between p-5 sm:p-8">
           <div>
@@ -299,6 +325,7 @@ export function Certifications() {
       cert.skills?.[lang],
       cert.credentialId?.[lang],
       cert.completionDate?.[lang],
+      cert.expirationDate?.[lang],
     ]
       .filter(Boolean)
       .join(' ')
@@ -432,6 +459,7 @@ export function Certifications() {
                           type="button"
                           data-filter-cat={cat}
                           data-ripple
+                          aria-pressed={selectedCategory === cat}
                           onClick={() => setSelectedCategory(cat)}
                           className={`interactive-press min-h-[38px] shrink-0 whitespace-nowrap rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors sm:min-h-[42px] sm:text-[13px] ${
                             selectedCategory === cat
@@ -452,6 +480,7 @@ export function Certifications() {
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
+                      aria-label={t.certifications.searchLabel}
                       placeholder={t.certifications.searchPlaceholder}
                       className="min-h-[44px] w-full rounded-lg border border-hairlineStrong bg-surface px-3.5 py-2 text-[13px] text-cream placeholder:text-creamMuted sm:px-4 sm:text-sm lg:w-80 lg:shrink-0"
                     />

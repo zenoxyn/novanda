@@ -51,7 +51,7 @@ function Portfolio() {
 
       <Header activeSectionId={activeSectionId} headerScrolled={headerScrolled} />
 
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10">
         <Hero />
         <Divider />
         <About />

@@ -184,14 +184,20 @@ export function Experience() {
                     key={edu.id}
                     data-edu-id={edu.id}
                     data-ripple
+                    role="button"
                     tabIndex={0}
+                    aria-pressed={isHighlighted}
                     className={`spotlight-cell interactive-press group flex cursor-pointer flex-col justify-between p-4 sm:p-7 ${
                       isHighlighted ? 'is-highlighted' : ''
                     }`}
-                    onClick={() => setHighlightedEdu((prev) => (prev === edu.id ? null : edu.id))}
+                    onClick={() => {
+                      clearTimeout(window.__eduHighlightTimer);
+                      setHighlightedEdu((prev) => (prev === edu.id ? null : edu.id));
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
+                        clearTimeout(window.__eduHighlightTimer);
                         setHighlightedEdu((prev) => (prev === edu.id ? null : edu.id));
                       }
                     }}

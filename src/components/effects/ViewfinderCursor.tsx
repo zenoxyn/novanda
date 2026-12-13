@@ -36,10 +36,6 @@ export function ViewfinderCursor() {
     const reducedMotionQuery = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     );
-    if (!pointerFineQuery.matches || reducedMotionQuery.matches) return;
-
-    system.classList.remove('hidden');
-
     let targetX = -100;
     let targetY = -100;
     let coreX = -100;
@@ -50,6 +46,7 @@ export function ViewfinderCursor() {
     let targetAngle = 0;
     let visible = false;
     let rafId = 0;
+    let running = false;
 
     const resolveCursorContext = (target: EventTarget | null): CursorContextValue => {
       if (!target || !(target instanceof Element)) {
@@ -202,11 +199,6 @@ export function ViewfinderCursor() {
       );
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    document.addEventListener('pointerleave', onLeave);
-
     const tick = () => {
       if (visible) {
         coreX += (targetX - coreX) * 0.45;
@@ -224,15 +216,52 @@ export function ViewfinderCursor() {
       }
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+    const start = () => {
+      if (running) return;
+      running = true;
+      system.classList.remove('hidden');
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerdown', onPointerDown, { passive: true });
+      window.addEventListener('pointerup', onPointerUp, { passive: true });
+      document.addEventListener('pointerleave', onLeave);
+      rafId = requestAnimationFrame(tick);
+    };
 
-    return () => {
+    const stop = () => {
+      if (!running) return;
+      running = false;
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
       document.removeEventListener('pointerleave', onLeave);
+      visible = false;
+      system.classList.remove(
+        'is-visible',
+        'is-interactive',
+        'is-card',
+        'has-label',
+        'is-pressed'
+      );
       system.classList.add('hidden');
+    };
+
+    const sync = () => {
+      if (pointerFineQuery.matches && !reducedMotionQuery.matches) {
+        start();
+      } else {
+        stop();
+      }
+    };
+
+    pointerFineQuery.addEventListener('change', sync);
+    reducedMotionQuery.addEventListener('change', sync);
+    sync();
+
+    return () => {
+      pointerFineQuery.removeEventListener('change', sync);
+      reducedMotionQuery.removeEventListener('change', sync);
+      stop();
     };
   }, []);
 

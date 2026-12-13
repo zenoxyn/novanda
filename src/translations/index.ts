@@ -59,7 +59,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       showArchive: 'Show Archive',
       hideArchive: 'Hide Archive',
       allCategories: 'All Categories',
-      searchPlaceholder: 'Search projects or technologies...',
+      searchLabel: 'Search archive projects',
+      searchPlaceholder: 'Search archive projects or technologies...',
       viewDetails: 'View Details',
       repository: 'Repository',
       liveDemo: 'Live Demo',
@@ -155,7 +156,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       archiveDescription:
         '{count} additional verified certifications and structured learning programs beyond the featured professional certification. Click "Show All Certifications" to explore all entries with category and search filters.',
       allCategories: 'All Categories',
-      searchPlaceholder: 'Search certifications or issuers...',
+      searchLabel: 'Search additional certifications',
+      searchPlaceholder: 'Search additional certifications or issuers...',
       noFilterMatch: 'No certifications match the current filter.',
     },
     contact: {
@@ -171,6 +173,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       instagramLabel: 'Instagram',
       copyEmail: 'Copy Email',
       copiedFeedback: 'Email copied to clipboard.',
+      copyFailedFeedback: 'Copy failed — please copy the email manually.',
       copiedButton: 'Copied',
     },
     footer: {
@@ -248,7 +251,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       showArchive: 'Tampilkan Arsip',
       hideArchive: 'Sembunyikan Arsip',
       allCategories: 'Semua Kategori',
-      searchPlaceholder: 'Cari proyek atau teknologi...',
+      searchLabel: 'Cari proyek di arsip',
+      searchPlaceholder: 'Cari proyek arsip atau teknologi...',
       viewDetails: 'Lihat Detail',
       repository: 'Repositori',
       liveDemo: 'Demo Langsung',
@@ -345,7 +349,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       archiveDescription:
         '{count} sertifikasi terverifikasi dan program pembelajaran terstruktur tambahan di luar sertifikasi profesional unggulan. Klik "Tampilkan Semua Sertifikasi" untuk melihat semua entri beserta filter kategori dan pencarian.',
       allCategories: 'Semua Kategori',
-      searchPlaceholder: 'Cari sertifikasi atau penerbit...',
+      searchLabel: 'Cari sertifikasi tambahan',
+      searchPlaceholder: 'Cari sertifikasi tambahan atau penerbit...',
       noFilterMatch: 'Tidak ada sertifikasi yang sesuai dengan filter saat ini.',
     },
     contact: {
@@ -361,6 +366,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       instagramLabel: 'Instagram',
       copyEmail: 'Salin Email',
       copiedFeedback: 'Alamat email berhasil disalin.',
+      copyFailedFeedback: 'Gagal menyalin — silakan salin email secara manual.',
       copiedButton: 'Tersalin',
     },
     footer: {

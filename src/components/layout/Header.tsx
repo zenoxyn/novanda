@@ -20,6 +20,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
   const moonRef = useRef<SVGSVGElement | null>(null);
   const themeBtnRef = useRef<HTMLButtonElement | null>(null);
   const pillRef = useRef<HTMLDivElement | null>(null);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const navItems = [
     { id: 'about', label: t.nav.about },
@@ -57,10 +58,22 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const onDesktopChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    desktopMq.addEventListener('change', onDesktopChange);
+    return () => desktopMq.removeEventListener('change', onDesktopChange);
   }, []);
 
   const handleThemeToggle = () => {
@@ -81,6 +94,11 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
       activeIcon.classList.add('theme-icon-spin');
     }
     show(nextIsLight ? t.common.themeLightToast : t.common.themeDarkToast);
+  };
+
+  const handleMobileNavClick = () => {
+    setMenuOpen(false);
+    menuBtnRef.current?.focus();
   };
 
   const handleLangChange = (next: typeof lang) => {
@@ -234,6 +252,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
           </a>
 
           <button
+            ref={menuBtnRef}
             id="mobile-menu-btn"
             type="button"
             data-ripple
@@ -286,7 +305,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
                   href={`#${item.id}`}
                   data-mobile-link={item.id}
                   aria-current={activeSectionId === item.id ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={handleMobileNavClick}
                   className={`interactive-press flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     activeSectionId === item.id
                       ? 'border border-hairlineStrong bg-elevated text-cream'
@@ -305,7 +324,7 @@ export function Header({ activeSectionId, headerScrolled }: HeaderProps) {
             <a
               href="#contact"
               data-ripple="solid"
-              onClick={() => setMenuOpen(false)}
+              onClick={handleMobileNavClick}
               className="interactive-press btn-sheen flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-cream px-4 py-2.5 text-sm font-semibold text-obsidian hover:opacity-95"
             >
               <span>{t.nav.talkCta}</span>

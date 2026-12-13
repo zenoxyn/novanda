@@ -385,7 +385,12 @@ export function TerrainCanvas() {
       }
     };
 
-    const onResize = () => resizeCanvas();
+    const onResize = () => {
+      resizeCanvas();
+      if (reducedRef.current) {
+        drawFrame(0);
+      }
+    };
     window.addEventListener('resize', onResize, { passive: true });
 
     const onReducedMotionChange = () => {

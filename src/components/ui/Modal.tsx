@@ -47,10 +47,14 @@ export function Modal() {
         if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        const activeElement = document.activeElement;
+        if (!activeElement || !backdropRef.current.contains(activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && activeElement === first) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && activeElement === last) {
           e.preventDefault();
           first.focus();
         }
@@ -81,7 +85,8 @@ export function Modal() {
       id="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby={isPortrait ? 'modal-eyebrow' : 'modal-title'}
+      aria-label={isPortrait ? PROFILE.name : undefined}
+      aria-labelledby={isPortrait ? undefined : 'modal-title'}
       onClick={(e) => {
         if (e.target === backdropRef.current) closeModal();
       }}
@@ -98,7 +103,7 @@ export function Modal() {
         }`}
       >
         <div
-          className={`flex justify-between border-b border-hairline ${
+          className={`sticky top-0 z-10 flex justify-between border-b border-hairline bg-surface ${
             isPortrait
               ? 'mb-3 items-center gap-3 pb-2.5'
               : 'mb-4 items-start gap-3 pb-3 sm:mb-6 sm:gap-4 sm:pb-4'
@@ -195,19 +200,31 @@ export function Modal() {
           ) : modal.type === 'certification' ? (
             <>
               <div className="space-y-3">
-                {[modal.certification.previewImage, ...(modal.certification.additionalPreviewImages ?? [])].map(
-                  (src) => (
-                    <div
-                      key={src}
-                      className="w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated"
-                    >
-                      <img
-                        src={encodeURI(src)}
-                        alt={modal.certification.name[lang]}
-                        className="block h-auto w-full object-contain"
-                      />
-                    </div>
+                {!imgError ? (
+                  [modal.certification.previewImage, ...(modal.certification.additionalPreviewImages ?? [])].map(
+                    (src, idx) => (
+                      <div
+                        key={src}
+                        className="w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated"
+                      >
+                        <img
+                          src={encodeURI(src)}
+                          alt={idx === 0 ? modal.certification.name[lang] : `${modal.certification.name[lang]} (${idx + 1})`}
+                          onError={() => setImgError(true)}
+                          className="block h-auto w-full object-contain"
+                        />
+                      </div>
+                    )
                   )
+                ) : (
+                  <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-hairlineStrong bg-elevated px-6 py-12 text-center">
+                    <p className="font-heading text-lg font-semibold text-cream">
+                      {modal.certification.name[lang]}
+                    </p>
+                    <p className="mt-1 text-sm text-creamSoft">
+                      {modal.certification.issuer}
+                    </p>
+                  </div>
                 )}
               </div>
 
@@ -304,15 +321,24 @@ export function Modal() {
             </>
           ) : (
             <>
-              {modal.project.thumbnail && (
-                <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated">
-                  <img
-                    src={modal.project.thumbnail}
-                    alt={modal.project.title}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              )}
+              {modal.project.thumbnail &&
+                (!imgError ? (
+                  <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-hairlineStrong bg-elevated">
+                    <img
+                      src={modal.project.thumbnail}
+                      alt={modal.project.title}
+                      onError={() => setImgError(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-hairlineStrong bg-elevated px-6 py-12 text-center">
+                    <p className="font-heading text-lg font-semibold text-cream">
+                      {modal.project.title}
+                    </p>
+                    <p className="mt-1 text-sm text-creamSoft">{eyebrow}</p>
+                  </div>
+                ))}
 
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-12 sm:gap-2.5">
                 <div className="col-span-1 rounded-lg border border-hairline bg-elevated/55 px-3 py-2 sm:col-span-3 sm:px-3.5 sm:py-2.5">

@@ -48,9 +48,13 @@ export function Hero() {
     const layer = photoLayerRef.current;
     const glare = glareRef.current;
     if (!layer) return;
-    if (!pointerFine() || prefersReducedMotion()) return;
+    if (!pointerFine()) return;
 
     const onMove = (e: PointerEvent) => {
+      if (prefersReducedMotion()) {
+        layer.style.transform = '';
+        return;
+      }
       const rect = layer.getBoundingClientRect();
       const rx = (e.clientX - rect.left) / rect.width;
       const ry = (e.clientY - rect.top) / rect.height;
@@ -116,19 +120,17 @@ export function Hero() {
             </span>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <span
-              id="hero-internship-pill"
-              className={
-                PROFILE.internshipStatus.enabled
-                  ? 'inline-flex items-center gap-2 rounded-md border border-moss/40 bg-mossDeep/70 px-2.5 py-1 text-xs font-medium text-cream'
-                  : 'hidden items-center gap-2 rounded-md border border-moss/40 bg-mossDeep/70 px-2.5 py-1 text-xs font-medium text-cream'
-              }
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-moss" />
-              <span id="hero-internship-text">
-                {PROFILE.internshipStatus.label[lang]}
+            {PROFILE.internshipStatus.enabled && (
+              <span
+                id="hero-internship-pill"
+                className="inline-flex items-center gap-2 rounded-md border border-moss/40 bg-mossDeep/70 px-2.5 py-1 text-xs font-medium text-cream"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-moss" />
+                <span id="hero-internship-text">
+                  {PROFILE.internshipStatus.label[lang]}
+                </span>
               </span>
-            </span>
+            )}
             <button
               id="hero-school-jump"
               type="button"
@@ -275,6 +277,8 @@ export function Hero() {
                       id="hero-profile-img"
                       src={PROFILE.photo.src}
                       alt={PROFILE.photo.alt[lang]}
+                      loading="eager"
+                      fetchPriority="high"
                       onError={() => setImgError(true)}
                       className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />

@@ -27,6 +27,8 @@ export function useScrollEngine() {
       if (navClickLockId) return;
       const items = getNavIds();
       if (!items.length) return;
+      // skills & contact ada di DOM setelah item nav terakhir, tapi bukan item nav.
+      const sectionIds = [...items, 'skills', 'contact'];
       const scrollY = window.scrollY || 0;
       const docHeight = document.documentElement.scrollHeight;
       const viewHeight = window.innerHeight || 800;
@@ -36,7 +38,7 @@ export function useScrollEngine() {
         return;
       }
       if (scrollY + viewHeight >= docHeight - 24) {
-        setActiveSectionId(items[items.length - 1]);
+        setActiveSectionId(sectionIds[sectionIds.length - 1]);
         return;
       }
 
@@ -45,13 +47,13 @@ export function useScrollEngine() {
       const probeY = headerHeight + 96;
 
       let currentId = items[0];
-      for (let i = 0; i < items.length; i++) {
-        const el = document.getElementById(items[i]);
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = document.getElementById(sectionIds[i]);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.height === 0) continue;
         if (rect.top <= probeY) {
-          currentId = items[i];
+          currentId = sectionIds[i];
         } else {
           break;
         }

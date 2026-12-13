@@ -54,6 +54,7 @@ function ProjectCard({
   onView: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const { lang, t } = useLang();
+  const [imgError, setImgError] = useState(false);
   const extraTechCount = Math.max(0, project.technologies.length - 3);
   return (
     <article
@@ -62,11 +63,12 @@ function ProjectCard({
     >
       <div>
         <div className="aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-elevated">
-          {project.thumbnail ? (
+          {project.thumbnail && !imgError ? (
             <img
               src={project.thumbnail}
               alt={project.title}
               loading="lazy"
+              onError={() => setImgError(true)}
               className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
             />
           ) : (
@@ -84,9 +86,9 @@ function ProjectCard({
               {project.year}
             </span>
           </div>
-          <h3 className="mt-1 font-heading text-[17px] font-semibold leading-snug text-cream sm:mt-2 sm:text-xl">
+          <h4 className="mt-1 font-heading text-[17px] font-semibold leading-snug text-cream sm:mt-2 sm:text-xl">
             {project.title}
-          </h3>
+          </h4>
           <p className="mt-0.5 line-clamp-1 text-[12px] font-medium text-creamMuted sm:mt-1 sm:line-clamp-none sm:text-[13px]">
             {project.context[lang]}
           </p>
@@ -420,6 +422,7 @@ export function Projects() {
                   type="button"
                   data-ripple
                   aria-expanded={archiveExpanded}
+                  aria-controls="projects-archive"
                   onClick={() => setArchiveExpanded((v) => !v)}
                   className="interactive-press inline-flex min-h-[44px] w-full shrink-0 items-center justify-between gap-2 rounded-lg border border-hairlineStrong bg-surface px-4 py-2 text-sm font-medium text-cream hover:border-moss/60 hover:bg-elevated sm:w-auto sm:justify-center"
                 >
@@ -442,7 +445,7 @@ export function Projects() {
               </div>
 
               {archiveExpanded && (
-                <>
+                <div id="projects-archive">
                   <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                       {categories.map((cat) => (
@@ -451,6 +454,7 @@ export function Projects() {
                           type="button"
                           data-filter-cat={cat}
                           data-ripple
+                          aria-pressed={selectedCategory === cat}
                           onClick={() => setSelectedCategory(cat)}
                           className={`interactive-press min-h-[38px] shrink-0 whitespace-nowrap rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors sm:min-h-[42px] sm:text-[13px] ${
                             selectedCategory === cat
@@ -467,6 +471,7 @@ export function Projects() {
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
+                      aria-label={t.projects.searchLabel}
                       placeholder={t.projects.searchPlaceholder}
                       className="min-h-[44px] w-full rounded-lg border border-hairlineStrong bg-surface px-3.5 py-2 text-[13px] text-cream placeholder:text-creamMuted sm:px-4 sm:text-sm lg:w-80 lg:shrink-0"
                     />
@@ -479,7 +484,7 @@ export function Projects() {
                       {t.projects.noFilterMatch}
                     </p>
                   )}
-                </>
+                </div>
               )}
             </div>
           )}

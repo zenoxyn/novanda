@@ -425,11 +425,11 @@ export const CERTIFICATIONS: Certification[] = [
     },
     completionDate: {
       en: '8 July 2026',
-      id: '08 Juli 2026',
+      id: '8 Juli 2026',
     },
     expirationDate: {
       en: 'Valid until 8 July 2029',
-      id: 'Berlaku hingga 08 Juli 2029',
+      id: 'Berlaku hingga 8 Juli 2029',
     },
     description: {
       en: 'Completed the Dicoding class "Spec-Driven Development dengan Kiro", aimed at software engineers moving from conventional coding (or basic prompting) to a standardised, professional AI-assisted workflow; at the end of the class students can apply the Spec-Driven Development cycle (Requirements, Design, to Task Implementation) using Kiro to build a complete, documented application feature (10 hours total as printed).',
