@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
       ],
     },
     repositoryUrl: 'https://github.com/zenoxyn/nihongo-journey',
-    liveUrl: 'https://nihongo-journey-pied.vercel.app/',
+    liveUrl: 'https://nihongo-journey-n5.vercel.app/',
     status: 'Featured',
     featured: true,
     visibility: 'public',

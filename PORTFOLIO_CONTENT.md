@@ -232,7 +232,7 @@ Designed and developed the application independently, from the 118-lesson curric
 
 **Links:**
 - Repository: `https://github.com/zenoxyn/nihongo-journey`
-- Live Demo: `https://nihongo-journey-pied.vercel.app/`
+- Live Demo: `https://nihongo-journey-n5.vercel.app/`
 
 ---
 
