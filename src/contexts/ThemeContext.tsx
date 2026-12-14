@@ -39,11 +39,11 @@ function applyThemeDom(theme: Theme) {
 
   const favicon = document.getElementById('site-favicon');
   if (favicon) {
-    const bgHex = theme === 'light' ? '%23141915' : '%23F3EFE2';
-    const fgHex = theme === 'light' ? '%23F4F1E8' : '%230B0E0C';
+    // Swap between real SVG files (cream-on-obsidian for light theme,
+    // obsidian-on-cream for dark) instead of a data URI Google can't crawl.
     favicon.setAttribute(
       'href',
-      `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='${bgHex}'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='${fgHex}'%3EN%3C/text%3E%3C/svg%3E`
+      theme === 'light' ? '/favicon-inverse.svg' : '/favicon.svg'
     );
   }
 
