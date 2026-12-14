@@ -98,15 +98,17 @@ export function Modal() {
           isPortrait && !imgError
             ? 'max-h-[calc(100dvh-1.5rem)] max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2rem_+_2px)] overflow-hidden p-4 sm:max-h-[calc(100dvh-3rem)] sm:max-w-[calc(min(60vh,100dvh_-_13.5rem)_*_0.750157_+_2.5rem_+_2px)] sm:p-5'
             : isPortrait
-              ? 'max-h-[90dvh] max-w-md overflow-y-auto p-5 sm:p-8'
-              : 'max-h-[90dvh] max-w-2xl overflow-y-auto p-4 sm:p-8'
+              ? 'max-h-[90dvh] max-w-md overflow-y-auto px-5 pb-5 pt-0 sm:px-8 sm:pb-8'
+              : 'max-h-[90dvh] max-w-2xl overflow-y-auto px-4 pb-4 pt-0 sm:px-8 sm:pb-8'
         }`}
       >
         <div
           className={`sticky top-0 z-10 flex justify-between border-b border-hairline bg-surface ${
             isPortrait
-              ? 'mb-3 items-center gap-3 pb-2.5'
-              : 'mb-4 items-start gap-3 pb-3 sm:mb-6 sm:gap-4 sm:pb-4'
+              ? imgError
+                ? 'mb-3 items-center gap-3 pb-2.5 pt-5 sm:pt-8'
+                : 'mb-3 items-center gap-3 pb-2.5'
+              : 'mb-4 items-start gap-3 pb-3 pt-4 sm:mb-6 sm:gap-4 sm:pb-4 sm:pt-8'
           }`}
         >
           <div className="min-w-0">
