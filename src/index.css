@@ -440,12 +440,13 @@ section[id] {
   pointer-events: none;
 }
 
-.spotlight-cell:hover .bento-accent-bar {
+.spotlight-cell:hover .bento-accent-bar,
+.spotlight-cell.is-highlighted .bento-accent-bar {
   transform: scaleX(1);
 }
 
 /* Focus Highlight Pulse when Jumping from About/Marquee/Hero.
-   Background tint only — no outline/border ring while active or clicked. */
+   Background tint + top accent bar only — no outline/border ring while active or clicked. */
 .spotlight-cell.is-highlighted {
   background-color: var(--cell-highlight-bg);
 }
